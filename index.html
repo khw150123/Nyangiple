@@ -2071,6 +2071,11 @@
         #home-recommend-section { border-color:#ddd; }
         #home-recommend-section .vs-head > .ny-shuffle-btn { margin-top:-6px; margin-bottom:-6px; }
         @media (orientation: landscape) { html:not(.app-mode) #home-tab-recommend > #home-recommend-section { grid-column:1 / -1; } }
+        /* [수정] PC/가로모드 - 한 줄을 다 쓰는 추천 동영상·이슈 동영상 섹션도 영상 크기는 다른 섹션(반쪽 폭) 영상과 똑같이 (한 줄 2개 × 3줄 그대로) */
+        @media (orientation: landscape) {
+            html:not(.app-mode) #home-tab-recommend #home-recommend-scroll,
+            html:not(.app-mode) #home-tab-recommend > #home-issue-section:has(+ .home-css-create-box[style*="none"]) #home-issue-scroll { grid-template-columns:repeat(2, calc((100% - 56px) / 4)); justify-content:start; }
+        }
 </style>
 <script>
 /* [신규] 퍼가기 전용 주소(#/embed/영상번호)로 열리면 영상 화면만 보이는 모드로 시작 */
@@ -3947,7 +3952,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
             tagsHtml = `<div class="tag-list-wrapper">`;
             tagsArray.forEach(t => {
                 tagsHtml += `
-                    <div class="tag-image-container" style="cursor:pointer;" onclick="searchByTagFullText('${t.replace(/'/g, "\\'")}')">
+                    <div class="tag-image-container" style="cursor:pointer;" data-tag="${escapeHtml(t)}" onclick="filterByTag(this.dataset.tag)">
                         <span class="tag-css-bg"><span></span></span>
                         <div class="tag-text-overlay">${escapeHtml(t)}</div>
                     </div>`;
