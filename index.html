@@ -4860,8 +4860,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const now = new Date();
         /* [수정] 홈 36시간 인기동영상 = 랭킹 탭의 36h 랭킹과 완전히 같은 영상/순서 */
         const hot32hVideos = db.filter(v => {
-            const regDate = new Date(v.regDate);
-            const diffHours = (now - regDate) / (1000 * 60 * 60);
+            const diffHours = (now - rank36BaseTime(v)) / (1000 * 60 * 60);
             return diffHours >= 0 && diffHours <= 36 && v.views >= 5;
         }).slice().sort((a, b) => b.views - a.views);
 
@@ -4987,6 +4986,12 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         return html.replace('<div class="desc-tooltip">', rankRelTimeHtml(v.regDate) + '<div class="desc-tooltip">');
     }
 
+    /* [신규] 36시간 랭킹 기준 시각 = 올린 시각 또는 '조회수 5의 배수를 마지막으로 달성한 시각' 중 더 늦은 것 (5회 오를 때마다 36시간 랭킹에 다시 올라감) */
+    function rank36BaseTime(v) {
+        const reg = new Date(v.regDate).getTime();
+        const at = Number(v.rank36At) || 0;
+        return at > reg ? at : reg;
+    }
     function renderRankContainer(containerId, list) {
         const container = document.getElementById(containerId);
         if (!container) return;
@@ -5001,8 +5006,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const now = new Date();
 
         const rank36 = db.filter(v => {
-            const regDate = new Date(v.regDate);
-            const diffHours = (now - regDate) / (1000 * 60 * 60);
+            const diffHours = (now - rank36BaseTime(v)) / (1000 * 60 * 60);
             return diffHours >= 0 && diffHours <= 36 && v.views >= 5;
         }).slice().sort((a, b) => b.views - a.views);
         renderRankContainer('home-rank36-list', rank36);
@@ -5095,6 +5099,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                     if (!local) { db.push(normalizeGenreOf(ov)); return; }
                     /* 랭킹에 쓰이는 값만 제자리에서 갱신 (재생 중인 영상 객체는 교체하지 않음) */
                     if (ov.views !== undefined) local.views = Math.max(local.views || 0, ov.views || 0);
+                    if (ov.rank36At) local.rank36At = Math.max(Number(local.rank36At) || 0, Number(ov.rank36At) || 0);
                     if (ov.jjim !== undefined) local.jjim = ov.jjim;
                     if (ov.jjimUsers) local.jjimUsers = ov.jjimUsers;
                     if (!currentPlayingItem || String(currentPlayingItem.id) !== String(local.id)) {
@@ -5915,6 +5920,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 target.vHeight = video.videoHeight;
                 target.playTime = durationText;
                 target.views = (target.views || 0) + 1; 
+                /* [신규] 조회수가 5회 오를 때마다(5, 10, 15...) 그 시각을 기록 -> 36시간 랭킹에 다시 올라감 */
+                if(target.views % 5 === 0) target.rank36At = Date.now();
                 /* [신규] 실시간 랭킹용 조회 기록 (최근 24시간, 최대 200개만 보관) */
                 target.viewLog = (Array.isArray(target.viewLog) ? target.viewLog : []).filter(t => t >= Date.now() - 86400000).concat(Date.now()).slice(-200);
                 if(target !== item) item.views = target.views;
