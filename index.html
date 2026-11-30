@@ -306,6 +306,9 @@
         .rank-badge-wrap img { display: block; height: 22px; width: auto; }
         .rank-badge-num { position: absolute; top: 0; left: 0; width: 70%; height: 62%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px; font-weight: 800; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.55); pointer-events: none; }
         .rank-empty-msg { font-size: 12px; color: #888; padding: 20px; text-align: center; width: 100%; }
+        /* [수정] 빈 랭킹 안내문이 width:100% + 안쪽 여백 때문에 화면보다 40px 넓어져 가로 스크롤/화면 축소가 생기던 문제 */
+        .rank-empty-msg { box-sizing: border-box; }
+        #home-hot-32h > div[style*="width:100%"], #home-my-uploaded > div[style*="width:100%"] { box-sizing: border-box; }
         
         #fullscreen-player-target {
             position: relative;
@@ -2060,6 +2063,14 @@
         :is(#side-video-list, #subscribe-video-list) :is(.vc-card, .vc-li) .vc-views { display:inline-flex !important; align-items:center; margin:3px 0 0; color:#337ab7; font-size:13px; line-height:1.2; align-self:flex-start; }
         :is(#side-video-list, #subscribe-video-list) :is(.vc-card, .vc-li) .vc-views svg { display:none; }
         :is(#side-video-list, #subscribe-video-list) :is(.vc-card, .vc-li) .vc-views::before { content:"조회수"; margin-right:4px; }
+        /* [변경] 구독 화면 - 영상을 한 줄에 3개씩 세로로 나열 (한 페이지 5줄 = 15개), 왼쪽/오른쪽(< >) 이동 버튼 없음, 아래에 1 2 3 동그라미 페이지 번호 */
+        html #subscribe-video-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px 8px; overflow:visible; scroll-snap-type:none; padding-bottom:0; }
+        html #subscribe-video-list > .list-item { flex:none; width:auto; min-width:0; scroll-snap-align:none; }
+        html #subscribe-video-list > :not(.list-item) { grid-column:1 / -1; }
+        #subscribe-video-row > .unlucky-prev-btn, #subscribe-video-row > .unlucky-next-btn { display:none !important; }
+        @media (orientation: landscape) {
+            html #subscribe-video-list { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
+        }
         /* ===== [신규] 공식 인증 채널 UI (네오집사 / 냥이플): 하늘색 둥근 알약 + 흰색 체크 (참고 사진 그대로) ===== */
         .ch-official-mark { aspect-ratio:829 / 513 !important; background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAB8CAYAAAAsA//9AAAmIUlEQVR42u19aXAc13Xu993bPRtmsBIkQSzcSW2kRFByrCi2FsuxZT8/J/FWqSfbedks29kcUbLj1AuASpyKU/XiiKJk2bESZ4/jxM+rZFEUJbkSeZNsbqJEyaK4YSGJZbDO0t33vB/dMxgAQxIghyBB9FGVSAKDwfS95zvnO8s9l1hgIiIkAHSC6ISAlML3WHgNAJGnrT3pG5L/nbZjxweGI6cyrjWccfS45yjPc5WlohSSRjkUl0QESEBbCW1FlKWsOMVWUBbpKUtZSonRWlkaAAw9KpBn+5yELn4ugTf1tR4A7f9ptAiUNsXvuR5gaRjHleB5jdKWAEDecUVpLWLEuJ4LrbRxjRhRYgBAjDaeQPIqb3KOcrPiOXCMBwC0RZw8QMsW5PNQli1AHhRb8vD/bVyH5f5E3v9oyhKpsSNSlbDNkmTErKqy3WurIrnblmbGI2wcdYM9MNMXo0MU0Anp7BSW7NdCEC4UUHQC7MJUQFgAHHml+u9+1lBzdCS3ejSfWzOWzTeOZHM1xjNLRetGjzrlioq7IjGPyjIUDSgFQFGgBCBgFKAAEUVCCaBAEkYUFAEREiQgFAgBTl05/9sSfFiCMlUJ5GxgEim3CxSK+G8sgACk+O8qACEQAKRQIAL/LQQUUMR/S2WCvwgFAogIKIH9QPF9/acT+G9S/nMK/LeiiFI0yoixYDyLyNmQce05g5q6J56IDqaikaHGZPxEW7V16H/UZU+mUiuGSHqli9EhYCewIMDCyx4UhMDfWGgArhyLf+lFNL80rrYMTWSudZ1Me8bTbRnoZXmwFlQx2lZxrwWYoa+BYvhKJeU1ovSPGV+/nLaIc//mTLhyBj4CtINFNBZXLHh9ye8I7IUYgfHyJgIzWiVef4JuTyJedaAqFvvppobYTz+09uTLNq8bcxcQWHg5AoOdnURXlyl6idMvpT7bV7/p8MDYzbncxJtGPGzMMNJmLDshSoFGADGgGIj4FrTU00BkQXjKBSkz15lQCqI0QAURA9vNuwlxumssHLQi8Web62Pf+5OmIwesxl8Y9Up+1neKlxdQeFkBo2TBRaTqH37Wvfmnp9w7h8bHbx/2cF2GdqOxLJ8cGAc0EN+YESI+9SERguFS7F/pRs4EjyoAhl4OCfH6qpXsra5K7L6+0XrmNze0HlDkRPBidnR0sCswkIseICJC+tAQBcCTEw2f3Se3vz6Uee9QJnfLsFjNnh0jxQWMEQLi8/wgZGCRyc8IDUKZf4Bwcl8DLkcQgVcX8UM9WhQqaC/vpsTpbkhEnl9XX/Wdbeurno4l64/kPP/dOjo61KUGyiXTp+DhBYDYBEYmhlZ99sDoWw6nJ96ddrxbJlS0HiSUuAgIsh+qhhBYeF5luqIF6QaQNEoDAsS97HhjhHtXN1Q/fveqqu+sqq3dU6BblxIo865tpR5DA+g7ffqqLxyd+OVX0pl3DeS8G3J2PE7xQGMKkTT9HE1p2D1XexbKpQYKz/StACuGilAatpvxltn82YbG6m98aGXVv65uqN/jGAEg9J3S/MYovATgEAIwIlf9zYGeX/1B//h7Tk44V2ftuFJTgDGZa5m7uheymSrUzss/yg+2zN93oaJHIubl0Ry3XrmxKfkfv72x6Z8VeVBKdOiKAkjpQ4lIw67u/g88fnzsw68PTrSPWFGLYkQV8q0kL7rdCuWy9jcUiCFhAFYZ11lbHdvzttaqv3tb29J/IzmEeQQK5wscIqIyTuaWz788+Ls/6ht9W7/LaiglOvCboWKEUk57PBA0hku0DN+4PPnE/7562fbl8dh/O56ZF5Dw4gIDACgi0vbUsdN3f+PY8IdeHclvyKsILUpo4kOZtTJ5IG3PkbUp++A7V1U/elfbsr8nOdjRIaqri2ZBAWQapfqFv32551M7j4/c0e8yrqhEUSAIvUYosyVdkz02xhjWazP65hU1//k71634S5IvXcwiIy8WOETEPp3Jv/fhg933/+jkxPVZZdPyHyAERigXorLiGWEUxtlSZz9393VLu65JpZ4udJWhwiDhRQJH6senR379n1/t//0Xh3KrYFmiASXh7oZSAXUljLigaOOp9VXW3l9aU/end7Y0fIOkW+m4xLoI4Kj+9uFTf/jvr6d/+0TWLLctC5gBjkLTWyihzI1s+f8nNUBRlhwa8zY/+nL/X5zOuvUi8g8kc5UEiVVhcNT8+6t92752JP2RU65qtLUWFNrDAQAGBqrYHxpWKUK5EG9CCKkpp/Oy9j8Ppz894bi2iHyJZL5SILEqCI7Ul1/q2fbY8ZGPD3iqNqL8wudUFqeKoAgDkVAq4U0AUivIsCcrv3N87I9z+WMxEXmYZLYSILEqBY4vHOzZtuv4yEcHDWstFbTYhhLKvDgTUkHJqGeanjyZ+ZS755gtIg+SnLhQkFgVAEf8SwePf3TnsdF70qLrraD4Ee5aKPMLEiEBGTNsfOrk+B9EDhzLisgXSWYuJLtlXQA4ICL2P73c+6Enjo98LA27USsfzuFuhXKJHAkJyISo5U/0THwibveMi8ijfmvs+YFEnd8H8TuWv/Zq//u/fSS9bUjsVoshOEK5HOISoQJlzOPKbx0d3fbFgyfeDlI6OjvPSzfnDBAR/wM81ZN+99ePnv4/p0Wt1QSNDxug5ARzKKHMHzSk5P8gSUl72LC7Z+zPv/rqiZ/v6uoyHR0dc9Z3zhUcJOXIRP6W//vCke0HRs0NEaVo4B9nmkzm+km40J2EMl9iaEBhcfREUGkTMR7WxLjrj29e+dGV8fhrcw3a1VzBISIbv7z/6KdfGvFusP3fRGKyxumnckNwhDK/osTXOuUra4FwEVQ4kpHbtj9//PdFpDrQYVYUICVBefzRl/p+68cD+dupNKe2qZeObQsllEsarBeVWxEwWtsHx7wP/vXeIx8XkRiJWU+6UXNAkuw8MfrOXSeG35NVdnyBDcgLZTHDRUTy1LXPncze843Xeu4qNyntvAFSoFajIi3feK3nwyc91aplckpPKKEsAIhQi0jaZetjx0d/Q0ZHl86Wap0TIL43Er3jx6/96uEJ+Xmb0GCY0A1lAYrWOD7hvelPDvbfXTKH7fwBIkFx5TtHB3/uhSHnwy5UHaYc9g5REsrlL1JwIzBwdKT65XT2I986dOwWkCLG8PwAMpm1qn/q2KnfHnS5USliqlsK45CFRTX8oJWLd8AeCU+GPKzbecr5XRGpD5JPPC8Pokl8+cXjd706jrdT0SrNEISyoDg4ACDvGmRcg5xjYEQWzV5OFh38mfZQljo27rx1x/5jbzmXlVdno1anjWl77vT4+zIGjQjn6CwcSlGSoyEJ1/Ngw0N7rcL7WhO4damFlBY4rltSv7riSVawIIoKRiZo1T1/OvNBGTvVdLaA3TqTxRERPrTntbuOZ3GL0lox5FMLQgwARQX/3B3huB5WxhV+45pl2LysGgkAeQBHRnP4l5d68P3TOVi2hbPlPQ2upMNtfjMKATmd82777Ku5D4jI9jNV11VZ7wFIN9DywwH3HY6ggaH3WEB0wlcCRcJxXaxPanx6aytuWVaNFAAtgrgAV6eiuG/rKty5ogqO45RsLoEpTUNX2sYTgCJhkFOR1KGB8btPjo1dC0DK9Wqpcj9OAP/vhVffdNrBjUrpEBiXpZ+QaaAo9MD5259zXKxLWti2pRnrqmMw/t0pEBJCwAhQrYnf2dyCt65IIu+6INU0SqIAmCvUMpIKkFM577ovvzbyTgtAMEz9bADxYw8jEn0+7d3qAMuIcMDb5SdqypYU1ZmmCI4NKQuf3NKCdak4jAgUJ4NUH0SAEUFSEx/f3IxfbE7CzefK7PSVQK5YxgUAFIOcHYseGhi51ZGhWp9ATY1Fpjx9R4ffM//wTw5tPO2qm6i1DiOPhQQbjbzjYm1K474tzViT8j2HD46Z144GQ8SR0gq/t6kZv9hSDcfJXYH3rJRcggWBKfW+IhjMm82f2Ze5GQA47dzIlCC9q6tLCGDPkPtmV6zVKvQdC4ow5BwH65Ia929pwdqi55i8VzDgCJNJzwAxBkBCK3x80woYAk8eH4FlR3Dl5GUmx0yVRlj+qRFPxmAtOzY0+i6R53eRNzqlLfGqJDonAPmnfUfretzI7QLWwBgJm0ou4y0nIAGtyjsO1qUU7m/3aZUUwcEp28xyIWugPlVa4feuW4G3Nqfgug4WQ7udjwKl0xPOHV85vPKGMxLMwpHEn3QPXu+JbAFVCIzLPEynGCgo5Bw/W/VH7W1FcMy1CFi48TehFT56XRO2NMThuu4VUkyUszy338g4RGv1gcHs+0UkUloXKY6p6urqMiJiHbOq7vT84Dwsm1+WuSspcmlSw3E8rE1auK+9BauTMVzIbRIMAvca28KvrK1DigbeYohBReBRR04Nj9yazfY1z/QgQZXo7w+8unLMk1sFiE8px4ZyWdg+P3flK79FhZzrYk1S4/4tzcVs1YWaNNK/A/3q6jgaq2JwzeKYcKYA9OfNmn88YW0upaKqYDpI4OVB50YRcxWpwjOzlxwWxQEEU3IwgF/nyLsuNlRp3N/egvXVQUBeoU0jAEspaOUPiVXnoClXQIaDCoIRRmpfH8rcLCIRBDRLFSrnxkjVcS9ymwfWERIG55c8BC/pkio6c7+ekXM9rKvSuK+9FetTcf925Uq16Aa/qzeTQzqTh6VU8KUrnFCIiKHSQyOjb8pm080A0NnZWSyd4olXTqwbc80bwOBe3lAuG5gUz1hTI+d6WF+lcG97C9alYhU1ZVIS6+zqHsVgzoUuNuGpK36xFYBBV9Z9a0A2AUAXACsojMiBwZGrXJeroG0gDD/KKuu5cyIXg2xJUPlWyAfZqnvbW7AhFYdBIZVbOWZHEo+fGMRjR4ZAOwqKBGTvyiQUkzco+y26w2LXHR7MXSsi3yIhCl1dIiLqiBtf7wpTATgW9aGo6ePvSMAD4Qjhir+UnMfNUyRyrouNSY1t7a2T4LjgTzEZ4RQC/J0n0vjiiyeRVRZUSc7syiezACFwQHt8bOJGAPUApVgjGsh76zwqizOyV4sFIJxmtf3qqwci53pIIYdVdh7LVQ7GceCcMbkjFVszAtBUyDkG6xIan2hvxfpULGg/53lCQmbMvizEME+cSOPhAz0YMxrWlKdYRDe5kBjIZNafRL4ZCFpN9h8+mcgJl1Frwngy/U6PKxcQUtYQKAgIBVeAhORwe2sdbmmrRVOEyHjEnv4MHjt8EsdyRFRrGCn1Oz4duTDbHlwwFKRy1yYU7t0agEOASpRwi40XQQzz3RNpPLK/F2O0YGsGz7QIqbQAw55avmfAXQ9gnwUAP+rrW+G40WWgXVy8RdJkUParihqeJ6hWLn5rUxPe3lw3ReU3JGPY0pjA5/ccx560i6itYYTTnLbM4vfzjGtdzFYlFLZtbcPGCoGDxRMjKLajPHFiCJ/f34txRmDR+OAQ+tqyuOBBQjAiqvp4f6at2KTTo6KtnjFLFnv2qtCi4RqDlHLwO9c34a7mekB8iyoBHTECrK+KYlt7G7bWWsg6LkqPXHKO6yglaVzA+AG5K1ifUPjkjSsrBo4CnSo4PEXiseNDeGh/L8aVDZtSMmF5cYqCSNboaP/YxDI7yGyh1400ClR1wZwtviXy6ZEiYTyDFFx8fHMT7lheWzwNo1hIuRbOUgAr4hF8YutKbKmNBCCZy8pN1jmCI86B51DIuR7WJIhtW1uxLhmtGDhKQUICjx8fxCMHejChIrBROD9YwjXK5vAWgTYohYmc05ozklKKwGAeja5S8cDtL04TQsITQRwu7tnUhLc01UHMVIMhU18OD4IVMRt/0N6GG2pt5BwX+rz7oOi3rLsGqxPEfVvbsCHwHIVGwgt18FJC3x47nsbnD/QF4JCp4JgGZLPITlwLBOP5bBOAOuUZieU8b4UR2CzTf2VoFkH+ivCMQQwO7tm0HG9rrpsswIn4R1XLmGEFgRGgLW7jD9vb0F4fQc51z8Pa+y3rjuNiQ1Lhk8WYQyqWIinQKj+VO4RHDnSX9xxlfpKL6dru4OTluOs2vIyxGjU8fDyhiCUMyrXTMUJZBOG6AFVwcc+1y/GOlvpJcLDEuk+zoX5nB4t0qzVu4xNb2rC5NoKs480AiTmDivlxj3/YaX1S4/6i55DCXp33oLfSyKbwTDu703h4fy8maMM6q+co1ZlFFJsKADHI0a4+OR5rUXt7TBRANaiKylAu63HFIgOAGA93b1yKd7Y2zOg7OnPr+CRkCue7W2IWPrGlBZtrbWQd9wwnoacG5kopOI6H9UkL29pbsKYqWjwJOON2iVlthZnpE4IYZueJND6/vwdj1LDIsKHoLDubEyYmJtwV6nhvd8R4btVijDyoCMcT/PySCN61qrHIQ87nPIUiYUSwMh7BJ7a0YlNtBHl3MnDnNE/CAACO62JdSmNbe+mAhQvYDP+YYfF3FjzHrp5hfP5AL0ZhheA4RywKCPLCyETWq1dDxooaYWzR5a6CfKei4LbWBsQYnNKbs3JORs+knw5elYjg3gAkOacQk0w9E12YW7UhZeG+LX5XrieV6K0qcTVB+8hT3Wk8vL+nCI5inUPChu0zQSQLWlnPSypYVrVAoouuBhKkVjWBZDQ6+fQBB52bQhan9RVjkpUBSK6t8elWkcIGQMo7LtYllT+3Kog5dCXceGnKjcSu7jR27O/FiGhYqgSmlEVYCJztEgo8iMobJ6ZchYQYL7JYF8MVQTqTKzl3cT7941PnVKkgxmhLRHDvlmZclbKRd/zBbCoAx9oqjXtvaMHaZAVoVTnvSGBXdxoP7e/FGHTJuY5yjzfrAGfRBCHGiPJcsRQJm1Bq0RWDguyRCPG94/3IBLRHOBtlEZwtOVpodhQRrKqKYVt7C65KaeRdF/kg5ri/vQUbqhMl00cq91xQxJPdfoV8FCoAh8yCJIZSiONEFESMVhTRi9F8+IcsgYhW+MGgg6eODpTcHSznNjFnqVD4HT1SrJCvTcZw/9YWrE8QqxMKn2xvwbrqeNkrCOSCQU880T2IB/f3YhQatlIw53ie0H+UMxqEoTKWbVkuF+WNnCWPrDT+5uVTSNgKd6yow9Q5BSWzzedQUC4oPikQAVZXxfHJrS2wRdCajJ/Rc/A8QVH4c+fxQex48SSysGEpnhMcFw7LK9B4CqEpoknXsjQdAmbxWgpAKWLMKGzf1wcAuGNF3eREYuEkZ6echxr7Iz9FgDWpxGSIQF4ArA2KpcsAgCSx88QQdrzYhywsf+BCoVcmlDmJocCGSERpx4pb9jgV84v5mK2IwFYaY4Z4YF8fDIA7V9TNGMA2WwcyCSNTJDCFmVMEL6jbrTgQk5N8mSSeODGIh/afRIZ2AI7QK1yI0bQVvIjFrKrOmxFF5ha7pRERWEphAho79vXi6Z70lC7bSb8xF8Xzj14VerlUJY7qsmR4XOA5nuwewsMHejFBC1qVxlAqJE+zAEO5I7RRwknY9qhqaqzNaaUmSu3eYl0qEQOtFMZhYfu+k9jdVwoSOWdwXmrlOb31F5VZ3oLyS1AE3N2dxsP7ejEO269zyNRsWpihOr8APQZxk1FrWN20vCYPyx6dHNUgi9iW+IqnlcKYEA/u7cUzvUNTPEm5M93zmSGaDP6Jp3uGsWN/n18hV5zBkmd7tnFRB+RlPIlPsdxcKikDCslkVtGkId4ibz2YLPaJCLRWGDMaf723F7t70kHNRGan8py58pVa2QKt2t07jAf392BEFCztg6Nc3DE5vT1M5s6SR0BIVNFk2pR3SgGYqLVlQJtig/UitSEzqYzWPt3asb8XT/cNB55k+t1OcrF2akZNptB4+EzvCB7a34Nh0bA1SyrkLPtsIc2anT3zjYkfJ9bFYplltjWqFOnUEycVjLM4e3PkrHxfK4URo7F9bw+e6R0utrYX5+bKtMkoxUPf58uxpk7kLSh9IeZ4pm8UO/Z3Y9hoRNS5po9IiRcJYTIXfahLxMaBSFYJgOao028BGWEhYx/KlOyWJkZFY/u+HjzdM+y3pAR0a/Liy4tk1oBixX137zAe3HsCQ0bBIuBNQ0e4cZWBhwbQkIgPAxhXALA+lTgdtazRcIHPzPttEiNG44F93djdky4BSaWj8kmHL0AwsIHY3TOMh/Z2Y1g0IlSB5whjigox2aJ4Bqi1iMZk4iSAtAKAq5bW9NiWGizvPGRRL15x4URgKWIUFnbs78Hu3pHgkBRm0qpKbVxwEnB3Txo79nVjGDZsxeK5FXImmwvlwsQToJ55tNRY3SSzCgDaamp66iJ2rwpvfJ4hJlDXgjJGFDEiNnbs7cYzvWk/JimqNP3CYCWAWQBHbxoPFsARnDWZS7IhlDn5bhGCS6NqYnWUJ4DJqtfoqpg5oT1XZjZyczEvGDhtDYwAlgJG4MckTwUxiQEq0t4hJQH5rp40HtjbjVHaiJyhYa7kcG0IkorQLaK1rvp0QtsvFQBCAONr4upQ1NKOV7yEq9SCLmarwhmGQgSwlcKIWHhofw+e6fPpVkV6EYKY4+neNB7a140x2LACinf2rQ1LghdmBAVGDFLaoLUueRzAEQBQHR0dJCmbmpYcrIrY/cEcJAn9xzmol0gAEo0de7vx7MmRYuB+vp6kUOd4tncYD+7txghsRJRP287d4RiC40LdhyfEcu2iNakOAegHANXZ2SkAsKGu6sXmKr6iTUiwZqt4BZCkRePBvd14OvAkM1dt2lSs0phepoLjmd5hbN83CY5CzBHuw0X2JCRcEa5KxXJXJe09JMdFZEoSv2dD3PthBMYNITI72JhSkHg+SJ7qHUFpNWk27SlFz9E3jO17ezAslp+tCp3CvG5pjMD6pUt6NOy9BeVXhUvTSea3NCz5QVUkkg56TiR03efmrhLEB7b26dbD+3y6VQAJUWa8DmcMH8H3+kbw4N4+jBSPyRaixtBAzcdeOgI02R42Lom+AOBgYXumlIG3rqjdtzqpDutg7M2F8OnFBBIGnsRSCsOi8ODeHjzbN1JMDQsK6+hPPZRJ9zIJjn09SBtOPUNOhKN55sl7uAKurY6P3ZBU3yE5EDgNmd4ncay9Rj0XgTh+0yjP+2jo4iNcEhy60kh7Pkie6kkXBvVhsjpenAwBkHi2dxjb9/Vg0OM5zpCH+3DREi4AkvRw9bK6g0Dke6XfU0GAIh0dHYqke1Nr8+ONiUifKZaITbiCs/Ylk71bQ0Js39+Hp3qGQcUiUGiCBkQSz/amsX1fL9Kegq10AA5zxk2UECQXh14ZYVtEnC2NkZ0AjpVao6IHKWSzVldZP9hUzR9b4gWhiApX8ZxLPDPotpXGuCEe2t+Lrx4+iRFPYEh4ihjxgP987RT+el8vhkVBawUDCcKN8uutQh9y0dy/AnDNsrpj6xKJb5F0C6WPmbsrQpDyQl/6I3954PRfnHak1gqOQMiUrQuLUucGjW9eXBEo42FdTRxrq214AF4bzeNoOgOPFrT28++hGbrYJEqV3aW8QFq0w99tb/3XmxpSv0YyX4g/ZpirjgAw7ctqdl2bxCElheK7Kb5w7oMLFmtMYiAI5u1qC4fSWTx2dBjfPTqMn6VzECsSTB8J/cLFlzOaHzEivHZJ9dBNDalvTQfHjJ/sYvE6qcO/0FT/ZJXFvCniqJCPCWX2mzLZKWVbGpZtIxKJwNLav7kqoGOh95gfHzLde7gCLNUe3tic+gmAp2YFrSBYl9vb6r9+QwovyWR4icIZhRAkc49NCmtmJEj1Fl7Fcq8K5WKYK4MpI5zE8Txuqk9mb12afJLkqeneoyxAurq6TLC5e+9oa/x2rYZrjJTJ14Rybpo11YJJkOY1ZedVhabn4oNEiruQF4Vl2sNbV1b/BNDfPFPGpax3FzEk6b55Re1Xbq5XB/yjuOV2L9zUs3sQTiNc/qWc6owhY0i25of2KhE3xzeuqB99Y2PNv5B8KfAeZlYAKbSfADhw+5qmR1dEJOP6TYx+2E6G/mRWHiQ0HpebPyeAvDFoTWjctbLmvwB8/bzC+wJQ2usSX3nz0th3rSBLTxEokVAJKhSbhDKfKBEIKJZxeXtr/amraxJfItldLvY4J0BISoeIInn63de1PXBttTqWl8k77UMPUpnYJJR5JLyk5F0Hm+tj2fesrvt7AI/LOfLsZ/UgnX6DERuB/37H6savNtBzPCmkexm2PoSyoMQ1gnqL/J+r655PWdbDJDMFZ3DeFCu4sti9c0XdF9/SXPUTxbAVPpQF6UMEnsu3rawZevPyui+SPCI+Q5Lz9iClATvJV957Xetf3VCtex0DfzJT2AofygIRx8njpiUx731rlzwO4JsBtTqnAs8+r+hTra9/4JoVj7ZFTT5nKnwzayihXKTYw/FcWRFT/ODGxp/W2fYOksPnolZzAkgJ1cpvrU184ZdX1+9q0EJXYEKIhHI5g8MTkaQmP3RV47Fr6lJ/RfL7Z8taTRdr1r9skmqdEJE/68s6q792ZPhqA1sqcXFSKKFUWgQQ47n8pbV1g7/Y0vAAgK/JHLtDrTkh0geJIvn9cZE/Gsi4jzzdl11ORQm+WXhduDuhXHJxHQ93NFUNv2990wMAHiGZm4v3mFsMUhqNiDABfPMj17d85o0NkX5XhAygWQoOgzDPFcolijtcDzcvsbMfub7171IanyM5MVdwnBdAiietSGnQ+tGPbG75XHutNZQ3hpwyYcCElZJQ5k1MoHEkkXNc2Vpn5++5vvWJJZb6HMnR2aR0K+VBSuORTEvcfuBjm5q/sKXWyuaMy8J9Ryassocyz16DFOTyjlxfY5mP3tCyuyUe+TOSx87UiHjRADINJOOrk7G/+Nimpr95Q23EybkeAYhCeBdPKPMWjIMEnLwjW+tt/t7WtmfXJKKfJvnC+dCq6cC7sA8XfAARqT46nu145EDPR380kI9bWofjxkOZF88hAPKOKzc1WN7Hr2/7r5WJ6KdI/vBCwYFKKXAJSGp6svn7Htnf/bHvn8rWQWvRF/oJQwnlLMprAOTzebltecLcs7n1v5ZHrU8G4FDnS6sqDpBpIKkacLzf/NuDJ+79Xm+mNSMUS2uGExpDqSg4SLieB4ox72hO8sPXrthTb+n7Se6qFDgqCpBpINEA3vtvr57s+vqR9MaTeSNR2wZEKDOc4ySPLL3lIgzxQzkjpSKRdxyp0eCHr2rEu1Yt+aEFdJB8ohK0qlSsCqO6ELh7AL4iIqeXJaOf+fef9b/x0LADbWnRSiiiML1CUgqIEBihlJu95lMqwsnlZH1tjB/e2ODcsrT2MQB/WomA/KIDpBQknZ2dJLlbRD62ujr2qX84dPJdPzqZiU+4lIjlZ4MlHEAXykweEvynps5io0Le9cQSh3e21PDuDY0nVlZFHz116tQjy5Yt67sY4LjoxrpDRHWRRkSW5oDffOz1/t/45tHhNUfHclCWLdbUymIRMKEHCb1GQRQBVwg3n5O2pM1fWdeQv6u14bkI8Dl2dn4bXV2mkjHHvAKkTFxy+6HRid//j9eG3vLjvtH4kCsStS2ocMh/KNNAUsxQuZ5UweWbWuvx3lV1Peuq4/8C4Askf1aqXxfz02C+QBL8fakH/PoTJ4Y+9OSx9NWH0hlMwJKoBojSJ5X5/IihXEbAAImca8Ty8tzUmMJdK6szdzTV7NJQD73wwgu7b7zxRqfQlXuxqwjzpn2TvYwM5gfJlsFM5te+0z36nuf6xptfH8kgS1uiyr+AKfQoi5JcSc4TKC/PdTUxvKW1Vu5sSu1tiEUfBfDPJIfmw2tcEoBM9SYA4LfOA7j56NjY/9rVPf7O5/tG245MuJgQhYii6GC0rcx8jzm31If+qDIB9NlXUMrEEjyr8hGAB0jOM4jC47pUDG9cUS23N1W92pqI/2MAjNeDfVcAZD5rz5dMX0oDKxGJALj52NjY+5/uy7x9T2+67fCEZ6U9QlOJrVCMU+QCADL1CodQ5i6l1wiUA8u5AVKY8GwAcYRwPINaZbi+Jooty2sGb12e+FFbIr4TwG6Se0vYBy5FU8YlNahlaFcEwJaBzPhbnx1w7jrQN3z94eFMVU9eIWsglqZYCK7mDRAiZbMgpaVGCb3HvHqTqatduC7Dv9SU4ojvLTQ81RZTuLo+ieuXpU68oSH6dGM09lUAz5EcKBe/Xirqd+mXehpQgq81Ad5tzw+Mv/ultPtzh/vTbYcnXNXrEBOuwIIUAUN/LDEnt2jq5oUAmc84QkqhIZ4IXIE4RhClqOaYwsb6KqyvSZir6qN7N9dE/w3QOwEcJJk/kz4saoCUAUpxpmngVa7JebnbDky4t7/cn998dGi4uW88b/e5wIBDOJ4f0WgAWgkUCMUCUNRl+7xXgAsJbuolBALPCFwo8URoRKgJNESI5iixujaJtup4dn197Oi6uN5TZdm7AOwkeayUds93jLGgADILr5ICsB7w3vDqePaaIxPY1J3OrDw9OrF8YCIXH/CAIUMMO0DeTNo0QvwbTjidH09zMZcgbXPGHZCLrdlnV4hzEahCROK/johoosYi6iwPjRGFpbEIlqeqxptrE/0rkzzcGtV7FaznATwHoLvgLTpEVGfw1pdj4/dlb1FFhJ0AO6ctoCbhGtMIYDmA6/vd/MbevKztn5DVw5lc/Ug2VzWadaLjuXwkk3etrOeqvOupvGdUsKeQMkV7ztQUlnxTzljo5xR2IWei68Ur0EteUzTCJf8+5+ea+v6T32aZn+Bctv3MxoMQ0UpJxNImri0Ti2gvGY041bFovjoWnaiNRweXVPH1ZdocWRKJ9QF4BcDLAPpJ9k9P0lyuoFiwlMMHSyeBztLr4kq/HwewDEAKQAxANeDVj3teTR6MO64bd4yxoZRFUosxunQdlFI0BgQMCaWUz878rylQAWIA0gihCn4JgBEoxdJR92ImzayI/wIp/Fup8mPxBRAGn8WY0pFjys84KADG0CeQQPCZpnxGmsJYGxIQGoIqSGsUAwMxhachqEQF3sD/1EpIiAKM8eFsBPAAGBrjgsxFlcpElJpIapUG9GkAowByAIYB9JEcK7N5lBL3vVCOCf1/eQlPpT94hRcAAAAASUVORK5CYII=) center / 100% 100% no-repeat !important; border-radius:0 !important; }
         .ch-official-mark::before, .ch-official-mark::after { display:none !important; }
@@ -2076,6 +2087,37 @@
             html:not(.app-mode) #home-tab-recommend #home-recommend-scroll,
             html:not(.app-mode) #home-tab-recommend > #home-issue-section:has(+ .home-css-create-box[style*="none"]) #home-issue-scroll { grid-template-columns:repeat(2, calc((100% - 56px) / 4)); justify-content:start; }
         }
+        /* [수정] PC/가로모드 - 동영상 탭(정렬하는 곳)과 마이페이지 영상·찜통 목록은 한 줄에 3개씩, 영상 크기는 홈의 영상 크기와 똑같이 */
+        @media (orientation: landscape) {
+            html #video-section #side-video-list.vs-rows:not(.vs-listmode) { display:grid; grid-template-columns:repeat(3, calc((100% - 118px) / 4)); justify-content:start; gap:16px 10px; }
+            html #video-section #side-video-list.vs-rows:not(.vs-listmode) .vs-row-box, html #video-section #side-video-list.vs-rows:not(.vs-listmode) .vs-row-scroll { display:contents; }
+            html #video-section #side-video-list.vs-rows:not(.vs-listmode) .pf-empty { grid-column:1 / -1; }
+            html #video-section #side-video-list.vs-grid { grid-template-columns:repeat(3, calc((100% - 118px) / 4)); justify-content:start; }
+            html #mypage-section #channel-internal-video-list:not(.vs-listmode) { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
+        }
+        /* [수정] PC/가로모드 - 맨 위 메뉴의 찜통 섹션 없앰 (세로모드는 그대로) */
+        @media (orientation: landscape) {
+            #lg-nav > .lg-nav-item[onclick*="'playlist'"], #playlist-section { display:none !important; }
+        }
+        /* [수정] 찜통 영상 - 옆으로 넘기는 한 줄 대신 동영상 섹션처럼 한 줄에 2개씩 아래로 나열 (PC/가로모드는 한 줄 3개, 영상 크기는 모바일 세로모드와 같게) */
+        html #playlist-video-list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 10px; overflow:visible; scroll-snap-type:none; }
+        html #playlist-video-list > .list-item { flex:none; width:auto; min-width:0; }
+        #playlist-video-row > .unlucky-prev-btn, #playlist-video-row > .unlucky-next-btn { display:none !important; }
+        @media (orientation: landscape) {
+            html #playlist-video-list { grid-template-columns:repeat(3, 163px); justify-content:start; }
+            html #mypage-section #my-jjim-list { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
+        }
+        /* [수정] PC/가로모드 - 홈 추천 동영상도 한 줄에 영상 3개씩 3줄 (영상 크기는 그대로) */
+        #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7) { display:none !important; }
+        @media (orientation: landscape) {
+            html:not(.app-mode) #home-tab-recommend #home-recommend-scroll { grid-template-columns:repeat(3, calc((100% - 56px) / 4)); }
+            html:not(.app-mode) #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+9) { display:flex !important; }
+        }
+        /* [변경] 홈 랭킹 탭들(실시간/36h/일간/주간/월간/구름/찜) 영상 크기를 추천 동영상 영상 크기와 똑같이 (칸 폭 = 추천 영상 폭 + 좌우 여백 24px) */
+        html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 7px)); justify-content:center; }
+        @media (min-width:769px) { html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 2px)); } }
+        @media (orientation: landscape) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% - 0.5px)); justify-content:start; } }
+        @media (orientation: landscape) and (max-width:768px) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% + 2px)); } }
 </style>
 <script>
 /* [신규] 퍼가기 전용 주소(#/embed/영상번호)로 열리면 영상 화면만 보이는 모드로 시작 */
@@ -4445,16 +4487,44 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         renderComments();
     }
 
+    /* [신규] 찜통 영상 목록(찜통 화면 / 마이페이지 찜통 / 홈 마이페이지 찜통) - 한 페이지 10개씩, 많으면 아래에 1 2 3 동그라미 페이지 번호 표시 (동영상 섹션과 같은 번호 모양) */
+    const JJIM_PAGE_SIZE = 10;
+    const jjimPageState = {};
+    function jjimPaginate(listEl, items, nick) {
+        const id = listEl.id;
+        const st = jjimPageState[id] || (jjimPageState[id] = { nick: nick, page: 1 });
+        if(st.nick !== nick) { st.nick = nick; st.page = 1; }
+        const total = Math.max(1, Math.ceil(items.length / JJIM_PAGE_SIZE));
+        if(st.page > total) st.page = total;
+        let pagerEl = document.getElementById(id + '-pager');
+        if(!pagerEl) {
+            pagerEl = document.createElement('div');
+            pagerEl.id = id + '-pager';
+            pagerEl.className = 'ch-pager';
+            const row = listEl.parentNode && listEl.parentNode.classList && listEl.parentNode.classList.contains('vs-row-box') ? listEl.parentNode : listEl;
+            row.insertAdjacentElement('afterend', pagerEl);
+        }
+        pagerEl.innerHTML = total <= 1 ? '' : chPagerHtml(total, st.page, i => `jjimGoPage('${id}', ${i})`);
+        return items.slice((st.page - 1) * JJIM_PAGE_SIZE, st.page * JJIM_PAGE_SIZE);
+    }
+    function jjimGoPage(id, n) {
+        if(jjimPageState[id]) jjimPageState[id].page = n;
+        if(id === 'playlist-video-list') renderPlaylist();
+        else if(id === 'my-jjim-list') renderMyJjimList();
+        else if(id === 'home-my-jjim-list') renderHomeMyJjimList();
+    }
     function renderPlaylist() {
         const container = document.getElementById('playlist-video-list');
         if(!container) return;
         const plRow = document.getElementById('playlist-video-row');
         if(plRow) plRow.querySelectorAll(':scope > .unlucky-prev-btn, :scope > .unlucky-next-btn').forEach(b => b.remove());
-        const items = user ? db.filter(v => v.jjimUsers && v.jjimUsers.includes(user.nick)) : [];
+        let items = user ? db.filter(v => v.jjimUsers && v.jjimUsers.includes(user.nick)) : [];
         if(items.length === 0) {
             container.innerHTML = "<div style='font-size:12px; color:#888; padding:20px 0;'>찜(좋아요)한 동영상이 없습니다.</div>";
+            jjimPaginate(container, [], user ? user.nick : '');
             return;
         }
+        items = jjimPaginate(container, items, user ? user.nick : '');
         container.innerHTML = items.map(v => {
             const savedCount = v.savedClouds ? v.savedClouds.length : 0;
             const sizeText = v.vWidth && v.vHeight ? ` (${v.vWidth}x${v.vHeight})` : '';
@@ -4704,11 +4774,13 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         if(!listEl) return;
         const jjimRow = listEl.parentNode && listEl.parentNode.classList && listEl.parentNode.classList.contains('vs-row-box') ? listEl.parentNode : null;
         if(jjimRow) jjimRow.querySelectorAll(':scope > .unlucky-prev-btn, :scope > .unlucky-next-btn').forEach(b => b.remove());
-        const items = nick ? db.filter(v => v.jjimUsers && v.jjimUsers.includes(nick)) : [];
+        let items = nick ? db.filter(v => v.jjimUsers && v.jjimUsers.includes(nick)) : [];
         if(items.length === 0) {
             listEl.innerHTML = "<div style='font-size:12px; color:#888; padding:20px 0;'>찜(좋아요)한 동영상이 없습니다.</div>";
+            jjimPaginate(listEl, [], nick);
             return;
         }
+        items = jjimPaginate(listEl, items, nick);
         listEl.innerHTML = items.map(v => `
             <div class="list-item vc-li${chVerClass(v.author)}" onclick="preparePlay(${v.id})">
                 <div class="vc-title${vcCmtClass(v)}">${vcTitleHtml(v, escapeHtml(v.title))}</div>
@@ -6226,7 +6298,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     function renderHomeRecommend() {
         const box = document.getElementById('home-recommend-section');
         if(!box) return;
-        const vids = nyShuffleArr(db.slice()).slice(0, 6);
+        const vids = nyShuffleArr(db.slice()).slice(0, 9); /* 세로모드는 CSS로 6개(2개×3줄)만 보이고, PC/가로모드는 9개(3개×3줄) */
         if(vids.length === 0) { box.style.display = 'none'; box.innerHTML = ''; return; }
         box.innerHTML = `
             <div class="vs-head" style="margin:0;"><div class="vs-head-title"><span>추천 동영상</span></div><span class="ny-shuffle-btn" title="다른 영상 보기" onclick="homeShuffle(event, 'recommend')"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c3 0 4.5 2 6 5s3 5 6 5H21"/><path d="M3 17h3.5c1.6 0 2.7-.6 3.6-1.6"/><path d="M13.5 8.6C14.5 7.6 15.6 7 17.5 7H21"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></svg></span></div>
@@ -8468,6 +8540,27 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     }
 
     /* ===== [신규] 구독 화면: 구독한 채널들의 영상을 최신순으로 모아서 보여줌 ===== */
+    /* [변경] 구독 화면 영상 목록 - 한 줄에 3개씩, 한 페이지 5줄(15개), 많으면 아래에 1 2 3 동그라미 페이지 번호 표시 */
+    const SUB_PAGE_SIZE = 15;
+    let subPage = 1;
+    function subGoPage(n) {
+        subPage = n;
+        renderSubscribeList();
+        const sec = document.querySelector('#subscribe-section h2');
+        if(sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function subSetPager(totalPages) {
+        const row = document.getElementById('subscribe-video-row');
+        if(!row) return;
+        let pagerEl = document.getElementById('subscribe-video-list-pager');
+        if(!pagerEl) {
+            pagerEl = document.createElement('div');
+            pagerEl.id = 'subscribe-video-list-pager';
+            pagerEl.className = 'ch-pager';
+            row.insertAdjacentElement('afterend', pagerEl);
+        }
+        pagerEl.innerHTML = totalPages <= 1 ? '' : chPagerHtml(totalPages, subPage, i => `subGoPage(${i})`);
+    }
     function renderSubscribeList() {
         const listEl = document.getElementById('subscribe-video-list');
         if(!listEl) return;
@@ -8475,14 +8568,21 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         if(subRow) subRow.querySelectorAll(':scope > .unlucky-prev-btn, :scope > .unlucky-next-btn').forEach(b => b.remove());
         if(!subscriptions || subscriptions.length === 0) {
             listEl.innerHTML = "<div class='my-clouds-empty'>구독 중인 채널이 없습니다. 채널을 구독하면 새 영상이 여기에 모입니다.</div>";
+            subSetPager(0);
             return;
         }
-        const items = db.filter(v => subscriptions.includes(v.author))
+        const allItems = db.filter(v => subscriptions.includes(v.author))
             .slice().sort((a, b) => new Date(b.regDate || 0) - new Date(a.regDate || 0)).slice(0, 60);
-        if(items.length === 0) {
+        if(allItems.length === 0) {
             listEl.innerHTML = "<div class='my-clouds-empty'>구독한 채널의 영상이 아직 없습니다.</div>";
+            subSetPager(0);
             return;
         }
+        const subTotalPages = Math.max(1, Math.ceil(allItems.length / SUB_PAGE_SIZE));
+        if(subPage > subTotalPages) subPage = subTotalPages;
+        if(subPage < 1) subPage = 1;
+        const items = allItems.slice((subPage - 1) * SUB_PAGE_SIZE, subPage * SUB_PAGE_SIZE);
+        subSetPager(subTotalPages);
         listEl.innerHTML = items.map(v => `
             <div class="list-item vc-li${chVerClass(v.author)}" onclick="preparePlay(${v.id})">
                 <div class="vc-title${vcCmtClass(v)}">${vcTitleHtml(v, escapeHtml(v.title))}</div>
@@ -8490,7 +8590,6 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 ${vcInfoHtml(v)}
                 <div class="desc-tooltip">${escapeHtml(v.desc) || '설명이 없습니다.'}</div>
             </div>`).join('');
-        if(subRow && items.length > 2) subRow.insertAdjacentHTML('beforeend', '<img src="https://i.ibb.co/XZCJr3hL/20260617-140407.png" alt="prev_btn" class="unlucky-prev-btn" onclick="vsRowScroll(this, -1)"><img src="https://i.ibb.co/gZg5xqKH/20260617-140407.png" alt="next_btn" class="unlucky-next-btn" onclick="vsRowScroll(this, 1)">');
     }
 
     /* ---------- [신규 8] 스켈레톤 로딩 UI ---------- */
