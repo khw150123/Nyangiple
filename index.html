@@ -3283,6 +3283,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     let filterTagName = "";
     let vsOnlyOriginal = false; /* [신규] 동영상 섹션 - 자작만 보기 */
     let vsOnlyShort = false; /* [신규] 동영상 섹션 - 타임워프존(짧은 영상)만 보기 */
+    let vsOnlyLoop = false; /* [신규] 동영상 섹션 - 루프(반복 재생) 영상만 보기 */
     /* [신규] 동영상 섹션 분류 막대 - 여러 장르 동시 선택(null이면 기존 단일 장르 방식) / 보기 방식(album=기존 모양, list=세로 목록) */
     let vsGenreSel = (function() { try { const a = JSON.parse(localStorage.getItem('tvple_vs_genres') || 'null'); return (Array.isArray(a) && a.length > 1) ? a : null; } catch(e) { return null; } })();
     let vsView = localStorage.getItem('tvple_vs_view') === 'list' ? 'list' : 'album';
@@ -6007,6 +6008,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         searchQuery = "";
         vsOnlyOriginal = (kind === 'original');
         vsOnlyShort = (kind === 'short');
+        vsOnlyLoop = false;
         if(kind === 'genre' && arg) selectGenre(arg);
         else selectGenre('all');
     }
@@ -6021,14 +6023,14 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         if(head === '#') {
             const allTags = db.reduce((acc, v) => acc.concat(vsTagsOf(v)), []);
             const exactTag = allTags.find(x => x && String(x).toLowerCase() === key);
-            if(exactTag) { vsOnlyOriginal = false; vsOnlyShort = false; filterByTag(exactTag); return true; }
+            if(exactTag) { vsOnlyOriginal = false; vsOnlyShort = false; vsOnlyLoop = false; filterByTag(exactTag); return true; }
             return false;
         }
         if(head === '@') {
             const authors = Array.from(new Set(db.map(v => v.author).filter(a => a)));
             let hit = authors.find(a => String(a).toLowerCase() === key);
             if(!hit) { const part = authors.filter(a => String(a).toLowerCase().includes(key)); if(part.length === 1) hit = part[0]; }
-            if(hit) { vsOnlyOriginal = false; vsOnlyShort = false; filterByAuthor(hit); return true; }
+            if(hit) { vsOnlyOriginal = false; vsOnlyShort = false; vsOnlyLoop = false; filterByAuthor(hit); return true; }
             searchQuery = key;
             return false;
         }
@@ -6068,11 +6070,12 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         original: '<svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L18 9.8 14.2 6 3 17.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7L20.7 7z"/></svg>',
         comments: '<svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg>',
         short: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-1 2v5l4 2 .8-1.6-3-1.5V8z"/></svg>',
+        loop: '<svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>',
         list: '<svg viewBox="0 0 24 24"><path d="M3 6h18v2.6H3zm0 5.2h18v2.6H3zm0 5.2h18V19H3z"/></svg>',
         album: '<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>',
         chk: '<svg class="nyf-chk" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.8 1.8L9 19.8 21 7.8 19.2 6z"/></svg>'
     };
-    const NYF_SORTS = [['date', '최신'], ['popularity', '인기도'], ['duration', '재생시간'], ['views', '재생 수'], ['clouds', '구름 수'], ['comments', '댓글 수'], ['jjim', '찜 수'], ['original', '자작영상'], ['short', '타임워프존 (50초 이하)']];
+    const NYF_SORTS = [['date', '최신'], ['popularity', '인기도'], ['duration', '재생시간'], ['views', '재생 수'], ['clouds', '구름 수'], ['comments', '댓글 수'], ['jjim', '찜 수'], ['original', '자작영상'], ['short', '타임워프존 (50초 이하)'], ['loop', '루프영상']];
     const NYF_VIEWS = [['list', '리스트'], ['album', '앨범']];
     /* [변경] 분류 막대 - 카테고리 칸 안의 글자는 짧게("전체"), 앞에는 달력(격자) 아이콘 */
     const NYF_CATICON = '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10zm1.5 1.5v2H9v-2H6.5zm4.25 0v2h2.5v-2h-2.5zm4.25 0v2h2.5v-2H15zM6.5 14.8v2H9v-2H6.5zm4.25 0v2h2.5v-2h-2.5zm4.25 0v2h2.5v-2H15zM6.5 18v1.2H9V18H6.5zm4.25 0v1.2h2.5V18h-2.5zm4.25 0v1.2h2.5V18H15z"/></svg>';
@@ -6101,7 +6104,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const caret = '<i class="nyf-caret"></i>';
         const sel = vsSelectedGenres();
         const catItems = vsGenreChoices().map((g, i) => `<div class="nyf-opt${sel.includes(g) ? ' sel' : ''}" data-i="${i}" onclick="nyfCatItem(${i})"><span>${escapeHtml(g)}</span>${NYF_ICON.chk}</div>`).join('');
-        const sortKey = vsOnlyOriginal ? 'original' : (vsOnlyShort ? 'short' : currentSort);
+        const sortKey = vsOnlyOriginal ? 'original' : (vsOnlyShort ? 'short' : (vsOnlyLoop ? 'loop' : currentSort));
         const curSort = NYF_SORTS.find(x => x[0] === sortKey) || (currentSort === 'comments' ? ['comments', '댓글'] : NYF_SORTS[0]);
         const sortOpts = NYF_SORTS.map(x => `<div class="nyf-opt${x[0] === curSort[0] ? ' on' : ''}" onclick="nyfPickSort('${x[0]}')">${NYF_ICON[x[0]]}<span>${x[1]}</span></div>`).join('');
         const curView = NYF_VIEWS.find(x => x[0] === vsView) || NYF_VIEWS[1];
@@ -6153,7 +6156,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     function nyfPickSort(k) {
         vsOnlyOriginal = (k === 'original');
         vsOnlyShort = (k === 'short');
-        currentSort = (k === 'original' || k === 'short') ? 'date' : k;
+        vsOnlyLoop = (k === 'loop');
+        currentSort = (k === 'original' || k === 'short' || k === 'loop') ? 'date' : k;
         localStorage.setItem('tvple_current_sort', currentSort);
         renderList();
     }
@@ -6401,6 +6405,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         if(searchQuery) l = l.filter(v => v.title.toLowerCase().includes(searchQuery) || (v.author && v.author.toLowerCase().includes(searchQuery)) || (v.tags && Array.isArray(v.tags) && v.tags.some(t => t.toLowerCase().includes(searchQuery.replace(/^#/, '')))));
         if(vsOnlyOriginal) l = l.filter(v => v.original === true);
         if(vsOnlyShort) l = l.filter(v => { const sec = playTimeToSeconds(v.playTime); return !isNaN(sec) && sec <= 50; });
+        if(vsOnlyLoop) l = l.filter(v => v.loop === true);
         
         if(currentSort === 'views') l.sort((a,b) => b.views - a.views);
         else if(currentSort === 'clouds') {
@@ -6422,7 +6427,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         vsRenderChrome(l);
 
         /* 분류/정렬/필터/표시 개수가 바뀌면 1페이지로 */
-        const vsSig = [currentGenre, (vsGenreSel || []).join(','), currentSort, filterTagName, filterAuthorName, searchQuery, vsPageSize, vsOnlyOriginal, vsOnlyShort].join('|');
+        const vsSig = [currentGenre, (vsGenreSel || []).join(','), currentSort, filterTagName, filterAuthorName, searchQuery, vsPageSize, vsOnlyOriginal, vsOnlyShort, vsOnlyLoop].join('|');
         if(vsSig !== vsLastSig) { vsLastSig = vsSig; vsPage = 1; }
         let pageList = l;
         let totalPages = 1;
@@ -6877,7 +6882,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
 
     function renderChannelHead(p, name, isMe, profileImg) {
         const st = chState[p];
-        if(st.target !== name) { st.target = name; st.genre = 'all'; st.genres = null; st.onlyOriginal = false; st.onlyShort = false; st.page = 1; }
+        if(st.target !== name) { st.target = name; st.genre = 'all'; st.genres = null; st.onlyOriginal = false; st.onlyShort = false; st.onlyLoop = false; st.page = 1; }
 
         const headId = (p === 'home') ? 'home-my-info' : 'my-info';
         const headEl = document.getElementById(headId);
@@ -6940,7 +6945,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const caret = '<i class="nyf-caret"></i>';
         const sel = mpSelectedGenres(p);
         const catItems = vsGenreChoices().map((g, i) => `<div class="nyf-opt${sel.includes(g) ? ' sel' : ''}" data-i="${i}" onclick="mpCatItem('${p}', ${i})"><span>${escapeHtml(g)}</span>${NYF_ICON.chk}</div>`).join('');
-        const sortKey = st.onlyOriginal ? 'original' : (st.onlyShort ? 'short' : st.sort);
+        const sortKey = st.onlyOriginal ? 'original' : (st.onlyShort ? 'short' : (st.onlyLoop ? 'loop' : st.sort));
         const curSort = nyfSortsWithComments().find(x => x[0] === sortKey) || NYF_SORTS[0];
         const sortOpts = nyfSortsWithComments().map(x => `<div class="nyf-opt${x[0] === curSort[0] ? ' on' : ''}" onclick="mpPickSort('${p}', '${x[0]}')">${NYF_ICON[x[0]]}<span>${x[1]}</span></div>`).join('');
         const view = st.view === 'list' ? 'list' : 'album';
@@ -6986,7 +6991,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const st = chState[p];
         st.onlyOriginal = (k === 'original');
         st.onlyShort = (k === 'short');
-        st.sort = (k === 'original' || k === 'short') ? 'date' : k;
+        st.onlyLoop = (k === 'loop');
+        st.sort = (k === 'original' || k === 'short' || k === 'loop') ? 'date' : k;
         st.page = 1; mpRerender(p);
     }
     function mpPickView(p, m) { chState[p].view = (m === 'list') ? 'list' : 'album'; chState[p].page = 1; mpRerender(p); }
@@ -7027,6 +7033,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
             if(st.genres) list = list.filter(v => vsGenreMatch(v, st.genres));
             if(st.onlyOriginal) list = list.filter(v => v.original === true);
             if(st.onlyShort) list = list.filter(v => { const sec = playTimeToSeconds(v.playTime); return !isNaN(sec) && sec <= 50; });
+            if(st.onlyLoop) list = list.filter(v => v.loop === true);
         } else if(st.genre !== 'all') list = list.filter(v => v.genre === st.genre);
         if(mpNew && st.sort === 'popularity') list.sort((a, b) => vsPopScore(b) - vsPopScore(a));
         else if(mpNew && st.sort === 'duration') list.sort((a, b) => (playTimeToSeconds(b.playTime) || 0) - (playTimeToSeconds(a.playTime) || 0));
@@ -8375,6 +8382,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     let srView = (localStorage.getItem('tvple_vs_view') === 'list') ? 'list' : 'album';
     let srOnlyOriginal = false;
     let srOnlyShort = false;
+    let srOnlyLoop = false;
     function srSelectedGenres() { return (srGenreSel && srGenreSel.length) ? srGenreSel.slice() : vsGenreChoices(); }
     function srCatLabel() {
         const sel = srSelectedGenres();
@@ -8386,7 +8394,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const caret = '<i class="nyf-caret"></i>';
         const sel = srSelectedGenres();
         const catItems = vsGenreChoices().map((g, i) => `<div class="nyf-opt${sel.includes(g) ? ' sel' : ''}" data-i="${i}" onclick="srCatItem(${i})"><span>${escapeHtml(g)}</span>${NYF_ICON.chk}</div>`).join('');
-        const sortKey = srOnlyOriginal ? 'original' : (srOnlyShort ? 'short' : searchSort);
+        const sortKey = srOnlyOriginal ? 'original' : (srOnlyShort ? 'short' : (srOnlyLoop ? 'loop' : searchSort));
         const curSort = nyfSortsWithComments().find(x => x[0] === sortKey) || NYF_SORTS[0];
         const sortOpts = nyfSortsWithComments().map(x => `<div class="nyf-opt${x[0] === curSort[0] ? ' on' : ''}" onclick="srPickSort('${x[0]}')">${NYF_ICON[x[0]]}<span>${x[1]}</span></div>`).join('');
         const curView = NYF_VIEWS.find(x => x[0] === srView) || NYF_VIEWS[1];
@@ -8430,7 +8438,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     function srPickSort(k) {
         srOnlyOriginal = (k === 'original');
         srOnlyShort = (k === 'short');
-        searchSort = (k === 'original' || k === 'short') ? 'date' : k;
+        srOnlyLoop = (k === 'loop');
+        searchSort = (k === 'original' || k === 'short' || k === 'loop') ? 'date' : k;
         renderSearchResults();
     }
     function srPickView(m) { srView = (m === 'list') ? 'list' : 'album'; renderSearchResults(); }
@@ -8469,6 +8478,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         if(srGenreSel) l = l.filter(v => vsGenreMatch(v, srGenreSel));
         if(srOnlyOriginal) l = l.filter(v => v.original === true);
         if(srOnlyShort) l = l.filter(v => { const sec = playTimeToSeconds(v.playTime); return !isNaN(sec) && sec <= 50; });
+        if(srOnlyLoop) l = l.filter(v => v.loop === true);
 
         if(headerEl) headerEl.innerHTML = `<span>"${escapeHtml(document.getElementById('main-search-input').value)}"</span> 검색 결과 (${l.length}건)`;
 
@@ -8487,7 +8497,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         else l = [...l].sort((a,b) => new Date(b.regDate) - new Date(a.regDate));
 
         srRenderChrome();
-        const srSig = [searchQuery, (srGenreSel || []).join(','), searchSort, srOnlyOriginal, srOnlyShort, srPageSize].join('|');
+        const srSig = [searchQuery, (srGenreSel || []).join(','), searchSort, srOnlyOriginal, srOnlyShort, srOnlyLoop, srPageSize].join('|');
         if(srSig !== srLastSig) { srLastSig = srSig; srPage = 1; }
         const srTotalPages = Math.max(1, Math.ceil(l.length / srPageSize));
         if(srPage > srTotalPages) srPage = srTotalPages;
