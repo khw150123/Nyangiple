@@ -62,7 +62,7 @@
         .menu-container:has(.sliding-menu.open) div.menu-toggle-btn { background-color: #d9d9d9; border-color: #d9d9d9; }
         div.menu-toggle-btn:active { transform: none; background-color: #d9d9d9; border-color: #d9d9d9; }
         .menu-container:has(.sliding-menu) div.menu-toggle-btn:active { transform: none; background-color: #d9d9d9; border-color: #d9d9d9; }
-        .sliding-menu { transition: max-height 0.25s ease-out; }
+        .sliding-menu { transition: max-height 0.35s ease; } /* [변경] 영상과 같게: 0.35초 ease (열릴 때/닫힐 때 모두) */
 
         .nav-icon-btn { cursor: pointer; display: flex; align-items: center; font-size: 11px; font-weight: bold; width: 100%; height: 50px; box-sizing: border-box; padding: 0 15px; gap: 10px; border-bottom: 1px solid #f5f5f5; }
         .logo-img { height: 39px; cursor: pointer; flex-shrink: 0; }
@@ -184,6 +184,8 @@
         .sliding-menu .nav-icon-btn.sm-active { background: #e2e2e2; box-shadow: inset 0 0 8px rgba(0,0,0,0.18); }
         /* [수정] 3자 메뉴 - 펼쳐질 때 줄(동영상/채널/광장 등)이 납작하게 찌그러져 짧아지는 문제 방지: 각 줄이 원래 높이를 유지 */
         .sliding-menu > * { flex-shrink: 0; }
+        /* [변경] 영상처럼: 메뉴가 펼쳐지거나 접히는 '동안만' 줄들이 납작하게 눌리고 맨 아래 줄이 가장자리를 따라 움직임 (다 열리면 원래 높이) */
+        .sliding-menu[data-sm-anim] > * { flex-shrink: 1; min-height: 0; }
         /* [수정] 3자(햄버거) 메뉴 - 줄(구분선) 삭제 (줄 두께는 그대로 두고 색만 투명하게 해서 칸 높이/위치는 변하지 않음) */
         .sliding-menu .nav-icon-btn, .sliding-menu .header-upload-btn, .sliding-menu .nc-row, .sliding-menu .uinfo-box, .sliding-menu .sliding-kakao-random-row { border-bottom-color: transparent !important; }
         /* [수정] 로그인 버튼 - 이미지 대신 CSS로 (파란 그라데이션 + 로그인 화살표 아이콘 + 흰 글씨), 크기는 기존 이미지 높이 그대로 */
@@ -11536,7 +11538,9 @@ updateShuffleEndBtn();
         if(menu.classList.contains('open')) menu.style.maxHeight = Math.min(opening ? menuH + sub.scrollHeight : menuH - subH, cap()) + 'px';
         void menu.offsetHeight; menu.style.transition = '';
     };
+    var smAnimTimer = null;
     new MutationObserver(function(){
+        menu.removeAttribute('data-sm-anim'); /* 높이를 정확히 재기 위해 잠시 해제 */
         if(menu.classList.contains('open')) {
             var hd = document.querySelector('header');
             if(mq.matches && hd) menu.style.top = hd.getBoundingClientRect().bottom + 'px';
@@ -11544,12 +11548,16 @@ updateShuffleEndBtn();
         } else {
             menu.style.maxHeight = '';
         }
+        /* [변경] 영상처럼 열리고 닫히는 0.35초 동안만 줄이 납작하게 눌리는 모션 */
+        menu.setAttribute('data-sm-anim', '');
+        clearTimeout(smAnimTimer);
+        smAnimTimer = setTimeout(function(){ menu.removeAttribute('data-sm-anim'); }, 380);
     }).observe(menu, { attributes: true, attributeFilter: ['class'] });
     if(window.ResizeObserver) new ResizeObserver(function(){
         var c = document.querySelector('.container');
         if(!c) return;
         var h = menu.getBoundingClientRect().height;
-        c.style.marginTop = (mq.matches && h > 2) ? h + 'px' : '';
+        c.style.marginTop = ''; /* [변경] 영상처럼 메뉴가 열려도 아래 화면을 밀지 않고 위에 덮임 */
     }).observe(menu);
     window.updateSlidingMenuActive = function(s){
         var key = s;
