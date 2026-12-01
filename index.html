@@ -1023,7 +1023,7 @@
         .mypage-tab { flex: 1; text-align: center; padding: 10px 4px; font-size: 12px; font-weight: bold; color: #888; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
         .mypage-tab.active { color: #53add2; border-bottom: 2px solid #53add2; }
         /* [신규] 프로필 화면(마이페이지/상대 프로필) 새 UI */
-        .pf-avatar { width:100px; height:100px; border-radius:50%; object-fit:cover; border:1px solid #ddd; background:#f4f4f4; flex-shrink:0; cursor:default; }
+        .pf-avatar { width:100px; height:100px; border-radius:0; object-fit:cover; border:1px solid #ddd; background:#f4f4f4; flex-shrink:0; cursor:default; }
         .pf-avatar.me { cursor:pointer; }
         .pf-avatar.me:hover { opacity:0.85; }
         .pf-nick { font-size:18px; font-weight:bold; color:#222; word-break:break-all; }
@@ -1100,7 +1100,7 @@
         @keyframes cssBtnStarSpin { from { transform:rotate(-14deg); } to { transform:rotate(346deg); } }
         .css-btn-star { flex:none; display:block; overflow:visible; fill:none; stroke:#fff; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 1px 0.6px rgba(0,0,0,.38)); animation:cssBtnStarSpin 3s linear infinite; }
         .ch-profile-card { display:flex; flex-direction:column; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.12); padding:14px; margin-bottom:14px; min-height:150px; box-sizing:border-box; text-align:left; }
-        .ch-profile-img { width:100px; height:100px; border-radius:50%; object-fit:cover; border:1px solid #ddd; background:#f4f4f4; align-self:flex-end; flex-shrink:0; }
+        .ch-profile-img { width:100px; height:100px; border-radius:0; object-fit:cover; border:1px solid #ddd; background:#f4f4f4; align-self:flex-end; flex-shrink:0; }
         .ch-profile-desc { margin-top:10px; font-size:13px; color:#333; white-space:pre-wrap; word-break:break-all; line-height:1.5; }
         .ch-filter-row { display:flex; border:1px solid #d5d5d5; border-radius:3px; background:linear-gradient(#fafafa,#efefef); margin-bottom:14px; overflow:hidden; }
         .ch-filter-row select { flex:1; min-width:0; height:46px; border:none; border-right:1px solid #d5d5d5; background:transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0h10L5 6z' fill='%23444'/></svg>") no-repeat right 10px center; -webkit-appearance:none; appearance:none; padding:0 26px 0 10px; font-size:14px; color:#333; outline:none; cursor:pointer; }
@@ -2118,6 +2118,16 @@
         @media (min-width:769px) { html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 2px)); } }
         @media (orientation: landscape) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% - 0.5px)); justify-content:start; } }
         @media (orientation: landscape) and (max-width:768px) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% + 2px)); } }
+        /* [변경] 모든 댓글/답글 입력창 - 흰 입력칸 + 오른쪽에 붙은 회색 '전송' 버튼 한 줄 모양 (동영상 댓글, 화게 댓글, 답글) */
+        .cm-wrap .cm-write .cm-wrow { gap:0; align-items:stretch; }
+        .cm-wrap .cm-write .cm-wrow input { height:44px; padding:0 14px; font-size:14px; color:#333; background:#fff; border:1px solid #ddd; border-right:0; border-radius:3px 0 0 3px; }
+        .cm-wrap .cm-write .cm-wrow button { flex:0 0 auto; min-width:84px; padding:0 16px; font-size:15px; font-weight:bold; color:#fff; background:#797a7f; border:0; border-radius:0 3px 3px 0; cursor:pointer; }
+        .cm-wrap .cm-write .cm-wrow button:hover { background:#6a6b70; }
+        .cm-wrap .reply-input-row, .reply-input-row { gap:0; padding:0; background:transparent; border:0; border-radius:0; }
+        .reply-input-row input { height:40px; padding:0 12px; font-size:13px; color:#333; background:#fff; border:1px solid #ddd; border-right:0; border-radius:3px 0 0 3px; }
+        .reply-input-row button { flex:0 0 auto; min-width:70px; padding:0 14px; font-size:13px; font-weight:bold; color:#fff; background:#797a7f; border:0; border-radius:0 3px 3px 0; cursor:pointer; }
+        .reply-input-row button:hover { background:#6a6b70; }
+        .cm-wrap .cm-write .cm-wrow input::placeholder, .reply-input-row input::placeholder { color:#b5b5b5; }
 </style>
 <script>
 /* [신규] 퍼가기 전용 주소(#/embed/영상번호)로 열리면 영상 화면만 보이는 모드로 시작 */
@@ -4061,7 +4071,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                         </div>
             </div>
             <div id="v-top-profile-row" style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="display:inline-flex; align-items:center; gap:4px; vertical-align:middle; cursor:pointer;" title="채널 보기" onclick="showUserChannel('${currentPlayingItem.author.replace(/'/g, "\\'")}')"><img src="${getUserProfileImgByNick(currentPlayingItem.author)}" alt="author" style="width:30px; height:30px; border-radius:50%; object-fit:cover; vertical-align:middle;"><span style="color:#578ab6;">${escapeHtml(currentPlayingItem.author)}</span></span>
+                <span style="display:inline-flex; align-items:center; gap:4px; vertical-align:middle; cursor:pointer;" title="채널 보기" onclick="showUserChannel('${currentPlayingItem.author.replace(/'/g, "\\'")}')"><img src="${getUserProfileImgByNick(currentPlayingItem.author)}" alt="author" style="width:30px; height:30px; border-radius:0; object-fit:cover; vertical-align:middle;"><span style="color:#578ab6;">${escapeHtml(currentPlayingItem.author)}</span></span>
                 ${topSubHtml}
                 ${myVideoBadgeHtml}
             </div>
@@ -4349,8 +4359,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                     <div class="cm-who"><span class="cm-nick">${escapeHtml(user ? user.nick : '')}</span></div>
                 </div>
                 <div class="cm-wrow">
-                    <input type="text" id="${inputId}" placeholder="댓글을 입력하세요" onkeypress="if(event.keyCode==13) ${addCall}">
-                    <button type="button" onclick="${addCall}">등록</button>
+                    <input type="text" id="${inputId}" placeholder="댓글을 달아보세요" onkeypress="if(event.keyCode==13) ${addCall}">
+                    <button type="button" onclick="${addCall}">전송</button>
                 </div>
             </div>
         </div>`;
@@ -4413,8 +4423,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                     </div>` : '';
                 const replyRowHtml = `
                     <div class="reply-input-row" id="reply-input-row-${idx}" style="display:none;">
-                        <input type="text" id="reply-input-${idx}" placeholder="답글을 입력하세요" onkeypress="if(event.keyCode==13) addReply(${idx})">
-                        <button onclick="addReply(${idx})">등록</button>
+                        <input type="text" id="reply-input-${idx}" placeholder="답글을 달아보세요" onkeypress="if(event.keyCode==13) addReply(${idx})">
+                        <button onclick="addReply(${idx})">전송</button>
                     </div>`;
                 return cmtCardHtml({
                     author: c.author, date: c.date, text: c.text, edited: c.edited,
@@ -9807,7 +9817,7 @@ function nbBuildDetail(kind, n, btnHtml) {
     const full = nbFullTime(n.ts || 0) + (n.edited ? ' (수정됨 ' + nbFullTime(n.edited) + ')' : '');
     return '<div class="nb-d-head">' +
             '<span class="nb-d-badge">' + (kind === 'board' ? '화게' : '공지') + '</span>' +
-            '<div class="nb-d-title">' + escapeHtml(n.title) + '<span class="nb-d-views">[' + (n.views || 0) + ']</span></div>' +
+            '<div class="nb-d-title">' + escapeHtml(n.title) + (kind === 'board' ? '<span class="nb-d-views" id="bd-d-cmt-count">[' + (n.comments || []).length + ']</span>' : '') + '</div>' +
             '<span class="nb-d-date" title="' + escapeHtml(full) + '">' + NB_ICON_CLOCK + escapeHtml(nbRelTime(n.ts || 0)) + '</span>' +
         '</div>' +
         '<div class="nb-d-profile">' +
@@ -10143,6 +10153,8 @@ function bdcRender() {
     const n = bdcPost();
     if(!area || !n) return;
     const comments = n.comments || [];
+    const bdCmtCnt = document.getElementById('bd-d-cmt-count'); /* [변경] 제목 옆 [숫자] = 댓글 수 (댓글을 달거나 지우면 같이 바뀜) */
+    if(bdCmtCnt) bdCmtCnt.textContent = '[' + comments.length + ']';
     const me = user ? user.nick : '';
     let order = comments.map(function(c, i) { return i; });
     if(bdcSortMode === 'liked') order.sort(function(a, b) { return (bdcLikes(comments[b]) - bdcLikes(comments[a])) || (b - a); });
@@ -10163,8 +10175,8 @@ function bdcRender() {
                 });
             }).join('') + '</div>' : '';
             const replyRowHtml = '<div class="reply-input-row" id="bdc-reply-row-' + c.id + '" style="display:none;">' +
-                    '<input type="text" id="bdc-reply-input-' + c.id + '" placeholder="답글을 입력하세요" onkeypress="if(event.keyCode==13) bdcAddReply(\'' + c.id + '\')">' +
-                    '<button onclick="bdcAddReply(\'' + c.id + '\')">등록</button>' +
+                    '<input type="text" id="bdc-reply-input-' + c.id + '" placeholder="답글을 달아보세요" onkeypress="if(event.keyCode==13) bdcAddReply(\'' + c.id + '\')">' +
+                    '<button onclick="bdcAddReply(\'' + c.id + '\')">전송</button>' +
                 '</div>';
             return cmtCardHtml({
                 author: c.author, date: c.date, text: c.text, edited: c.edited,
