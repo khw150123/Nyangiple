@@ -2256,6 +2256,27 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     header.hdr-wrap .hdr-top-actions { margin-left: auto; }
 }
 </style>
+<style>
+/* [변경] 설명창/호버 안내 - '구독하기' 말풍선과 같은 모양 */
+.logo-hover-tip, .desc-tooltip, .share-hover-tip, .cloud-help-tip, .danger-help-tip, #nyang-instant-tip,
+.nb-d-sns[data-tip]:hover::after, .share-hover-wrap[data-tip]:hover::after { background:#2b2b2b; color:#fff; border:0; border-radius:8px; font-weight:normal; line-height:1.2; box-shadow:0 2px 8px rgba(0,0,0,.25); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
+/* 짧은 안내: 글자 크기와 여백도 동일 */
+.logo-hover-tip, .share-hover-tip, .danger-help-tip, #nyang-instant-tip,
+.nb-d-sns[data-tip]:hover::after, .share-hover-wrap[data-tip]:hover::after { padding:11px 18px; font-size:16px; }
+/* 긴 설명: 읽기 좋게 기존 글자 크기와 너비 유지 */
+.desc-tooltip, .cloud-help-tip { box-sizing:border-box; padding:11px 18px; line-height:1.5; }
+/* 꼬리(삼각형) */
+.logo-hover-tip::after { border-width:0 7px 7px; border-color:transparent transparent #2b2b2b; }
+.desc-tooltip::after { margin-left:-7px; border-width:7px 7px 0; border-color:#2b2b2b transparent transparent; }
+.desc-tooltip.fx.below::after { border-width:0 7px 7px; border-color:transparent transparent #2b2b2b; }
+.share-hover-tip::after, .cloud-help-tip::after, .danger-help-tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-7px; border:7px solid transparent; border-bottom:0; border-top-color:#2b2b2b; }
+.cloud-help-tip::after { left:20px; }
+@media (max-width:768px) and (orientation:portrait) { .cloud-help-tip::after { left:50%; } }
+.nb-d-sns[data-tip]:hover::after, .share-hover-wrap[data-tip]:hover::after { left:50%; transform:translateX(-50%); margin-top:9px; }
+.nb-d-sns[data-tip]:hover::before, .share-hover-wrap[data-tip]:hover::before { content:""; position:absolute; left:50%; top:100%; margin:2px 0 0 -7px; border:7px solid transparent; border-top:0; border-bottom-color:#2b2b2b; z-index:5000; pointer-events:none; }
+#nyang-instant-tip::before { content:""; position:absolute; top:-7px; left:var(--arrow-x,50%); margin-left:-7px; border:7px solid transparent; border-top:0; border-bottom-color:#2b2b2b; }
+#nyang-instant-tip.up::before { top:100%; border:7px solid transparent; border-bottom:0; border-top-color:#2b2b2b; }
+</style>
 </head>
 <body>
 
@@ -11589,15 +11610,18 @@ updateShuffleEndBtn();
     function makeTip() {
         tip = document.createElement('div');
         tip.id = 'nyang-instant-tip';
-        tip.style.cssText = 'position:fixed;left:0;top:0;display:none;z-index:2147483647;pointer-events:none;background:#fff;color:#000;border:1px solid #000;padding:1px 4px;font-size:12px;font-weight:normal;line-height:1.4;white-space:pre-wrap;word-break:break-all;max-width:min(480px,90vw);box-sizing:border-box;text-align:left;';
+        tip.style.cssText = 'position:fixed;left:0;top:0;display:none;z-index:2147483647;pointer-events:none;white-space:pre-wrap;word-break:break-all;max-width:min(480px,90vw);box-sizing:border-box;text-align:left;';
     }
     function place() {
         if (!tip) return;
         var w = tip.offsetWidth, h = tip.offsetHeight;
         var vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
-        var x = mx + 12, y = my + 20;
+        var x = Math.max(2, mx - w / 2), y = my + 28;
+        var up = false;
         if (x + w > vw - 2) x = Math.max(2, vw - w - 2);
-        if (y + h > vh - 2) y = Math.max(2, my - h - 8);
+        if (y + h > vh - 2) { y = Math.max(2, my - h - 14); up = true; }
+        tip.classList.toggle('up', up);
+        tip.style.setProperty('--arrow-x', Math.max(15, Math.min(w - 15, mx - x)) + 'px');
         tip.style.left = x + 'px';
         tip.style.top = y + 'px';
     }
