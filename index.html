@@ -1270,7 +1270,7 @@
         }
         /* [신규] PC/가로모드 - 영상 위 찜 버튼: 이미지가 잘리지 않고 전부 보이게 + 조금 크게 (제목 칸을 너무 좁히지 않도록 최대 330px / 가로 줄의 48%) */
         @media (orientation: landscape) {
-            #top-jjim-slot { flex: 0 0 auto; width: min(330px, 48%); overflow: visible; }
+            #top-jjim-slot { flex: 0 0 auto; width: min(200px, 48%); overflow: visible; }
             #top-jjim-slot #jjim-box { width: 100%; margin-left: 0; }
         }
         /* [신규] PC/가로모드 - 홈(추천): 한 줄에 섹션 2개씩 (태그|HOT, 이슈|자작, 인증|타임워프). 숨겨진 섹션이 있으면 짝꿍이 한 줄을 다 씀. 세로모드는 그대로 */
@@ -1310,6 +1310,20 @@
         #jjim-box .css-btn-star, .ch-sub-img-btn .css-btn-star { fill:#fff; }
         #jjim-box .jjim-count-pill, .ch-sub-img-btn .ch-sub-img-pill { border:0; border-radius:5px; border-radius:1.3cqw; background:#fff; box-shadow:none; color:#2f94b5; text-shadow:0.06em 0.06em 0 #bdbdbd; }
         .ch-sub-img-btn .ch-sub-img-pill { border-radius:4px; border-radius:3.6cqw; }
+        /* [변경] 찜 버튼 - 사진(찜하기 + 찜 수 알약)을 픽셀 단위로 측정해 똑같이: 비율 1858:575, 하늘색 그라데이션(#5bc0de→#3098b5), 위쪽 밝은 띠, 어두운 테두리, 흰 글씨+위로 0.8cqw 진한 그림자, 숫자칸 흰 알약(Arial 굵게, 회색 위쪽 그림자), 별은 흐림 없이 선명하게. 구독 버튼은 그대로 */
+        #jjim-box .jjim-btn-img { aspect-ratio:1858 / 575; }
+        #jjim-box .jjim-bar { left:0; right:0; top:0; bottom:0; padding:0 0 0 0.3cqw; border-style:solid; border-width:0.52cqw; border-color:#439db8 #3f9ab5 #37839a #3f9ab5; border-radius:4.1cqw; background:linear-gradient(#5bc0de,#3098b5); box-shadow:inset 0 0.65cqw 0 #7ccde6, 0 0.5cqw 1.6cqw rgba(0,0,0,.10); }
+        #jjim-box .jjim-label { font-size:10.9cqw; position:relative; top:-0.65cqw; font-weight:500; line-height:1; letter-spacing:0; margin-right:2.8cqw; text-shadow:0 -0.8cqw 0 #3a869d; }
+        #jjim-box .css-btn-star { width:9.6cqw; height:9.6cqw; margin-right:2.85cqw; position:relative; top:1.15cqw; fill:#fff; stroke:none; stroke-width:0; filter:none; shape-rendering:geometricPrecision; }
+        #jjim-box .jjim-count-pill { margin-left:0; height:12.48cqw; min-width:24.38cqw; padding:0 3.2cqw; border-radius:2.58cqw; background:#fff; color:#2f97b4; font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:8.1cqw; line-height:1; text-shadow:0 -0.75cqw 0 #bfbfbf; position:relative; top:0.46cqw; }
+        /* [변경] 모바일 세로 - 같은 모양으로 맞추되 너무 커지지 않게 최대 330px, 가운데 정렬 (찜 버튼 자리: 제목 위) */
+        #jjim-top-slot #jjim-box { max-width:200px; margin-left:auto; margin-right:auto; }
+        /* [변경] 구독 버튼 - 찜 버튼과 똑같은 모양(비율 1858:575, 하늘색 그라데이션, 테두리, 흰 글씨+위쪽 그림자, 흰 알약 숫자칸, 선명한 회전 별). 버튼 폭(최대 280px)과 구독중 흑백(.on)·눌렀을 때 모션은 그대로 */
+        .ch-sub-img-btn .ch-sub-img-wrap { aspect-ratio:1858 / 575; }
+        .ch-sub-img-btn .ch-sub-bar { left:0; right:0; top:0; bottom:0; padding:0 0 0 0.3cqw; border-style:solid; border-width:0.52cqw; border-color:#439db8 #3f9ab5 #37839a #3f9ab5; border-radius:4.1cqw; background:linear-gradient(#5bc0de,#3098b5); box-shadow:inset 0 0.65cqw 0 #7ccde6, 0 0.5cqw 1.6cqw rgba(0,0,0,.10); }
+        .ch-sub-img-btn .ch-sub-label { font-size:calc(10.9cqw + 2.8px); position:relative; top:-0.65cqw; font-weight:500; line-height:1; letter-spacing:0; margin-right:2.8cqw; text-shadow:0 -0.8cqw 0 #3a869d; }
+        .ch-sub-img-btn .css-btn-star { width:calc(9.6cqw + 2.8px); height:calc(9.6cqw + 2.8px); margin-right:2.85cqw; position:relative; top:1.15cqw; fill:#fff; stroke:none; stroke-width:0; filter:none; shape-rendering:geometricPrecision; }
+        .ch-sub-img-btn .ch-sub-img-pill { margin-left:0; height:12.48cqw; min-width:24.38cqw; padding:0 3.2cqw; border:0; border-radius:2.58cqw; background:#fff; box-shadow:none; color:#2f97b4; font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:8.1cqw; line-height:1; text-shadow:0 -0.75cqw 0 #bfbfbf; position:relative; top:0.46cqw; }
         /* [추가] 찜/구독 버튼 호버 안내말풍선 (페이드인) */
         #btn-hover-tip { position:fixed; z-index:2147483000; left:0; top:0; padding:11px 18px; background:#2b2b2b; color:#fff; font-size:16px; line-height:1.2; border-radius:8px; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .25s ease; font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; box-shadow:0 2px 8px rgba(0,0,0,.25); }
         #btn-hover-tip.show { opacity:1; }
@@ -1770,7 +1784,9 @@
         .nb-d-sns[data-tip], .share-hover-wrap[data-tip] { position:relative; }
         .nb-d-sns[data-tip]:hover::after, .share-hover-wrap[data-tip]:hover::after { content:attr(data-tip); position:absolute; left:0; top:100%; margin-top:2px; background:#fff; color:#000; border:1px solid #000; padding:1px 4px; font-size:12px; font-weight:normal; line-height:1.4; white-space:nowrap; z-index:5000; pointer-events:none; }
         /* [신규] 영상 화면 장르(예: 편집물) 파란 알약 - 이미지 대신 CSS로 만듦 (색/모양은 원래 이미지와 같게) */
-        .genre-pill-css { position:absolute; top:0; left:0; right:0; bottom:0; z-index:1; display:block; box-sizing:border-box; border-radius:999px; pointer-events:none; background:linear-gradient(rgba(255,255,255,0.07), rgba(255,255,255,0) 40%), #45b7d9; box-shadow:inset 0 0 0 0.5px rgba(150,214,231,0.7); }
+        .genre-pill-css { position:absolute; top:0; left:0; right:0; bottom:0; z-index:1; display:block; box-sizing:border-box; border-radius:4px; pointer-events:none; background:#2f96b4; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.10), inset 0 0 4px rgba(0,0,0,0.16), 0 1px 0 #237188, 0 2px 4px rgba(0,0,0,0.12); }
+        /* [변경] 장르 글자 - 흰 글자 + 위쪽으로 살짝 비치는 진한 청록 그림자 (사진 속 "게임 실황" 버튼처럼) */
+        .tag-image-container .tag-text-overlay.genre-text-css { font-size:13px; font-weight:normal; padding:0 10px; text-align:center; text-shadow:0 -1px 0 #237188; }
         /* [신규] 영상 화면 "자작" 초록 알약(내 영상 표시) - 이미지 대신 CSS로 만듦 (크기 39x20px, 색/모양은 원래 이미지와 같게) */
         .my-video-badge-css { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:39px; height:20px; border-radius:999px; background:#4cad4c; box-shadow:inset 0 0 0 0.5px rgba(225,255,229,0.5); color:#fff; font-size:12px; font-weight:bold; line-height:1; vertical-align:middle; cursor:default; user-select:none; -webkit-user-select:none; white-space:nowrap; }
         .nb-d-body { padding:18px 6px 8px; font-size:14px; color:#333; line-height:1.9; white-space:pre-wrap; word-break:break-all; }
@@ -1788,6 +1804,14 @@
         .nb-detail { margin-bottom:12px; background:#fff; }
         .nb-form input[type=text], .nb-form textarea { width:100%; box-sizing:border-box; border:1px solid #ccc; border-radius:3px; padding:7px; font-family:inherit; font-size:13px; margin-bottom:8px; }
         .nb-form textarea { min-height:180px; resize:vertical; }
+        /* [신규] 글쓰기 편집 도구 막대 (공지 / 화목한 게시판) */
+        .nb-tools { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
+        .nb-tools button, .nb-tools label.nb-tool-color { box-sizing:border-box; min-width:30px; height:28px; padding:0 8px; font-size:13px; line-height:1; color:#333; background:linear-gradient(#fff,#e6e6e6); border:1px solid #adadad; border-radius:3px; cursor:pointer; user-select:none; -webkit-user-select:none; display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+        .nb-tools button:hover, .nb-tools label.nb-tool-color:hover { background:#e6e6e6; }
+        .nb-tools .nb-tool-color input { width:18px; height:18px; padding:0; border:0; background:none; margin-left:4px; cursor:pointer; }
+        .nb-preview { display:none; border:1px dashed #aaa; border-radius:3px; padding:10px; margin-bottom:8px; background:#fafafa; font-size:14px; color:#333; line-height:1.7; white-space:pre-wrap; word-break:break-all; min-height:40px; }
+        .nb-d-body a, .nb-preview a { color:#337ab7; text-decoration:underline; word-break:break-all; }
+        .nb-d-body hr, .nb-preview hr { border:0; border-top:1px solid #ccc; margin:10px 0; }
         .nb-form label.nb-pin-label { display:block; font-size:12px; color:#555; margin-bottom:8px; cursor:pointer; }
         .nb-btn-row { display:flex; gap:6px; }
         .nb-btn { padding:6px 16px; font-size:13px; border:1px solid #adadad; border-radius:3px; background:linear-gradient(#fff,#e6e6e6); color:#333; cursor:pointer; }
@@ -2547,6 +2571,9 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                                 <div class="cti-box"><input type="text" id="cloud-text-input-field" placeholder="자막 입력" maxlength="60" autocomplete="off" onkeypress="if(event.keyCode==13) confirmCloudTextInput()"></div>
                             </div>
                             <div class="cti-btns">
+                                <button type="button" class="cti-sz" id="cti-size-minus" onclick="cloudSizeStep(-1)" title="구름 크기 작게">가−</button>
+                                <span class="cti-sz-label" id="cti-size-label" title="구름 크기">100%</span>
+                                <button type="button" class="cti-sz" id="cti-size-plus" onclick="cloudSizeStep(1)" title="구름 크기 크게">가+</button>
                                 <button class="cti-ok" onclick="confirmCloudTextInput()">확인</button>
                                 <button onclick="confirmCloudBundleInput()" title="입력한 글자를 10개로 뭉쳐서 이 자리에 띄웁니다">구름뭉치</button>
                                 <button onclick="cancelCloudTextInput()">취소</button>
@@ -2633,7 +2660,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
 
                 <div id="v-detail-info" style="padding:15px; font-size:12px; border:1px solid #eee; margin-top:8px; text-align: left; background: #fdfdfd; position: relative;"></div>
                 <div id="cloud-write-home" style="display:none;">
-                    <div id="jjim-box" onclick="handleJjim()"><div class="jjim-btn-img" style="opacity:0.55; filter:grayscale(40%);"><span class="jjim-bar" role="img" aria-label="찜 하기"><svg class="css-btn-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.1l-5.8 3.3 1.3-6.5L2.7 9.4l6.5-.8z"/></svg><span class="jjim-label">찜 하기</span><span class="jjim-count-pill"><span id="jjim-val">0</span></span></span></div></div>
+                    <div id="jjim-box" onclick="handleJjim()"><div class="jjim-btn-img" style="opacity:0.55; filter:grayscale(40%);"><span class="jjim-bar" role="img" aria-label="찜 하기"><svg class="css-btn-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.1l-5.8 3.3 1.3-6.5L2.7 9.4l6.5-.8z"/></svg><span class="jjim-label">찜하기</span><span class="jjim-count-pill"><span id="jjim-val">0</span></span></span></div></div>
                     <div id="cloud-write-box" style="text-align:left;">
                         <div style="display:flex; gap:6px; align-items:stretch;">
                             <input type="text" id="cloud-write-input" maxlength="60" autocomplete="off" placeholder="구름자막 달기 (엔터)" style="flex:1 1 auto; min-width:0; box-sizing:border-box; font-size:12px; padding:4px 8px; border:1px solid #ddd; border-radius:3px; outline:none;">
@@ -2811,7 +2838,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 <div id="notice-board">
                     <div id="nb-write-form" class="nb-form" style="display:none;">
                         <input type="text" id="nb-write-title" maxlength="80" placeholder="제목" autocomplete="off">
-                        <textarea id="nb-write-content" placeholder="내용을 입력해주세요."></textarea>
+                        <div class="nb-tools"><button type="button" title="굵게" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','b')"><b>B</b></button><button type="button" title="기울임꼴" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','i')"><i>I</i></button><button type="button" title="밑줄" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','u')"><u>U</u></button><button type="button" title="취소선" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','s')"><s>S</s></button><button type="button" title="글자 크게" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','big')">가+</button><button type="button" title="글자 작게" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','small')">가-</button><label class="nb-tool-color" title="글자 색 (선택한 글자에 적용)">색<input type="color" value="#d9504c" onchange="nbFmt('nb-write-content','color',this.value)"></label><button type="button" title="가운데 정렬" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','center')">가운데</button><button type="button" title="줄바꿈 넣기" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','br')">줄바꿈</button><button type="button" title="구분선" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','hr')">구분선</button><button type="button" title="링크(URL) 넣기" onmousedown="event.preventDefault()" onclick="nbFmt('nb-write-content','url')">링크</button><button type="button" title="미리보기" onclick="nbTogglePreview('nb-write-content','nb-write-preview')">미리보기</button></div>
+                        <textarea id="nb-write-content" placeholder="내용을 입력해주세요."></textarea><div id="nb-write-preview" class="nb-preview"></div>
                         <label class="nb-pin-label"><input type="checkbox" id="nb-write-pin"> 상단 고정 (공지 표시)</label>
                         <div class="nb-btn-row">
                             <button type="button" class="nb-btn primary" id="nb-write-submit" onclick="submitNoticeWrite()">등록</button>
@@ -2838,7 +2866,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 <div id="board-board">
                     <div id="bd-write-form" class="nb-form" style="display:none;">
                         <input type="text" id="bd-write-title" maxlength="80" placeholder="제목" autocomplete="off">
-                        <textarea id="bd-write-content" placeholder="내용을 입력해주세요."></textarea>
+                        <div class="nb-tools"><button type="button" title="굵게" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','b')"><b>B</b></button><button type="button" title="기울임꼴" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','i')"><i>I</i></button><button type="button" title="밑줄" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','u')"><u>U</u></button><button type="button" title="취소선" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','s')"><s>S</s></button><button type="button" title="글자 크게" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','big')">가+</button><button type="button" title="글자 작게" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','small')">가-</button><label class="nb-tool-color" title="글자 색 (선택한 글자에 적용)">색<input type="color" value="#d9504c" onchange="nbFmt('bd-write-content','color',this.value)"></label><button type="button" title="가운데 정렬" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','center')">가운데</button><button type="button" title="줄바꿈 넣기" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','br')">줄바꿈</button><button type="button" title="구분선" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','hr')">구분선</button><button type="button" title="링크(URL) 넣기" onmousedown="event.preventDefault()" onclick="nbFmt('bd-write-content','url')">링크</button><button type="button" title="미리보기" onclick="nbTogglePreview('bd-write-content','bd-write-preview')">미리보기</button></div>
+                        <textarea id="bd-write-content" placeholder="내용을 입력해주세요."></textarea><div id="bd-write-preview" class="nb-preview"></div>
                         <label class="nb-pin-label" id="bd-pin-label" style="display:none;"><input type="checkbox" id="bd-write-pin"> 상단 고정 (공지 표시)</label>
                         <div class="nb-btn-row">
                             <button type="button" class="nb-btn primary" id="bd-write-submit" onclick="submitBoardWrite()">등록</button>
@@ -2858,8 +2887,10 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         </section>
         <!-- [신규] 신고 게시판 -->
         <style>
-            .v-report-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box; height:33px; min-width:80px; padding:0 13px 0 10px; border-radius:10px; color:#fff; font-weight:bold; font-size:15px; line-height:1; cursor:pointer; user-select:none; -webkit-user-select:none; background:linear-gradient(#ee5f5b 0%, #d9504c 45%, #bf3a33 100%); border:2px solid #b0403c; border-bottom-color:#983330; box-shadow:inset 0 3px 0 rgba(255,175,170,.55), 0 4px 8px rgba(0,0,0,.12); }
-            .v-report-btn .v-report-txt { text-shadow:-2px -2px 0 rgba(110,20,20,.5); }
+            /* [변경] 신고 버튼 - 사진(빨간 알림 모양 + 신고)을 픽셀 단위로 측정해 똑같이 CSS로: 비율 685:300, 빨간 그라데이션, 위쪽 밝은 띠, 어두운 테두리, 흰 글씨+위로 진한 그림자, 선명한 흰 종 모양. 크기는 --u(1u=버튼 폭의 1%)만 바꾸면 전체가 비례해서 변함 */
+            .v-report-btn { --u:0.8px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; position:relative; width:calc(100 * var(--u)); aspect-ratio:685 / 300; padding:0 0 0 calc(4.6 * var(--u)); border-style:solid; border-width:calc(1.46 * var(--u)); border-color:#c44742 #be433c #a63b36 #be433c; border-radius:calc(7.3 * var(--u)); color:#fff; font-weight:500; font-size:calc(19.5 * var(--u)); line-height:1; white-space:nowrap; cursor:pointer; user-select:none; -webkit-user-select:none; background:linear-gradient(#ee5f5b,#bd3630); box-shadow:inset 0 calc(2.04 * var(--u)) 0 #f37f7a, 0 calc(1.8 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,.05); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
+            .v-report-btn svg { flex:none; display:block; width:calc(21.17 * var(--u)); height:calc(30.95 * var(--u)); margin-right:calc(8.39 * var(--u)); position:relative; left:calc(-0.36 * var(--u)); overflow:visible; }
+            .v-report-btn .v-report-txt { position:relative; top:calc(-0.35 * var(--u)); text-shadow:0 calc(-2.04 * var(--u)) 0 #98302c; }
             .v-report-btn:hover { filter:brightness(1.06); }
             .v-report-btn:active { transform:translateY(1px); }
             .rp-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.6); z-index:6000; justify-content:center; align-items:center; }
@@ -3729,11 +3760,12 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         renderList(); 
     }
 
-    function shoot(txt, type="normal", x=null, y=null, skipFeedRender=false) {
+    function shoot(txt, type="normal", x=null, y=null, skipFeedRender=false, size=null) {
         if(video.paused) return null;
         const d = document.createElement('div');
         d.className = 'cloud';
         if (type === "strong") d.classList.add('cloud-strong'); /* [신규] 강조 구름 */
+        if (size && size !== 1) { d.classList.add('cloud-sized'); d.style.setProperty('--cs', size); } /* [신규] 구름 크기 조절 */
         d.innerText = txt;
         let targetX = x || (Math.random() * 70 + 10) + "%";
         let targetY = y || (Math.random() * 80 + 5) + "%";
@@ -3808,7 +3840,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         let anyCloudFiredThisTick = false;
         currentPlayingItem.savedClouds.forEach(c => {
             if(c.time === currentTime && !c.fired) {
-                shoot(c.text, c.strong ? "strong" : "normal", c.x, c.y, true);
+                shoot(c.text, c.strong ? "strong" : "normal", c.x, c.y, true, c.size);
                 c.fired = true; 
                 anyCloudFiredThisTick = true;
             }
@@ -4175,7 +4207,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                             <span class="share-hover-wrap" data-tip="공유하기"><img src="${NB_SNS_IMG[4]}" alt="공유하기" class="vshare-sns-img" style="margin:0; padding:0; display:block; flex-shrink:0; height:40px; width:53px;" onclick="shareVideoSns('share')"></span>
                         </div>
             </div>
-            <div id="v-report-row" style="margin-top:4px; margin-bottom:6px;"><span class="v-report-btn" role="button" onclick="openVideoReport()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" shape-rendering="geometricPrecision" style="display:block; overflow:visible;"><g fill="rgba(120,20,20,.55)" transform="translate(0 2.4)"><path d="M12 2.2c-.9 0-1.6.7-1.6 1.6v.6C7.6 5.1 6 7.5 6 10.4v4l-2 2.2v1h16v-1l-2-2.2v-4c0-2.9-1.6-5.3-4.4-6v-.6c0-.9-.7-1.6-1.6-1.6z"/><path d="M10 19h4c0 1.1-.9 2-2 2s-2-.9-2-2z"/></g><g fill="#fff"><path d="M12 2.2c-.9 0-1.6.7-1.6 1.6v.6C7.6 5.1 6 7.5 6 10.4v4l-2 2.2v1h16v-1l-2-2.2v-4c0-2.9-1.6-5.3-4.4-6v-.6c0-.9-.7-1.6-1.6-1.6z"/><path d="M10 19h4c0 1.1-.9 2-2 2s-2-.9-2-2z"/></g></svg><span class="v-report-txt">신고</span></span></div>
+            <div id="v-report-row" style="margin-top:4px; margin-bottom:6px;"><span class="v-report-btn" role="button" onclick="openVideoReport()"><svg viewBox="515 94 145 212" aria-hidden="true" shape-rendering="geometricPrecision" style="display:block; overflow:visible;"><rect x="573" y="287" width="28" height="19" rx="9.5" fill="#98302c" fill-opacity=".5"/><path fill="#fff" d="M581 127Q587 122 593 127C599 129 604 134 606 141C612 146 621 152 624 160C627 172 628 192 630 204C637 215 649 230 654 242Q657 247 656 251Q655 258 648 258L526 258Q519 258 518 251Q517 247 520 243C525 230 537 215 544 204C546 192 547 172 550 160C553 152 562 146 568 141C570 134 575 129 581 127Z"/><rect x="573" y="273" width="28" height="19" rx="9.5" fill="#fff"/></svg><span class="v-report-txt">신고</span></span></div>
             <div id="v-top-profile-row" style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="display:inline-flex; align-items:center; gap:4px; vertical-align:middle; cursor:pointer;" title="채널 보기" onclick="showUserChannel('${currentPlayingItem.author.replace(/'/g, "\\'")}')"><img src="${getUserProfileImgByNick(currentPlayingItem.author)}" alt="author" style="width:30px; height:30px; border-radius:0; object-fit:cover; vertical-align:middle;"><span style="color:#578ab6;">${escapeHtml(currentPlayingItem.author)}</span></span>
                 ${topSubHtml}
@@ -4183,7 +4215,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
             </div>
             <div style="margin-top:10px;"><div class="tag-image-container" style="margin-left: 0;">
                             <span class="genre-pill-css"></span>
-                            <div class="tag-text-overlay">${currentPlayingItem.genre}</div>
+                            <div class="tag-text-overlay genre-text-css">${currentPlayingItem.genre}</div>
                         </div></div>
             <div class="v-capsule-list" style="min-width:0;">
                         <div class="v-capsule-item" title="조회수">
@@ -8152,7 +8184,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         const overlay = document.getElementById('cloud-text-input-overlay');
         overlay.style.display = 'none';
         if(!txt || !pendingCloudClickInfo) { pendingCloudClickInfo = null; return; }
-        submitCloudText(txt, pendingCloudClickInfo.clickX, pendingCloudClickInfo.clickY, null, !!strongCloudMode);
+        submitCloudText(txt, pendingCloudClickInfo.clickX, pendingCloudClickInfo.clickY, null, !!strongCloudMode, window.cloudSizeScale || 1);
         pendingCloudClickInfo = null;
     }
 
@@ -8175,13 +8207,14 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         pendingCloudClickInfo = null;
         const atTime = Math.floor(video.currentTime || 0);
         const strong = !!strongCloudMode; /* [신규] 강조 구름 모드일 때는 뭉친 구름도 강조 구름으로 */
+        const csize = window.cloudSizeScale || 1; /* [신규] 구름 크기 */
 
         if(!currentPlayingItem.savedClouds) currentPlayingItem.savedClouds = [];
         const BUNDLE_COUNT = 10;
         for(let i = 0; i < BUNDLE_COUNT; i++) {
             const bx = clamp(cx + (Math.random() * 2 - 1) * 6, 0, 90).toFixed(1) + '%';
             const by = clamp(cy + (Math.random() * 2 - 1) * 8, 0, 90).toFixed(1) + '%';
-            shoot(txt, strong ? "strong" : "normal", bx, by, true);
+            shoot(txt, strong ? "strong" : "normal", bx, by, true, csize);
             currentPlayingItem.savedClouds.push({
                 text: txt,
                 time: atTime,
@@ -8189,7 +8222,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 y: by,
                 fired: true,
                 author: user ? user.nick : '익명',
-                ...(strong ? { strong: true } : {})
+                ...(strong ? { strong: true } : {}),
+                ...(csize !== 1 ? { size: csize } : {})
             });
         }
         renderCloudLiveFeedBox();
@@ -8218,9 +8252,9 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
         }
     }
 
-    function submitCloudText(txt, clickX, clickY, atTime=null, strong=false) {
+    function submitCloudText(txt, clickX, clickY, atTime=null, strong=false, size=1) {
         const cloudTime = (atTime !== null && atTime !== undefined) ? atTime : Math.floor(video.currentTime);
-        const pos = shoot(txt, strong ? "strong" : "normal", clickX, clickY); 
+        const pos = shoot(txt, strong ? "strong" : "normal", clickX, clickY, false, size); 
         userStats.cloud++; 
         /* [수정] 자막 등록마다 채널 페이지 전체(프로필/배너/작성자 전체 영상목록/업로드 상태 등)를
            다시 그리던 updateChannel() 호출을 제거 - 재생 화면에는 보이지도 않는 부분을 매번 다시 그려서
@@ -8238,7 +8272,8 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
                 y: pos ? pos.y : clickY,
                 fired: true,
                 author: user ? user.nick : '익명',
-                ...(strong ? { strong: true } : {})
+                ...(strong ? { strong: true } : {}),
+                ...(size && size !== 1 ? { size: size } : {})
             });
 
             const target = db.find(v => v.id === currentPlayingItem.id);
@@ -9916,6 +9951,77 @@ function nbShareButtonsHtml(kind, n) {
         btn(4, '공유하기', 'shareNbSns(' + q + ', \'share\')');
 }
 
+/* ===== [신규] 글 편집 기능 (굵게/기울임/밑줄/취소선/크기/색/가운데/줄바꿈/구분선/링크) - 글 내용에 [b]..[/b] 같은 표시를 넣어 저장하고, 글을 볼 때 꾸며서 보여줌 (기존 글은 그대로) ===== */
+function nbRichHtml(text) {
+    let s = escapeHtml(text);
+    const hold = [];
+    const put = function(h) { hold.push(h); return '\u0001' + (hold.length - 1) + '\u0001'; };
+    const U = '(https?:\\/\\/(?:(?!&quot;|&#39;|&lt;|&gt;)[^\\s\\[\\]\\u0001])+)';
+    s = s.replace(new RegExp('\\[url=' + U + '\\]([\\s\\S]*?)\\[\\/url\\]', 'g'), function(m, u, t) {
+        return put('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>');
+    });
+    s = s.replace(new RegExp(U, 'g'), function(u) {
+        return put('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>');
+    });
+    s = s.replace(/\u0001(\d+)\u0001/g, function(m, i) { return hold[+i]; });
+    const pair = function(tag, open, close) {
+        s = s.replace(new RegExp('\\[' + tag + '\\]([\\s\\S]*?)\\[\\/' + tag + '\\]', 'g'), open + '$1' + close);
+    };
+    pair('b', '<strong>', '</strong>');
+    pair('i', '<em>', '</em>');
+    pair('u', '<u>', '</u>');
+    pair('s', '<s>', '</s>');
+    pair('big', '<span style="font-size:1.4em;">', '</span>');
+    pair('small', '<span style="font-size:0.8em;">', '</span>');
+    pair('center', '<div style="text-align:center;">', '</div>');
+    s = s.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g, '<span style="color:$1;">$2</span>');
+    s = s.replace(/\[hr\]/g, '<hr>');
+    return s;
+}
+
+function nbPlainText(text) {
+    return String(text || '').replace(/\[\/?(?:b|i|u|s|big|small|center|url|color)(?:=[^\]]*)?\]/g, '').replace(/\[hr\]/g, ' ');
+}
+
+function nbFmt(id, tag, arg) {
+    const ta = document.getElementById(id);
+    if(!ta) return;
+    const st = ta.selectionStart || 0, en = ta.selectionEnd || 0;
+    const v = ta.value, sel = v.slice(st, en);
+    let ins = '', caret = null;
+    if(tag === 'br') { ins = '\n'; }
+    else if(tag === 'hr') { ins = '\n[hr]\n'; }
+    else if(tag === 'url') {
+        let u = prompt('이동할 주소(URL)를 입력하세요.', 'https://');
+        if(!u) return;
+        u = u.trim();
+        if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        if(/[\s\[\]]/.test(u)) { alert('주소에 공백이나 대괄호가 들어갈 수 없습니다.'); return; }
+        ins = '[url=' + u + ']' + (sel || u) + '[/url]';
+    } else {
+        const open = tag === 'color' ? '[color=' + arg + ']' : '[' + tag + ']';
+        const close = '[/' + tag + ']';
+        ins = open + sel + close;
+        if(!sel) caret = st + open.length;
+    }
+    ta.value = v.slice(0, st) + ins + v.slice(en);
+    const pos = caret !== null ? caret : st + ins.length;
+    ta.focus();
+    try { ta.setSelectionRange(pos, pos); } catch(e) {}
+}
+
+/* 미리보기는 글을 고치거나 글쓰기/수정/등록/취소 버튼을 누르면 자동으로 닫힘 */
+document.addEventListener('input', function(e) { const t = e.target; if(t && (t.id === 'nb-write-content' || t.id === 'bd-write-content')) { const pv = document.getElementById(t.id.replace('content', 'preview')); if(pv) pv.style.display = 'none'; } });
+document.addEventListener('click', function(e) { const t = e.target; if(t && t.closest && t.closest('.nb-write-btn, .nb-btn')) { ['nb-write-preview', 'bd-write-preview'].forEach(function(i) { const pv = document.getElementById(i); if(pv) pv.style.display = 'none'; }); } }, true);
+
+function nbTogglePreview(tid, pid) {
+    const ta = document.getElementById(tid), pv = document.getElementById(pid);
+    if(!ta || !pv) return;
+    if(pv.style.display === 'block') { pv.style.display = 'none'; return; }
+    pv.innerHTML = nbRichHtml(ta.value) || '<span style="color:#999;">내용이 없습니다.</span>';
+    pv.style.display = 'block';
+}
+
 function nbBuildDetail(kind, n, btnHtml) {
     const isMe = !!(user && user.nick === n.author);
     const img = getUserProfileImgByNick(n.author);
@@ -9933,7 +10039,7 @@ function nbBuildDetail(kind, n, btnHtml) {
             '</div>' +
             '<div class="nb-d-share">' + nbShareButtonsHtml(kind, n) + '</div>' +
         '</div>' +
-        '<div class="nb-d-body">' + escapeHtml(n.content) + '</div>' +
+        '<div class="nb-d-body">' + nbRichHtml(n.content) + '</div>' +
         (n.edited ? '<div class="nb-d-edited">수정됨 ' + escapeHtml(nbFullTime(n.edited)) + '</div>' : '') +
         btnHtml;
 }
@@ -9972,7 +10078,7 @@ function shareNbPost(kind, id) {
     if(!n) return;
     const url = nbShareUrl(kind, id);
     const head = (kind === 'board' ? '[냥이플 화목한 게시판] ' : '[냥이플 공지사항] ') + n.title;
-    const preview = String(n.content || '').replace(/\s+/g, ' ').slice(0, 80);
+    const preview = nbPlainText(n.content).replace(/\s+/g, ' ').slice(0, 80);
     const link = { mobileWebUrl: url, webUrl: url };
     const fallback = function() {
         if(navigator.share) {
@@ -11542,6 +11648,11 @@ updateShuffleEndBtn();
 #cloud-text-input-overlay.cti.cti-up .cti-btns { top:auto; bottom:calc(100% + 6px); }
 #cloud-text-input-overlay.cti .cti-btns button { font-size:12px; font-weight:bold; line-height:1; padding:7px 11px; border:1px solid rgba(255,255,255,0.28); border-radius:14px; cursor:pointer; color:#fff; background:rgba(18,18,20,0.88); }
 #cloud-text-input-overlay.cti .cti-btns button.cti-ok { background:#3a7bd5; border-color:#3a7bd5; }
+/* [신규] 구름 크기 조절 (입력칸 버튼줄의 가− / 100% / 가+) + 크기가 바뀐 구름 */
+#cloud-text-input-overlay.cti .cti-btns button.cti-sz { padding:7px 8px; }
+#cloud-text-input-overlay.cti .cti-btns .cti-sz-label { align-self:center; min-width:38px; text-align:center; font-size:12px; font-weight:bold; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.8); }
+.cloud.cloud-sized { font-size: calc(14px * var(--cs, 1)); }
+@media (max-width: 768px) { .cloud.cloud-sized { font-size: calc(11px * var(--cs, 1)); } }
 </style>
 <script>
 /* [신규] 구름 자막 입력칸 드래그 이동 - 칸의 글자 시작 위치가 그대로 자막이 달리는 위치가 됩니다 (기존 확인/구름뭉치 함수는 그대로 사용) */
@@ -11558,7 +11669,7 @@ updateShuffleEndBtn();
     }
     function shown() { return !!ov && ov.style.display !== 'none'; }
     function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
-    function cloudFont() { return (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 11 : 14; }
+    function cloudFont() { return ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 11 : 14) * (window.cloudSizeScale || 1); }
     function fitField() {
         var cs = getComputedStyle(field);
         cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
@@ -11588,6 +11699,18 @@ updateShuffleEndBtn();
     function focusField() {
         try { if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) field.focus({ preventScroll: true }); } catch (e) {}
     }
+    /* [신규] 구름 크기 조절 - 입력칸 글자도 같은 비율로 커지고 작아져서, 보이는 크기 그대로 달림 */
+    var SIZES = [0.6, 0.8, 1, 1.3, 1.6, 2, 2.5, 3];
+    window.cloudSizeScale = 1;
+    window.cloudSizeStep = function (dir) {
+        if (!q()) return;
+        var i = SIZES.indexOf(window.cloudSizeScale); if (i < 0) i = 2;
+        i = clamp(i + dir, 0, SIZES.length - 1);
+        window.cloudSizeScale = SIZES[i];
+        field.style.fontSize = (16 * window.cloudSizeScale) + 'px';
+        var lb = document.getElementById('cti-size-label'); if (lb) lb.textContent = Math.round(window.cloudSizeScale * 100) + '%';
+        fitField(); place(); focusField();
+    };
     window.cloudBoxOpenCenter = function () {
         if (!q()) return;
         show();
@@ -11708,7 +11831,7 @@ updateShuffleEndBtn();
     tip.id = 'btn-hover-tip';
     document.body.appendChild(tip);
     var cur = null;
-    function findBtn(t){ return t && t.closest ? t.closest('#jjim-box, .ch-sub-img-btn') : null; }
+    function findBtn(t){ return t && t.closest ? t.closest('#jjim-box, .ch-sub-img-btn, .v-report-btn') : null; }
     function place(btn){
         var r = btn.getBoundingClientRect();
         var w = tip.offsetWidth, vw = document.documentElement.clientWidth;
@@ -11720,7 +11843,7 @@ updateShuffleEndBtn();
     }
     function show(btn){
         cur = btn;
-        tip.textContent = btn.id === 'jjim-box' ? '찜 하기' : '구독하기';
+        tip.textContent = btn.id === 'jjim-box' ? '찜 하기' : (btn.classList.contains('v-report-btn') ? '이 동영상을 신고합니다' : '구독하기');
         place(btn);
         tip.classList.add('show');
     }
