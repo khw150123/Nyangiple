@@ -2674,6 +2674,18 @@ html body #related-videos-box { display:none !important; }
     html body .sliding-menu .sm-plaza-sub .nav-icon-btn { padding-left:28px; font-weight:normal; }
 }
 </style>
+<style id="hide-side-related-landscape-pc">
+/* [수정] 가로모드/PC 영상 오른쪽의 "관련 동영상" + "이슈 동영상" 목록을 확실히 숨김 (칸 자체와 안의 목록 모두) */
+@media (orientation: landscape), (min-width: 769px) {
+    html body #side-related-slot,
+    html body #side-related-slot #related-videos-box,
+    html body #player-side-panel #related-videos-box,
+    html body #related-videos-box,
+    html body #related-videos-list,
+    html body #issue-videos-list,
+    html body #issue-videos-title { display:none !important; }
+}
+</style>
 <body>
 
 <input type="file" id="direct-profile-changer" accept="image/*" style="display: none;" onchange="changeProfileDirectly()">
