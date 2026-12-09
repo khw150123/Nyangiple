@@ -2030,6 +2030,12 @@
         .ny-shuffle-btn::before, .ny-shuffle-btn::after { content:none !important; display:none !important; animation:none !important; }
         .ny-shuffle-btn svg { display:none !important; }
         .ny-shuffle-btn:active { transform:scale(0.92); }
+        /* [변경] 홈의 동영상 섹션(자작/태그/타임워프존/추천 동영상) 랜덤 버튼 숨김 */
+        #home-section .ny-shuffle-btn, #home-tab-recommend .ny-shuffle-btn, #home-recommend-section .ny-shuffle-btn { display:none !important; }
+        /* [변경] 홈 추천 탭 - 태그/HOT/이슈/자작/인증채널/타임워프존 섹션은 모두 숨기고, 랜덤으로 아무 영상이나 보여주는 '추천 동영상'만 표시 */
+        #home-tab-recommend > .home-reco-box:not(#home-recommend-section) { display:none !important; }
+        /* [변경] 홈 추천 탭 - 태그 / 타임워프존 섹션은 숨기고, 랜덤으로 뽑은 "추천 동영상"만 보여줌 */
+        #home-daily-tag-section, #home-short-section { display:none !important; }
         /* [신규] 영상 가로 목록 - 밀면 영상이 한 칸씩 딱 맞춰 넘어가도록 (한 번 밀 때 한 칸, 카드가 왼쪽 끝에 정렬됨) */
         .unlucky-scroll-container, .vs-tag-scroll, #subscribe-video-list, #playlist-video-list, #channel-internal-video-list, #home-channel-internal-video-list, #my-jjim-list, #home-my-jjim-list, html:not(.app-mode) #search-result-list { scroll-snap-type:x mandatory; }
         :is(.unlucky-scroll-container, .vs-tag-scroll, #subscribe-video-list, #playlist-video-list, #channel-internal-video-list, #home-channel-internal-video-list, #my-jjim-list, #home-my-jjim-list, html:not(.app-mode) #search-result-list) > * { scroll-snap-align:start; scroll-snap-stop:always; }
@@ -2058,6 +2064,12 @@
         @media (orientation: landscape) {
             body:not(:has(#home-section.active)) .nc-foot { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
         }
+        /* [변경] PC/가로모드 - 카페 방문하기 버튼(홈 랭킹 탭 줄 / 맨 밑 / ≡ 메뉴 / 왼쪽 메뉴) 모두 숨김 */
+        @media (orientation: landscape), (min-width: 769px) {
+            #nc-pc, .nc-foot, .sm-plaza-sub > .nc-row, #nyang-left-nav .nln-nc-row { display: none !important; }
+        }
+        /* [변경] 핸드폰 세로모드 - 홈 맨 밑 카페 방문하기도 숨김 */
+        @media (max-width: 768px) and (orientation: portrait) { .nc-foot { display: none !important; } }
         /* [변경] 핸드폰 세로모드 - 삼선(≡) 메뉴의 랭킹/동영상/채널/광장 글자 크기 키움 (보통 굵기) */
         @media (max-width: 768px) and (orientation: portrait) {
             .sliding-menu .nav-icon-btn[data-sm-sec], .sliding-menu .sm-plaza-btn { font-size: 14px; font-weight: normal; }
@@ -2159,10 +2171,11 @@
             html #mypage-section #my-jjim-list { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
         }
         /* [수정] PC/가로모드 - 홈 추천 동영상도 한 줄에 영상 3개씩 3줄 (영상 크기는 그대로) */
-        #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7) { display:none !important; }
+        #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+13) { display:none !important; }
+        #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+12) { display:flex !important; }
         @media (orientation: landscape) {
             html:not(.app-mode) #home-tab-recommend #home-recommend-scroll { grid-template-columns:repeat(3, calc((100% - 56px) / 4)); }
-            html:not(.app-mode) #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+9) { display:flex !important; }
+            html:not(.app-mode) #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+12) { display:flex !important; }
         }
         /* [변경] 홈 랭킹 탭들(실시간/36h/일간/주간/월간/구름/찜) 영상 크기를 추천 동영상 영상 크기와 똑같이 (칸 폭 = 추천 영상 폭 + 좌우 여백 24px) */
         html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 7px)); justify-content:center; }
@@ -2412,6 +2425,7 @@ body :is(.vc-card,.vc-li):not(.vs-listrow):not(#vcx) .rk-time { order:5 !importa
     html body #home-section #home-tab-recommend > .home-reco-box :is(.vs-tag-scroll,#home-hot-32h,#home-my-uploaded) > .ch-card.ch-card { flex:none !important; width:auto !important; min-width:0 !important; }
     html body #home-section #home-tab-recommend > .home-reco-box :is(.vs-tag-scroll,#home-hot-32h,#home-my-uploaded) > .ch-card.ch-card:nth-child(-n+4) { display:flex !important; }
     html body #home-section #home-tab-recommend > .home-reco-box :is(.vs-tag-scroll,#home-hot-32h,#home-my-uploaded) > .ch-card.ch-card:nth-child(n+5) { display:none !important; }
+    html body #home-section #home-tab-recommend > #home-recommend-section #home-recommend-scroll > .ch-card.ch-card:nth-child(-n+12) { display:flex !important; } /* [변경] 추천 동영상은 12개 */
     html body #home-section #home-tab-recommend .vc-card:not(.vs-listrow):not(#vcx) .vc-title { font-size:18px !important; padding-top:9px !important; }
     html body #home-section #home-tab-recommend .vc-card:not(.vs-listrow):not(#vcx) .vc-author { font-size:12px; padding-top:8px !important; gap:8px; }
     html body #home-section #home-tab-recommend .vc-card:not(.vs-listrow):not(#vcx) .vc-author::before { width:29px; height:18px; }
@@ -2637,15 +2651,15 @@ html body:has(#video-section.active #player-container:not([style*="display: none
 /* ===== [신규] 모바일 세로 홈 배치 - 로고 / 검색 / 로그인 / 섹션 메뉴 / 랭킹 탭 + 공지사항 (랭킹·공지사항은 원래 모양 그대로) ===== */
 @media (orientation: portrait) and (max-width: 768px) {
     /* 맨 위: 로고 → 검색 → 로그인 (세로로 쌓기, 홈에서는 화면과 같이 스크롤) */
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position:static; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:10px; padding:12px; min-height:0; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position:static; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:10px; padding:12px; min-height:0; margin:10px 22px 0; border:1px solid #ddd; border-radius:4px; background:linear-gradient(#fff,#f4f4f4); box-shadow:0 1px 2px rgba(0,0,0,.12); }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-left:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex:none !important; width:100%; justify-content:flex-start; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-right:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex:none !important; width:100%; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:10px; padding:0; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; width:100%; flex:none; min-width:0; margin:0 !important; align-items:center; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; width:86%; flex:none; min-width:0; margin:0 !important; align-items:center; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.search-bg-img, .search-btn-img, .search-btn-css) { display:none !important; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .search-input-overlay { position:static; transform:none; flex:1 1 auto; width:100%; min-width:0; height:42px; box-sizing:border-box; margin:0; padding:0 20px; font-size:16px; color:#333; background:#fff; border:1px solid #cfcfcf !important; border-radius:999px !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.12); outline:none; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .search-input-overlay { position:static; transform:none; flex:1 1 auto; width:100%; min-width:0; height:32px; box-sizing:border-box; margin:0; padding:0 20px; font-size:16px; color:#333; background:#fff; border:1px solid #cfcfcf !important; border-radius:999px !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.12); outline:none; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .search-input-overlay::placeholder { color:#999; opacity:1; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .search-suggest-box { left:0; right:auto; width:100%; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .hdr-top-actions:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; justify-content:flex-end; margin:0; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .hdr-top-actions:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; justify-content:flex-end; margin:0 9px 0 0; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .hdr-top-actions .hdr-top-upload:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .hdr-top-actions .hdr-top-login:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding:0 8px 0 0; font-size:16px; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .hdr-top-actions .hdr-top-login .hdr-lg-ico:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
@@ -2655,15 +2669,16 @@ html body:has(#video-section.active #player-container:not([style*="display: none
 
     /* 로그인 밑: 섹션 메뉴 (원래 있던 섹션만) */
     html body:not(#p1):not(#p2):not(#p3):not(#p4) .container:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex-direction:column; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:block !important; width:auto; align-self:stretch; box-sizing:border-box; margin:12px 12px 0; padding:14px 12px; background:#f4f4f4; border:1px solid #e6e6e6; border-radius:4px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:block !important; width:auto; align-self:stretch; box-sizing:border-box; margin:23px 22px 0; padding:10px 9px 10px; background:#f4f4f4; border:1px solid #e6e6e6; border-radius:4px; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .uinfo-box:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f), html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-kakao:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-title:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size:12px; font-weight:bold; color:#999; padding:6px 14px 8px; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-title.nln-small:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top:14px; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-item:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size:15px; color:#0a7bc4; padding:9px 14px; cursor:pointer; user-select:none; -webkit-user-select:none; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-title:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size:12px; font-weight:bold; color:#999; padding:6px 17px 8px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-title.nln-small:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top:11px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-item:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size:14px; line-height:17.5px; color:#0a7bc4; padding:5px 17px; cursor:pointer; user-select:none; -webkit-user-select:none; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-item.active:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background:#0a84c9; color:#fff; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-divider:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:block !important; height:1px; background:#ddd; margin:14px 14px; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-upload-css:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; width:100%; box-sizing:border-box; }
-    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-nc-row:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex; align-items:center; padding:10px 14px 4px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-divider:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:block !important; height:1px; background:#ddd; margin:10px 17px 11px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-upload-css:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:flex !important; width:100%; box-sizing:border-box; height:48px; padding:0; gap:7px; font-size:17px; justify-content:center; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-upload-css svg:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width:14px; height:14px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-nc-row:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; align-items:center; padding:10px 14px 4px; }
 
     /* 홈 맨 위 큰 검색창은 위(로고 밑)로 올라갔으니 숨김 */
     html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-big-search:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
@@ -7171,7 +7186,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
     function renderHomeRecommend() {
         const box = document.getElementById('home-recommend-section');
         if(!box) return;
-        const vids = nyShuffleArr(db.slice()).slice(0, 9); /* 세로모드는 CSS로 6개(2개×3줄)만 보이고, PC/가로모드는 9개(3개×3줄) */
+        const vids = nyShuffleArr(db.slice()).slice(0, 12); /* 세로모드는 CSS로 6개(2개×3줄)만 보이고, PC/가로모드는 9개(3개×3줄) */
         if(vids.length === 0) { box.style.display = 'none'; box.innerHTML = ''; return; }
         box.innerHTML = `
             <div class="vs-head" style="margin:0;"><div class="vs-head-title"><span>추천 동영상</span></div><span class="ny-shuffle-btn" title="다른 영상 보기" onclick="homeShuffle(event, 'recommend')"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c3 0 4.5 2 6 5s3 5 6 5H21"/><path d="M3 17h3.5c1.6 0 2.7-.6 3.6-1.6"/><path d="M13.5 8.6C14.5 7.6 15.6 7 17.5 7H21"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></svg></span></div>
