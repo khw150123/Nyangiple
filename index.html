@@ -159,14 +159,14 @@
 
         .unlucky-title-img { max-width: 100%; height: auto; display: block; margin-bottom: 12px; }
         /* ===== [신규] 불운의 동영상/32시간 인기/자작 동영상 타이틀 이미지 - PC/가로모드에서도 모바일과 동일한 크기로 고정 ===== */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .unlucky-title-img { max-width: 420px; }
         }
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .home-reco-box { margin-left: -10px; margin-right: -10px; width: calc(100% + 20px); padding-left: 0; padding-right: 0; border-left: none; border-right: none; }
         }
         /* [수정] 모바일/웹앱 세로 - 홈(추천) 영상 소개 섹션 박스(제목 띠 포함)의 가로 길이만 화면 폭에 딱 맞게 넓힘 (티비플처럼). 안쪽 영상 카드/이동 버튼 위치는 기존 그대로 유지 */
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             #home-tab-recommend > .home-reco-box { margin-left: -4px !important; margin-right: -4px !important; width: calc(100% + 8px) !important; padding-left: 14px !important; padding-right: 14px !important; }
             #home-tab-recommend > .home-reco-box > .home-css-head { margin-left: -14px; margin-right: -14px; }
             #home-tab-recommend > .home-reco-box > .vs-tag-head { margin-left: -14px; margin-right: -14px; }
@@ -287,7 +287,7 @@
         .home-css-create-box { border-color:#c5e0bc; }
         .home-css-create-box .home-css-head { background:linear-gradient(#e3f2dc, #d3e8c9); color:#2f6b2f; }
         .home-css-create-box .home-css-pill { background:#2e7d32; }
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .home-css-head { margin:-12px 0 10px; }
         }
 
@@ -299,7 +299,7 @@
         .home-rank-tab-mypage-only { display: none; }
         /* ===== [신규] 홈 랭킹탭 - PC/가로모드 전용 글자 표시 ===== */
         .tab-label-pc { display: none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .tab-label-mobile { display: none; }
             .tab-label-pc { display: inline; }
         }
@@ -634,12 +634,12 @@
         /* ===== [신규] 검색창 이미지 높이를 검색 버튼 높이와 똑같이 맞춤 (사이 여백 없음) ===== */
         body .search-bg-img { height: 35px; top: 0; margin: 0; }
         body .search-input-overlay { height: 35px; }
-        @media (max-width: 768px) {
+        @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) {
             body .search-bg-img { height: 28px; }
             body .search-input-overlay { height: 28px; }
         }
         /* ===== [신규] 모바일(세로)에서만 맨 위(헤더) 레이아웃 크기 조정 (참고 사진 기준, PC/가로모드는 그대로) ===== */
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             body header { padding: 3px 15px; }
             body .header-right { gap: 0; }
             body .search-wrapper { flex: 0 1 222px; min-width: 0; margin-left: 16px; margin-right: 0; }
@@ -665,7 +665,7 @@
         .channel-video-delete-btn { background: #ff3300; color: #fff; border: none; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; height: fit-content; align-self: center; flex-shrink: 0; } .channel-video-delete-btn:hover { background: #cc0000; } .channel-video-edit-btn { background: #53add2; color: #fff; border: none; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; height: fit-content; align-self: center; flex-shrink: 0; margin-right: 4px; } .channel-video-edit-btn:hover { background: #3d8bb0; } #side-video-list.album-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; } #side-video-list.album-mode .list-item { flex-direction: column; padding: 0; border-bottom: none; border: 1px solid #ddd; } #side-video-list.album-mode .list-thumb { width: 100%; aspect-ratio: 16/9; height: auto; } #side-video-list.album-mode .list-info { padding: 8px; } .desc-tooltip { opacity: 0; visibility: hidden; position: absolute; bottom: 110%; left: 50%; margin-left: -90px; background: rgba(87,138,182,0.85); color: #fff; padding: 8px 12px; border-radius: 3px; font-size: 11px; white-space: normal; z-index: 5000; width: 180px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); pointer-events: none; transition: opacity 0.2s ease-out, visibility 0.2s; } .desc-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: rgba(87,138,182,0.85) transparent transparent transparent; } .unlucky-item:hover .desc-tooltip, .list-item:hover .desc-tooltip { opacity: 1; visibility: visible; } .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; } .modal-content { background: #fff; width: 90%; max-width: 320px; box-sizing: border-box; } .modal-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; } .modal-btn-img { width: 110px; cursor: pointer; align-self: center; margin-top: 5px; } .v-info-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; } .v-info-right-wrapper { display: flex; align-items: center; gap: 15px; flex-shrink: 0; } .jjim-container { display: flex; align-items: center; gap: 5px; cursor: pointer; margin-bottom: 5px; } .jjim-btn-img { height: 35px; } .jjim-count { font-size: 14px; font-weight: bold; color: #ff4444; } .share-btn-img { height: 32px; cursor: pointer; transition: transform 0.2s; vertical-align: middle; } .share-btn-img:active { transform: scale(0.9); } .extra-btn-img { height: 32px; cursor: pointer; transition: transform 0.2s; vertical-align: middle; } .extra-btn-img:active { transform: scale(0.9); } .share-hover-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; } .share-hover-tip { opacity: 0; visibility: hidden; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: rgba(87,138,182,0.9); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: bold; white-space: nowrap; z-index: 5000; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: opacity 0.2s ease-out, visibility 0.2s; } .share-hover-wrap:hover .share-hover-tip { opacity: 1; visibility: visible; } .author-vlist-btn { height: 32px; cursor: pointer; transition: transform 0.2s; vertical-align: middle; } .author-vlist-btn:active { transform: scale(0.9); } .tag-image-container { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 24px; width: max-content; } .tag-image-container img { display: block; width: 100%; height: 24px; object-fit: fill; position: absolute; top: 0; left: 0; z-index: 1; } .tag-text-overlay { position: relative; z-index: 2; color: #fff; font-size: 11px; white-space: nowrap; pointer-events: none; font-weight: bold; padding: 0 16px; line-height: 24px; text-align: right; } .tag-list-wrapper .tag-image-container { height: 28px; } .tag-list-wrapper .tag-image-container img { height: 28px; } .tag-list-wrapper .tag-text-overlay { font-size: 12px; line-height: 28px; padding: 0 12px 0 22px; text-align: center; } /* [변경] 태그 이미지 -> CSS (왼쪽 화살표 + 구멍). 글자는 화살표/구멍 오른쪽 몸통 안에만 들어가게 왼쪽 여백 확보 */ .tag-css-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3)); } .tag-css-bg > span { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: block; border-radius: 0 5px 5px 0; clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); background: linear-gradient(90deg, rgba(255,255,255,0) 11px, rgba(255,255,255,0.55) 11px, rgba(255,255,255,0.55) 12.5px, rgba(70,15,90,0.2) 12.5px, rgba(70,15,90,0) 16px), radial-gradient(circle at 12.3px 50%, #fff 0, #fff 2.2px, #8a3aa4 2.5px, #8a3aa4 3px, rgba(138,58,164,0) 3.3px), linear-gradient(#9348af, #9c3eb0 50%, #9146ad); box-shadow: inset 0 0 0 1px rgba(200,150,222,0.55), inset 0 0 6px rgba(190,125,215,0.85); } .v-capsule-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; } .v-capsule-item { display: flex; align-items: center; gap: 8px; } .v-capsule-badge { display: inline-flex; align-items: center; justify-content: center; background: #757575; border-radius: 12px; width: 42px; height: 20px; flex-shrink: 0; } .v-capsule-badge svg { width: 13px; height: 13px; fill: #fff; } .v-capsule-text { font-size: 13px; font-family: sans-serif; font-weight: normal; color: #333; line-height: 20px; } .modal-tag-row { display: flex; align-items: center; gap: 5px; width: 100%; } .modal-tag-row input { flex: 1; } .tag-add-btn-img { height: 24px; cursor: pointer; flex-shrink: 0; } .channel-profile-interactive-img { width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer; flex-shrink:0; transition: opacity 0.2s; } .channel-profile-interactive-img:hover { opacity: 0.8; } .sub-action-btn-img { height: 30px; cursor: pointer; display: inline-block; vertical-align: middle; transition: transform 0.2s; } .sub-action-btn-img:active { transform: scale(0.95); } .channel-summary-card { display: flex; margin-top: 10px; border: 1px solid #e3e3e3; border-radius: 6px; overflow: hidden; background: #fafafa; } .channel-summary-item { flex: 1; text-align: center; padding: 8px 4px; border-right: 1px solid #e3e3e3; } .channel-summary-item:last-child { border-right: none; } .channel-summary-label { font-size: 10px; color: #999; margin-bottom: 3px; } .channel-summary-value { font-size: 13px; font-weight: bold; color: #333; } footer { padding: 20px 10px; text-align: left; border-top: 1px solid #eee; background: #EFEFEF; } .footer-text { font-size: 12px; color: #999; line-height: 1.6; } .blue-text { color: #437DAD; font-weight: bold; } .top-btn { cursor: pointer; text-decoration: none; } 
         
         /* ===== [신규] PC/가로모드 - 좌측 장르 사이드바 숨김 / 동영상 화면 빈공간 배경 / 관련·인기 동영상 목록 우측 배치 ===== */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .sidebar { display: none; }
             #video-section { background: #EFEFEF; }
             #player-container {
@@ -698,12 +698,12 @@
             #home-section .unlucky-title-text { font-size: 11px; padding: 5px 4px; } /* [수정] 가로모드 홈 영상 제목이 너무 작아서(5.5px) 기본 크기로 확대 */
         }
         /* ===== [신규] PC/모바일 가로모드 - 영상 재생 화면 크기 축소 (전체화면은 제외) ===== */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #fullscreen-player-target:not(:fullscreen) { width: 100%; }
         }
         /* ===== [신규] PC/모바일 가로모드 - 영상 오른쪽 빈 공간에 구름자막 입력칸 + 관련 영상 목록 배치 (세로모드에서는 래퍼가 투명해서 변화 없음) ===== */
         #player-row, #player-side-panel, #player-side-inner { display: contents; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #player-row { display: contents; }
             #player-side-panel { display: block; grid-area: side; min-width: 0; }
             #player-side-inner { display: block; }
@@ -714,7 +714,7 @@
         .related-link-badge { display: inline-flex; align-items: center; justify-content: center; background: #757575; border-radius: 50%; width: 18px; height: 18px; flex-shrink: 0; }
         .related-link-badge svg { width: 11px; height: 11px; fill: #fff; }
 
-        @media (max-width: 768px) { 
+        @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { 
             .sidebar { display: none; } 
             header { padding: 8px; min-height: auto; display: flex; align-items: center; justify-content: space-between; } 
             .header-left { flex: initial; width: auto; display: flex; flex-direction: row; align-items: center; } 
@@ -864,7 +864,7 @@
         .danger-help-wrap { position: relative; display: inline-flex; align-items: center; }
         .danger-help-tip { opacity: 0; visibility: hidden; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #DA263C; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; white-space: nowrap; z-index: 5000; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: opacity 0.2s ease-out, visibility 0.2s; }
 
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .cloud-help-tip { left: 50%; transform: translateX(-50%); }
         }
 
@@ -913,7 +913,7 @@
 
         /* ===== [신규] PC/가로모드 - 맨 왼쪽 냥이플 메뉴 (세로모드에서는 보이지 않음) + 헤더 업로드 버튼은 이 메뉴의 업로드 버튼으로 대체 ===== */
         .nyang-left-nav { display: none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .nyang-left-nav { display: block; width: 170px; flex-shrink: 0; align-self: flex-start; box-sizing: border-box; margin: 10px 0 10px 10px; padding: 14px 12px; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; text-align: left; }
             .nyang-left-nav .nln-title { font-size: 12px; font-weight: bold; color: #999; padding: 6px 14px 8px; }
             .nyang-left-nav .nln-title.nln-small { font-size: 11px; margin-top: 14px; }
@@ -929,7 +929,7 @@
             #lg-right-actions { display: none !important; }
         }
         /* [신규] 데스크탑 모드(넓은 화면 + 세로 방향) - 왼쪽 장르 목록 대신 냥이플 메뉴(랭킹/동영상/채널/운영정책/공지/업로드/카카오)를 표시 */
-        @media (min-width: 769px) and (orientation: portrait) {
+        @media not all {
             .sidebar { display: none !important; }
             .nyang-left-nav { display: block; width: 170px; flex-shrink: 0; align-self: flex-start; box-sizing: border-box; margin: 10px 0 10px 10px; padding: 14px 12px; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; text-align: left; }
             .nyang-left-nav .nln-title { font-size: 12px; font-weight: bold; color: #999; padding: 6px 14px 8px; }
@@ -953,7 +953,7 @@
         /* ===== [신규] PC/가로모드 - 홈 화면 공지사항 버튼 밑 로딩 스피너 ===== */
         .home-lg-loading-spinner { display: none; position: absolute; top: 56px; right: 14px; width: 36px; height: 36px; box-sizing: border-box; border: 3px solid rgba(87,138,182,0.25); border-top-color: rgba(87,138,182,0.85); border-radius: 50%; animation: menu-spin 0.7s linear infinite; pointer-events: none; z-index: 50; }
 
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .menu-container { display: none !important; }
             .lg-nav { display: flex !important; }
             .lg-right-actions { display: flex !important; }
@@ -968,7 +968,7 @@
 
         /* ===== [신규] PC/가로모드 - 맨 위(헤더) 레이아웃을 참고 사진처럼: 로고 + 탭 메뉴 + CSS 검색창/검색버튼 + 업로드 아이콘 (세로모드는 그대로) ===== */
         .search-btn-css, .lg-upload-icon-btn { display: none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             header { align-items: stretch; padding-top: 0; padding-bottom: 0; background: linear-gradient(#fff 0%, #fff 55%, #f5f5f5 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
             header .header-left { flex-direction: row; align-items: stretch; gap: 0; }
             header .logo-wrap { align-self: center; margin-right: 18px; }
@@ -986,7 +986,7 @@
             header .lg-upload-icon-btn:hover { opacity: 0.75; }
             header .lg-right-actions-wrap { margin-left: auto; }
         }
-        @media (max-width: 1000px) and (orientation: landscape) {
+        @media (max-width: 1000px) and (orientation: landscape), (orientation: portrait) and (min-width: 600px) and (max-width: 1000px) {
             header .lg-nav-item { padding: 0 12px; font-size: 12px; }
             header .search-wrapper { margin-left: 10px !important; }
             header .search-wrapper .search-input-overlay { width: 170px; font-size: 12px; }
@@ -994,13 +994,13 @@
         }
 
         /* ===== [신규] 모바일(세로모드) - 검색창/검색버튼도 이미지 대신 CSS로 ===== */
-        @media (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             header .search-bg-img, header .search-btn-img { display: none !important; }
             header .search-wrapper .search-input-overlay { position: static; transform: none; flex: 1 1 auto; width: 220px; min-width: 0; height: 35px; box-sizing: border-box; padding: 0 10px; font-size: 12px; background: #fff; border: 1px solid #d3d3d3; border-right: none; border-radius: 6px 0 0 6px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06); }
             header .search-btn-css { display: flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 35px; padding: 0; border: 1px solid #2a9fc4; border-radius: 0 6px 6px 0; background: linear-gradient(#53bcd9, #2caed2); cursor: pointer; }
         }
 
-        @media (max-width: 768px) and (orientation: landscape) {
+        @media (max-width: 768px) and (orientation: landscape), (orientation: portrait) and (min-width: 600px) and (max-width: 768px) {
             .lg-nav { gap: 12px; margin-left: 12px; }
             .lg-nav-item { font-size: 11px; }
             .lg-notice-btn { height: 26px; }
@@ -1206,14 +1206,14 @@
         #home-section .unlucky-scroll-container .ch-card { flex:0 0 calc(50% - 5px); min-width:130px; }
         #home-section .unlucky-scroll-container .ch-card .rank-badge-wrap { top:4px; left:4px; }
         #home-section .home-reco-box .vs-tag-head { border-radius:3px 3px 0 0; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #home-section .unlucky-scroll-container .ch-card { flex:0 0 calc((100% - 40px) / 5); min-width:130px; }
             /* [수정] 가로모드/PC - 홈 창작영상(자작) 카드 크기도 36시간 인기 영상/다른 섹션과 똑같이 맞춤 */
             #home-section #home-my-uploaded .ch-card { flex:0 0 calc(50% - 5px); min-width:130px; }
             /* [수정] 가로모드/PC - 홈 "최근 업로드(36시간) 인기 영상" 카드 크기를 홈의 다른 섹션(태그/이슈/인증채널 등)과 똑같이 맞춤 */
             #home-section #home-hot-32h .ch-card { flex:0 0 calc(50% - 5px); min-width:130px; }
         }
-        @media (orientation: landscape) and (min-width:700px) {
+        @media (orientation: landscape) and (min-width:700px), (orientation: portrait) and (min-width: 600px) and (min-width: 700px) {
             #home-section #home-hot-32h .ch-card { flex:0 0 220px; }
             #home-section #home-my-uploaded .ch-card { flex:0 0 220px; }
         }
@@ -1230,7 +1230,7 @@
         #home-tab-recommend :is(#home-hot-32h, #home-my-uploaded) { padding:12px 10px 14px; scroll-padding-left:10px; }
         #home-tab-recommend :is(.home-css-hot-box, .home-css-create-box) > .home-reco-outer > .unlucky-prev-btn { left:4px; top:55%; }
         #home-tab-recommend :is(.home-css-hot-box, .home-css-create-box) > .home-reco-outer > .unlucky-next-btn { right:4px; top:55%; }
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             #home-tab-recommend > .home-css-hot-box > .home-css-head, #home-tab-recommend > .home-css-create-box > .home-css-head { margin-left:-14px; margin-right:-14px; }
             #home-tab-recommend :is(.home-css-hot-box, .home-css-create-box) > .home-reco-outer > .unlucky-prev-btn { left:18px !important; }
             #home-tab-recommend :is(.home-css-hot-box, .home-css-create-box) > .home-reco-outer > .unlucky-next-btn { right:18px !important; }
@@ -1263,7 +1263,7 @@
         #home-tab-recommend .unlucky-prev-btn, #home-tab-recommend .unlucky-next-btn { display:none !important; }
         /* [변경] 가로모드/PC - 영상 화면 맨 위: 제목(왼쪽) + 찜 하기 버튼(오른쪽) / 영상 오른쪽: 관련 동영상 4개 + 이슈 동영상 4개 */
         #player-top-bar { display: none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #player-top-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding-bottom: 8px; }
             #player-top-title { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: bold; text-align: left; word-break: break-all; }
             #top-jjim-slot { flex: 0 0 170px; width: 170px; overflow: hidden; border-radius: 4px; }
@@ -1273,12 +1273,12 @@
             .v-title-grid { grid-template-columns: minmax(0, 1fr) !important; }
         }
         /* [신규] PC/가로모드 - 영상 위 찜 버튼: 이미지가 잘리지 않고 전부 보이게 + 조금 크게 (제목 칸을 너무 좁히지 않도록 최대 330px / 가로 줄의 48%) */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #top-jjim-slot { flex: 0 0 auto; width: min(200px, 48%); overflow: visible; }
             #top-jjim-slot #jjim-box { width: 100%; margin-left: 0; }
         }
         /* [신규] PC/가로모드 - 홈(추천): 한 줄에 섹션 2개씩 (태그|HOT, 이슈|자작, 인증|타임워프). 숨겨진 섹션이 있으면 짝꿍이 한 줄을 다 씀. 세로모드는 그대로 */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html:not(.app-mode) #home-tab-recommend.active { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 14px; align-items:start; }
             html:not(.app-mode) #home-tab-recommend > .home-reco-box { min-width:0; grid-column:auto; }
             html:not(.app-mode) #home-tab-recommend > #home-daily-tag-section { grid-column:1; }
@@ -1423,7 +1423,7 @@
         .search-suggest-item:last-child { border-bottom:none; }
         .search-suggest-item:hover { background:#f7fbfd; }
         .search-suggest-icon { font-size:10px; flex-shrink:0; opacity:0.7; }
-        @media (max-width: 768px) { .search-suggest-box { width: 200px; right: 0; left: auto; } }
+        @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { .search-suggest-box { width: 200px; right: 0; left: auto; } }
 
         /* ===== [신규] 댓글 정렬 탭 ===== */
         .comment-sort-tabs { display:flex; gap:10px; margin-bottom:8px; }
@@ -1581,7 +1581,7 @@
         .upload-css-btn img { height: 1.5em; width: auto; display: block; pointer-events: none; }
         .header-upload-btn .upload-css-btn img { height: 1.5em; }
         /* [수정] 모바일/웹앱 세로 - 업로드 버튼을 살짝만 작게 (가로/PC는 그대로) */
-        @media (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .home-top-upload-row .upload-css-btn { font-size: 13px; }
             .sliding-menu .header-upload-btn .upload-css-btn { font-size: 11.5px; }
         }
@@ -1599,7 +1599,7 @@
         .home-top-notice-btn { height: 32px; display: block; cursor: pointer; flex-shrink: 0; transition: transform 0.15s; }
         .home-top-notice-btn:active { transform: scale(0.95); }
         .home-top-upload-row { display: flex; align-items: center; justify-content: flex-start; margin: 0 0 8px 0; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .hdr-top-actions { display: flex; }
             .home-top-actions { display: none; }
             .home-top-upload-row { display: none; }
@@ -1662,42 +1662,42 @@
         #subscribe-video-list::-webkit-scrollbar { display:none; }
         #subscribe-video-list > .list-item { flex:0 0 calc(50% - 5px); min-width:0; }
         #subscribe-video-list > :not(.list-item) { flex:0 0 100%; }
-        @media (orientation: landscape) { #subscribe-video-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { #subscribe-video-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
         /* [신규] 찜통 화면: 영상을 가로로 넘기는 줄 + 초록색 이동(<, >) 버튼 + 초록 띠 */
         #playlist-video-list { display:flex; gap:10px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; }
         #playlist-video-list::-webkit-scrollbar { display:none; }
         #playlist-video-list > .list-item { flex:0 0 calc(50% - 5px); min-width:0; }
         #playlist-video-list > :not(.list-item) { flex:0 0 100%; }
-        @media (orientation: landscape) { #playlist-video-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { #playlist-video-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
         #playlist-video-row > img.unlucky-next-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
         #playlist-video-row > img.unlucky-prev-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg transform=%22translate(133 0) scale(-1 1)%22%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
-        @media (max-width: 768px) and (orientation: portrait) { #playlist-green-box .home-css-head { margin:0 0 10px; } }
+        @media (orientation: portrait) and (max-width: 599.98px) { #playlist-green-box .home-css-head { margin:0 0 10px; } }
         /* [신규] 마이페이지 내가 올린 영상(채널 화면/홈 마이페이지 탭): 가로로 넘기는 줄 + 초록 버튼/띠 */
         #channel-internal-video-list, #home-channel-internal-video-list { display:flex; gap:10px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; text-align:left; }
         #channel-internal-video-list::-webkit-scrollbar, #home-channel-internal-video-list::-webkit-scrollbar { display:none; }
         #channel-internal-video-list > .ch-card, #home-channel-internal-video-list > .ch-card { flex:0 0 calc(50% - 5px); min-width:0; }
         #channel-internal-video-list > :not(.ch-card), #home-channel-internal-video-list > :not(.ch-card) { flex:0 0 100%; }
-        @media (orientation: landscape) { #channel-internal-video-list > .ch-card, #home-channel-internal-video-list > .ch-card { flex:0 0 calc((100% - 40px) / 5); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { #channel-internal-video-list > .ch-card, #home-channel-internal-video-list > .ch-card { flex:0 0 calc((100% - 40px) / 5); } }
         #channel-internal-video-list-row > img.unlucky-next-btn, #home-channel-internal-video-list-row > img.unlucky-next-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
         #channel-internal-video-list-row > img.unlucky-prev-btn, #home-channel-internal-video-list-row > img.unlucky-prev-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg transform=%22translate(133 0) scale(-1 1)%22%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
-        @media (max-width: 768px) and (orientation: portrait) { #mypage-video-green-box .home-css-head, #home-video-green-box .home-css-head { margin:0 0 10px; } }
+        @media (orientation: portrait) and (max-width: 599.98px) { #mypage-video-green-box .home-css-head, #home-video-green-box .home-css-head { margin:0 0 10px; } }
         /* [신규] 마이페이지 찜통(채널 화면/홈 마이페이지 탭): 가로로 넘기는 줄 + 초록 버튼/띠 */
         #my-jjim-list, #home-my-jjim-list { display:flex; gap:10px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; }
         #my-jjim-list::-webkit-scrollbar, #home-my-jjim-list::-webkit-scrollbar { display:none; }
         #my-jjim-list > .list-item, #home-my-jjim-list > .list-item { flex:0 0 calc(50% - 5px); min-width:0; }
         #my-jjim-list > :not(.list-item), #home-my-jjim-list > :not(.list-item) { flex:0 0 100%; }
-        @media (orientation: landscape) { #my-jjim-list > .list-item, #home-my-jjim-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { #my-jjim-list > .list-item, #home-my-jjim-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
         #my-jjim-row > img.unlucky-next-btn, #home-my-jjim-row > img.unlucky-next-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
         #my-jjim-row > img.unlucky-prev-btn, #home-my-jjim-row > img.unlucky-prev-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg transform=%22translate(133 0) scale(-1 1)%22%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%235cb85c%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); }
-        @media (max-width: 768px) and (orientation: portrait) { #my-jjim-green-box .home-css-head, #home-my-jjim-green-box .home-css-head { margin:0 0 10px; } }
+        @media (orientation: portrait) and (max-width: 599.98px) { #my-jjim-green-box .home-css-head, #home-my-jjim-green-box .home-css-head { margin:0 0 10px; } }
         /* [신규] 검색 결과(브라우저 화면): 영상을 가로로 넘기는 줄 + 파란 이동(<, >) 버튼/띠. 웹앱 화면에는 영향 없음 */
         html:not(.app-mode) #search-result-list { display:flex; gap:10px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; }
         html:not(.app-mode) #search-result-list::-webkit-scrollbar { display:none; }
         html:not(.app-mode) #search-result-list > .list-item { flex:0 0 calc(50% - 5px); min-width:0; }
         html:not(.app-mode) #search-result-list > :not(.list-item) { flex:0 0 100%; }
-        @media (orientation: landscape) { html:not(.app-mode) #search-result-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { html:not(.app-mode) #search-result-list > .list-item { flex:0 0 calc((100% - 40px) / 5); } }
         /* ===== [신규] 가로모드/PC - 영상 오른쪽 관련동영상 카드의 정보줄(시간/조회수/작성자)이 카드 밖으로 넘치지 않게 줄바꿈 ===== */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #side-related-slot .vc-info { flex-wrap:wrap; row-gap:2px; gap:4px; padding:5px 4px 6px; overflow:hidden; }
             #side-related-slot .vc-dur, #side-related-slot .vc-views { font-size:11px; gap:2px; }
             #side-related-slot .vc-cam { width:16px; height:13px; }
@@ -1706,7 +1706,7 @@
             #related-videos-row > .unlucky-prev-btn, #related-videos-row > .unlucky-next-btn { display:none; }
         }
         /* ===== [신규] 세로모드 - 영상 화면 밑 관련영상 목록: 가로로 넘기는 줄 + 이동(<, >) 버튼 (버튼을 누르면 홈과 같은 반투명 띠) ===== */
-        @media (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             #related-videos-list { display:flex; gap:10px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; }
             #related-videos-list::-webkit-scrollbar { display:none; }
             #related-videos-list > .list-item { flex:0 0 calc(50% - 5px); }
@@ -1949,20 +1949,20 @@
         .rv-item:hover .ch-card-thumb { box-shadow:0 4px 12px rgba(0,0,0,0.35); }
         /* [신규] 가로모드/PC - 영상 오른쪽 목록: 마우스를 올리면 인증 채널은 초록 그림자, 아니면 일반 그림자 + 다른 화면처럼 설명창 표시 (세로모드는 그대로) */
         .rv-item > .desc-tooltip { display:none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #side-related-slot .rv-item { position:relative; }
             #side-related-slot .rv-item > .desc-tooltip { display:block; }
             #side-related-slot .rv-item:hover > .desc-tooltip { opacity:1; visibility:visible; }
             #side-related-slot .rv-item.ch-verified:hover .ch-card-thumb { box-shadow:0 4px 14px rgba(76,175,80,0.75); }
         }
         /* [신규] 모바일 세로 - 관련 동영상 / 이슈 동영상: 호버(터치) 시 인증 채널은 초록 그림자 (인증 아님은 위의 일반 그림자 그대로) */
-        @media (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .rv-item.ch-verified:hover .ch-card-thumb { box-shadow:0 4px 14px rgba(76,175,80,0.75); }
         }
         /* ===== [신규] 랭킹 탭(추천 제외) - 2열 격자 레이아웃: 이동 버튼 없음 / 1~3등 초록 배경+초록 테두리+삼각 번호, 호버 시 확대 / 4등부터 일반 ===== */
         #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; overflow:visible; padding:0; margin:0 -10px; width:auto; flex:1 1 0; min-width:0; }
-        @media (max-width:768px) { #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { margin:0 -5px; } }
-        @media (orientation: landscape) and (min-width:700px) { #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); } }
+        @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { margin:0 -5px; } }
+        @media (orientation: landscape) and (min-width:700px), (orientation: portrait) and (min-width: 600px) and (min-width: 700px) { #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); } }
         #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) > .rank-empty-msg { grid-column:1 / -1; }
         #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) > .ch-card { padding:0 0 14px; box-sizing:border-box; min-width:0; }
         #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) > .ch-card > :is(.vc-thumbwrap,.vc-title,.vc-info,.rk-time) { margin-left:12px; margin-right:12px; }
@@ -2048,30 +2048,30 @@
         .rv-author { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:13px; color:#222; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
         /* ===== [변경] 모바일 세로 - 홈 위쪽의 앱 받기 / 랜덤 / 공지사항 / 업로드 버튼은 삼선(≡) 메뉴로 이동 (홈에서는 숨김) ===== */
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .home-top-actions, .home-top-upload-row { display: none !important; }
         }
         /* [변경] 핸드폰 세로모드 - 카페 방문하기는 삼선(≡) 메뉴 대신 홈 맨 밑(©SINCE 2026 아래)에 표시 (세로모드에서만) */
         .nc-foot { display: none; }
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .sm-plaza-sub > .nc-row { display: none !important; }
             .nc-foot { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
         }
         /* [변경] 홈 - 추천/랭킹 탭 줄의 회색 배경을 위로 조금 올림 (탭 글자 위치는 그대로, 회색만 위로 11px 늘어남) */
         #home-section .home-rank-tabs { margin-top:-31px; padding-top:14px; }
-        @media (max-width: 768px) { #home-section .home-rank-tabs { margin-top:-21px; padding-top:14px; } }
+        @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { #home-section .home-rank-tabs { margin-top:-21px; padding-top:14px; } }
         /* [변경] PC(가로) - 홈(랭킹 탭 맨 위에 방문하기 버튼이 있음) 외의 다른 탭에서는 모바일처럼 창 맨 밑에 카페 방문하기 표시 */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             body:not(:has(#home-section.active)) .nc-foot { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
         }
         /* [변경] PC/가로모드 - 카페 방문하기 버튼(홈 랭킹 탭 줄 / 맨 밑 / ≡ 메뉴 / 왼쪽 메뉴) 모두 숨김 */
-        @media (orientation: landscape), (min-width: 769px) {
+        @media (orientation: landscape), (min-width: 600px) {
             #nc-pc, .nc-foot, .sm-plaza-sub > .nc-row, #nyang-left-nav .nln-nc-row { display: none !important; }
         }
         /* [변경] 핸드폰 세로모드 - 홈 맨 밑 카페 방문하기도 숨김 */
-        @media (max-width: 768px) and (orientation: portrait) { .nc-foot { display: none !important; } }
+        @media (orientation: portrait) and (max-width: 599.98px) { .nc-foot { display: none !important; } }
         /* [변경] 핸드폰 세로모드 - 삼선(≡) 메뉴의 랭킹/동영상/채널/광장 글자 크기 키움 (보통 굵기) */
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media (orientation: portrait) and (max-width: 599.98px) {
             .sliding-menu .nav-icon-btn[data-sm-sec], .sliding-menu .sm-plaza-btn { font-size: 14px; font-weight: normal; }
         }
         /* [신규] 3자(≡) 메뉴 항목을 누르면 영상처럼 연한 파란 배경 + 주황(노란) 테두리가 잠깐 나타남 */
@@ -2089,7 +2089,7 @@
         .nc-count { position: relative; margin-left: 5px; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border: 1px solid #c9c9c9; border-radius: 3px; background: #fff; box-sizing: border-box; color: #333; font-size: 11px; line-height: 1; white-space: nowrap; }
         /* PC/가로모드 - 홈 공지사항 확인하기 버튼 왼쪽 (위치는 아래 공지사항 버튼 배치 스크립트에서 계산) */
         .nc-pc { display: none; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             .nc-pc { display: flex; align-items: center; gap: 6px; position: absolute; top: 24px; left: 0; z-index: 50; white-space: nowrap; }
             .nc-pc .nc-btn { height: 28px; padding: 0 12px 0 4px; gap: 6px; font-size: 14px; border-radius: 5px; }
             .nc-pc .nc-btn .nc-logo { width: 20px; height: 20px; flex: 0 0 20px; }
@@ -2131,7 +2131,7 @@
         html #subscribe-video-list > .list-item { flex:none; width:auto; min-width:0; scroll-snap-align:none; }
         html #subscribe-video-list > :not(.list-item) { grid-column:1 / -1; }
         #subscribe-video-row > .unlucky-prev-btn, #subscribe-video-row > .unlucky-next-btn { display:none !important; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html #subscribe-video-list { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
         }
         /* ===== [신규] 공식 인증 채널 UI (네오집사 / 냥이플): 하늘색 둥근 알약 + 흰색 체크 (참고 사진 그대로) ===== */
@@ -2144,14 +2144,14 @@
         /* ===== [신규] 홈 - 추천동영상 섹션 (타임워프존 아래, 같은 색/모양) ===== */
         #home-recommend-section { border-color:#ddd; }
         #home-recommend-section .vs-head > .ny-shuffle-btn { margin-top:-6px; margin-bottom:-6px; }
-        @media (orientation: landscape) { html:not(.app-mode) #home-tab-recommend > #home-recommend-section { grid-column:1 / -1; } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { html:not(.app-mode) #home-tab-recommend > #home-recommend-section { grid-column:1 / -1; } }
         /* [수정] PC/가로모드 - 한 줄을 다 쓰는 추천 동영상·이슈 동영상 섹션도 영상 크기는 다른 섹션(반쪽 폭) 영상과 똑같이 (한 줄 2개 × 3줄 그대로) */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html:not(.app-mode) #home-tab-recommend #home-recommend-scroll,
             html:not(.app-mode) #home-tab-recommend > #home-issue-section:has(+ .home-css-create-box[style*="none"]) #home-issue-scroll { grid-template-columns:repeat(2, calc((100% - 56px) / 4)); justify-content:start; }
         }
         /* [수정] PC/가로모드 - 동영상 탭(정렬하는 곳)과 마이페이지 영상·찜통 목록은 한 줄에 3개씩, 영상 크기는 홈의 영상 크기와 똑같이 */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html #video-section #side-video-list.vs-rows:not(.vs-listmode) { display:grid; grid-template-columns:repeat(3, calc((100% - 118px) / 4)); justify-content:start; gap:16px 10px; }
             html #video-section #side-video-list.vs-rows:not(.vs-listmode) .vs-row-box, html #video-section #side-video-list.vs-rows:not(.vs-listmode) .vs-row-scroll { display:contents; }
             html #video-section #side-video-list.vs-rows:not(.vs-listmode) .pf-empty { grid-column:1 / -1; }
@@ -2159,29 +2159,29 @@
             html #mypage-section #channel-internal-video-list:not(.vs-listmode) { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
         }
         /* [수정] PC/가로모드 - 맨 위 메뉴의 찜통 섹션 없앰 (세로모드는 그대로) */
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             #lg-nav > .lg-nav-item[onclick*="'playlist'"], #playlist-section { display:none !important; }
         }
         /* [수정] 찜통 영상 - 옆으로 넘기는 한 줄 대신 동영상 섹션처럼 한 줄에 2개씩 아래로 나열 (PC/가로모드는 한 줄 3개, 영상 크기는 모바일 세로모드와 같게) */
         html #playlist-video-list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 10px; overflow:visible; scroll-snap-type:none; }
         html #playlist-video-list > .list-item { flex:none; width:auto; min-width:0; }
         #playlist-video-row > .unlucky-prev-btn, #playlist-video-row > .unlucky-next-btn { display:none !important; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html #playlist-video-list { grid-template-columns:repeat(3, 163px); justify-content:start; }
             html #mypage-section #my-jjim-list { grid-template-columns:repeat(3, calc((100% - 82px) / 4)); justify-content:start; }
         }
         /* [수정] PC/가로모드 - 홈 추천 동영상도 한 줄에 영상 3개씩 3줄 (영상 크기는 그대로) */
         #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+13) { display:none !important; }
         #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+12) { display:flex !important; }
-        @media (orientation: landscape) {
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
             html:not(.app-mode) #home-tab-recommend #home-recommend-scroll { grid-template-columns:repeat(3, calc((100% - 56px) / 4)); }
             html:not(.app-mode) #home-tab-recommend #home-recommend-scroll > .ch-card:nth-child(n+7):nth-child(-n+12) { display:flex !important; }
         }
         /* [변경] 홈 랭킹 탭들(실시간/36h/일간/주간/월간/구름/찜) 영상 크기를 추천 동영상 영상 크기와 똑같이 (칸 폭 = 추천 영상 폭 + 좌우 여백 24px) */
         html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 7px)); justify-content:center; }
-        @media (min-width:769px) { html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 2px)); } }
-        @media (orientation: landscape) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% - 0.5px)); justify-content:start; } }
-        @media (orientation: landscape) and (max-width:768px) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% + 2px)); } }
+        @media (min-width: 769px), (orientation: portrait) and (min-width: 600px) { html #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(2, calc(50% - 2px)); } }
+        @media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% - 0.5px)); justify-content:start; } }
+        @media (max-width: 768px) and (orientation: landscape), (orientation: portrait) and (min-width: 600px) and (max-width: 768px) { html:not(.app-mode) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list) { grid-template-columns:repeat(4, calc(25% + 2px)); } }
         /* [변경] 모든 댓글/답글 입력창 - 흰 입력칸 + 오른쪽에 붙은 회색 '전송' 버튼 한 줄 모양 (동영상 댓글, 화게 댓글, 답글) */
         .cm-wrap .cm-write .cm-wrow { gap:0; align-items:stretch; }
         .cm-wrap .cm-write .cm-wrow input { height:44px; padding:0 14px; font-size:14px; color:#333; background:#fff; border:1px solid #ddd; border-right:0; border-radius:3px 0 0 3px; }
@@ -2246,9 +2246,9 @@ html.nyang-embed #fullscreen-player-target .player-wrapper { flex: 1 1 auto !imp
     #home-issue-section > img.unlucky-next-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%23f0ae4f%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); width: 40px; height: 40px; }
     #home-issue-section > img.unlucky-prev-btn { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22115%22 height=%22115%22 viewBox=%229 9 115 115%22%3E%3Cg transform=%22translate(133 0) scale(-1 1)%22%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2257.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2266.5%22 cy=%2266.5%22 r=%2251%22 fill=%22%23f0ae4f%22/%3E%3Cpolyline points=%2258,41 86,66.5 58,92%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E"); width: 40px; height: 40px; }
     /* [수정] 이슈 동영상 이동 버튼만 모바일에서 더 크던 것을 다른 홈 이동 버튼과 같은 크기(32px)로 맞춤 */
-    @media (max-width: 768px) { #home-issue-section > img.unlucky-prev-btn, #home-issue-section > img.unlucky-next-btn { width: 32px; height: 32px; } }
+    @media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { #home-issue-section > img.unlucky-prev-btn, #home-issue-section > img.unlucky-next-btn { width: 32px; height: 32px; } }
 /* [수정] PC/가로모드 - 헤더 오른쪽(업로드/로그인/랜덤) 버튼이 화면 밖으로 잘리지 않도록 검색창이 남는 폭에 맞춰 줄어들게 함 */
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     header .header-right { min-width: 0; flex: 1 1 0 !important; }
     header .search-wrapper { min-width: 0; flex: 0 1 auto; }
     header .search-wrapper .search-input-overlay { flex: 1 1 auto; min-width: 40px; }
@@ -2265,7 +2265,7 @@ html.nyang-embed #fullscreen-player-target .player-wrapper { flex: 1 1 auto !imp
 header .search-wrapper .search-input-overlay { border-radius: 4px 0 0 4px !important; border-right: 1px solid #d3d3d3; margin-right: -1px; }
 header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
 /* [수정] 좁은 가로화면(폰 가로 등) - 헤더가 한 줄에 안 들어가 서로 겹치고 버튼이 빠지므로 두 줄로 나눠 모든 항목을 표시 */
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     header.hdr-wrap { flex-wrap: wrap; row-gap: 4px; padding-bottom: 4px; }
     header.hdr-wrap .header-left { flex: 1 1 100% !important; min-width: 0; overflow: visible; justify-content: flex-start; flex-wrap: wrap; }
     header.hdr-wrap .header-right { flex: 1 1 100% !important; flex-wrap: wrap; row-gap: 4px; justify-content: flex-start; padding-right: 5px; }
@@ -2288,7 +2288,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
 .desc-tooltip.fx.below::after { border-width:0 7px 7px; border-color:transparent transparent #2b2b2b; }
 .share-hover-tip::after, .cloud-help-tip::after, .danger-help-tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-7px; border:7px solid transparent; border-bottom:0; border-top-color:#2b2b2b; }
 .cloud-help-tip::after { left:20px; }
-@media (max-width:768px) and (orientation:portrait) { .cloud-help-tip::after { left:50%; } }
+@media (orientation: portrait) and (max-width: 599.98px) { .cloud-help-tip::after { left:50%; } }
 .nb-d-sns[data-tip]:hover::after, .share-hover-wrap[data-tip]:hover::after { left:50%; transform:translateX(-50%); margin-top:9px; }
 .nb-d-sns[data-tip]:hover::before, .share-hover-wrap[data-tip]:hover::before { content:""; position:absolute; left:50%; top:100%; margin:2px 0 0 -7px; border:7px solid transparent; border-top:0; border-bottom-color:#2b2b2b; z-index:5000; pointer-events:none; }
 #nyang-instant-tip::before { content:""; position:absolute; top:-7px; left:var(--arrow-x,50%); margin-left:-7px; border:7px solid transparent; border-top:0; border-bottom-color:#2b2b2b; }
@@ -2307,7 +2307,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
 .lg-plaza-item:hover { background: #f2f2f2; color: #333; }
 .lg-plaza-item.active { background: #e2e2e2; box-shadow: inset 0 0 8px rgba(0,0,0,0.18); color: #333; }
 
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     header { min-height: 0; background: linear-gradient(#fff 0%, #fff 45%, #f1f1f1 100%); border-bottom: 1px solid #e4e4e4; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
     header .logo-wrap { margin-left: 26px; margin-right: 28px; }
     /* 탭: 글자 14px, 좌우 15px 여백 */
@@ -2332,7 +2332,7 @@ header .search-btn-css { border-radius: 0 4px 4px 0 !important; }
     header .hdr-top-actions .hdr-top-login svg { width: 15px; height: 15px; flex: 0 0 15px; display: block; }
     header .hdr-top-actions .hdr-top-login .hdr-lg-txt { font-size: 14px; color: inherit; }
 }
-@media (max-width: 1000px) and (orientation: landscape) {
+@media (max-width: 1000px) and (orientation: landscape), (orientation: portrait) and (min-width: 600px) and (max-width: 1000px) {
     header .lg-plaza-trigger { padding: 0 12px; }
     header .lg-nav-item { padding-left: 12px; padding-right: 12px; font-size: 12px; }
     header .lg-nav-plaza { padding-left: 0; padding-right: 0; }
@@ -2394,7 +2394,7 @@ body :is(.vc-card,.vc-li):not(.vs-listrow):not(#vcx) .rk-time { order:5 !importa
 <style id="home-pc-tvple-layout">
 /* ===== [신규] PC/가로모드 홈 - 티비플 참고 사진 배치 (헤더와 세로모드는 그대로) ===== */
 .home-big-search { display:none; }
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     #home-section.active { background:#efefef; width:100%; }
     html body #home-section .frame-wrapper { width:calc(100% - 16px); max-width:930px; margin-left:auto; margin-right:auto; padding:6px 0 20px !important; }
 
@@ -2433,7 +2433,7 @@ body :is(.vc-card,.vc-li):not(.vs-listrow):not(#vcx) .rk-time { order:5 !importa
 </style>
 <style id="home-mobile-photo-layout">
 /* ===== [신규] 모바일(세로) 홈 - 참고 사진 배치: 로고+삼선 / 검색창 / 공지 버튼+랭킹 / 글자 제목 (PC/가로모드와 다른 화면은 그대로) ===== */
-@media (orientation: portrait) and (max-width: 768px) {
+@media (orientation: portrait) and (max-width: 599.98px) {
     /* 맨 위: 홈에서는 로고 + 오른쪽 삼선 버튼만 */
     html body:has(#home-section.active) header .search-wrapper { display:none !important; }
     html body:has(#home-section.active) header .menu-container { margin-left:auto !important; }
@@ -2468,7 +2468,7 @@ body :is(.vc-card,.vc-li):not(.vs-listrow):not(#vcx) .rk-time { order:5 !importa
 <style id="mobile-card-photo-layout">
 /* ===== [신규] 모바일(세로) 영상 목록 - 참고 사진처럼 한 줄에 1개 (영상 화면 밑 관련/이슈 동영상은 그대로) ===== */
 .vc-jjim, .vc-up { display:none; }
-@media (orientation: portrait) and (max-width: 768px) {
+@media (orientation: portrait) and (max-width: 599.98px) {
     html body :not(#a):not(#b):not(#c):not(#d):has(> :is(.vc-card,.vc-li)):not([style*="display: none"]):not([style*="display:none"]) { display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:22px !important; overflow:visible !important; scroll-snap-type:none !important; padding-left:10px !important; padding-right:10px !important; }
     html body .vs-row-box:not(#a) { margin-bottom:22px; }
     html body .vs-row-box:not(#a) > :is(.unlucky-prev-btn, .unlucky-next-btn), html body :has(> * > :is(.vc-card,.vc-li)):not(#a):not(#b) > :is(.unlucky-prev-btn, .unlucky-next-btn) { display:none !important; }
@@ -2504,7 +2504,7 @@ body :is(.vc-card,.vc-li):not(.vs-listrow):not(#vcx) .rk-time { order:5 !importa
 </style>
 <style id="landscape-card-photo-layout">
 /* ===== [신규] PC/가로모드 영상 목록 - 세로와 같은 카드 모양, 한 줄에 4개 (영상 화면 밑/옆 관련·이슈 동영상은 그대로) ===== */
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     html body :not(#a):not(#b):not(#c):not(#d):has(> :is(.vc-card,.vc-li)):not([style*="display: none"]):not([style*="display:none"]), html body :not(#a):not(#b):not(#c):not(#d):not(#e):has(> .vs-row-box) { display:grid !important; grid-template-columns:repeat(4, minmax(0, 1fr)) !important; align-items:start !important; gap:14px 10px !important; overflow:visible !important; scroll-snap-type:none !important; padding-left:8px !important; padding-right:8px !important; }
     html body :not(#a):not(#b):not(#c):not(#d):has(> :is(.vc-card,.vc-li)):not([style*="display: none"]):not([style*="display:none"]) > :not(.vc-card):not(.vc-li), html body :not(#a):not(#b):not(#c):not(#d):not(#e):has(> .vs-row-box) > :not(.vs-row-box) { grid-column:1 / -1; }
     /* [수정] PC/가로모드 - 검색결과 화면이 열려 있지 않을 때 홈 맨 밑에 "전체" 헤더가 보이던 문제 (위 4칸 격자 규칙이 숨김을 덮어써서 생김) */
@@ -2569,7 +2569,7 @@ html body:has(#video-section.active #player-container:not([style*="display: none
 </style>
 <style id="home-landscape-search">
 /* ===== [신규] PC/가로모드 홈 검색창 - 모바일 세로와 같은 모양, 홈에서는 상단 검색창 없앰 ===== */
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     html body:has(#home-section.active) header .search-wrapper { display:none !important; }
     html body #home-section .home-big-search { display:flex; flex-wrap:wrap; column-gap:12px; row-gap:14px; box-sizing:border-box; height:auto; margin:0 0 14px; padding:22px 18px; background:#fff; border:1px solid #e3e3e3; border-radius:4px; }
     html body #home-section .home-big-search::before { content:"검색"; flex:0 0 100%; padding-left:23px; font-size:18px; line-height:22px; font-weight:bold; color:#333; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") left center / 15px 15px no-repeat; }
@@ -2585,7 +2585,7 @@ html body:has(#video-section.active #player-container:not([style*="display: none
 <style id="landscape-tvple-layout">
 /* ===== [신규] PC/가로모드 홈 배치 - 맨 위: 로고 + 검색창 + 로그인 / 그 밑 왼쪽: 섹션 메뉴 / 오른쪽: 랭킹 탭 + 공지사항 + 영상 =====
    (모든 화면에서 같은 메뉴 유지) */
-@media (orientation: landscape) {
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
     /* ---- 맨 위 줄 ---- */
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) {
         min-height:52px; align-items:center; padding-top:6px; padding-bottom:6px;
@@ -2649,7 +2649,7 @@ html body:has(#video-section.active #player-container:not([style*="display: none
 
 <style id="portrait-home-tvple-layout">
 /* ===== [신규] 모바일 세로 홈 배치 - 로고 / 검색 / 로그인 / 섹션 메뉴 / 랭킹 탭 + 공지사항 (랭킹·공지사항은 원래 모양 그대로) ===== */
-@media (orientation: portrait) and (max-width: 768px) {
+@media (orientation: portrait) and (max-width: 599.98px) {
     /* 맨 위: 로고 → 검색 → 로그인 (세로로 쌓기, 홈에서는 화면과 같이 스크롤) */
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position:static; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:10px; padding:12px; min-height:0; margin:10px 22px 0; border:1px solid #ddd; border-radius:4px; background:linear-gradient(#fff,#f4f4f4); box-shadow:0 1px 2px rgba(0,0,0,.12); }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-left:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex:none !important; width:100%; justify-content:flex-start; }
@@ -2684,12 +2684,53 @@ html body:has(#video-section.active #player-container:not([style*="display: none
     html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-big-search:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
 }
 </style>
+<style id="landscape-photo-width">
+/* ===== [신규] PC/가로모드 가로 넓이만 참고 사진(1024px 화면: 전체 940 = 왼쪽 메뉴 140 + 간격 20 + 본문 780)과 똑같이. 세로모드는 그대로 ===== */
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left:calc((100% - min(940px, 91.8%)) / 2); padding-right:calc((100% - min(940px, 91.8%)) / 2); }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) .container:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width:min(940px, 91.8%); max-width:940px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width:140px; margin-left:0; margin-right:0; padding-left:9px; padding-right:9px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-item:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left:12px; padding-right:6px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #nyang-left-nav .nln-upload-css:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size:14px; padding-left:2px; padding-right:2px; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .frame-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width:calc(100% - 20px); margin-left:20px; margin-right:0; padding-left:0 !important; padding-right:0 !important; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-tab-content.active:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left:10px !important; padding-right:10px !important; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section.active:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left:0 !important; padding-right:0 !important; box-shadow:20px 0 0 #efefef; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section :is(#home-rank36-list,#home-rankday-list,#home-rankweek-list,#home-rankmonth-list,#home-rankjjim-list,#home-rankrealtime-list,#home-rank-cloudking-list):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-left:0 !important; margin-right:0 !important; }
+    /* 좁아진 본문 폭에서도 랭킹 탭 9개가 안 잘리게 */
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-rank-tab:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left:4px; padding-right:4px; font-size:12px; }
+    /* 영상 카드: 양옆 10px, 카드 사이 18px, 한 줄에 4개 */
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-tab-content :has(> :is(.vc-card,.vc-li,.vs-row-box)):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { column-gap:18px !important; padding-left:0 !important; padding-right:0 !important; }
+}
+</style>
+<style id="landscape-header-card">
+/* ===== [신규] PC/가로모드/태블릿 - 맨 위(헤더)가 화면 좌우 끝까지 쭉 이어지지 않고, 참고 사진처럼 살짝 떨어진 둥근 카드 모양으로 (세로모드 모바일은 그대로) =====
+   안쪽 글자/버튼 위치는 그대로 두려고, 바깥 여백(--hdr-gap)만큼 안쪽 좌우 패딩을 줄여서 맞춤 */
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) {
+        --hdr-gap: clamp(6px, 2.5vw, 28px);
+        margin: 4px var(--hdr-gap) 0; top: 4px;
+        border: 1px solid #dedede; border-bottom-color: #e4e4e4; border-radius: 8px;
+        padding-left: calc((100% - min(940px, 91.8%)) / 2 - var(--hdr-gap));
+        padding-right: calc((100% - min(940px, 91.8%)) / 2 - var(--hdr-gap));
+    }
+}
+</style>
+<style id="landscape-gray-bg-since">
+.nln-since { display:none; }
+html body #nyang-left-nav .nln-since .blue-text { color:#0088cc !important; }
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html:not(.nyang-embed), html:not(.nyang-embed) body { background:#efefef !important; }
+    html body footer:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:none !important; }
+    html body #nyang-left-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position:relative; margin-bottom:40px; }
+    html body #nyang-left-nav .nln-since:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display:block; position:absolute; top:100%; left:0; width:100%; margin:10px 0 0; text-align:center; white-space:nowrap; }
+}
+</style>
 </head>
 <style id="portrait-video-layout">
 /* [신규] 세로모드 영상 화면: 위에서부터 장르 / 제목 / 찜 버튼 / 영상 정보(조회수·재생시간·해상도·찜 수) / 영상 / 제목+신고 / 업로드·수정 / 태그 / N개의 구름 / 공유 버튼. 가로모드/PC는 기존 그대로 */
 #v-head-pt { display:none; }
 .v-cloud-line { display:none; }
-@media (orientation: portrait) {
+@media (orientation: portrait) and (max-width: 599.98px) {
     #v-head-pt { display:block; text-align:left; padding:8px 2px 6px; }
     #vh-genre { margin-bottom:8px; }
     #vh-title { font-size:18px; font-weight:bold; color:#444; line-height:1.35; word-break:break-all; margin-bottom:10px; }
@@ -2774,7 +2815,7 @@ html body #related-videos-box { display:none !important; }
 </style>
 <style id="home-rank-tabs-scroll">
 /* [신규] 홈 랭킹 탭(세로모드): 3칸씩 줄맞춤 대신 한 줄로 옆으로 밀어서 넘기는 탭 (추천 / 실시간 랭킹 / 36h 랭킹 / 일간 / 주간 / 월간 / 구름 랭킹 / 구름 아트 / 찜 랭킹) */
-@media (orientation: portrait) and (max-width: 768px) {
+@media (orientation: portrait) and (max-width: 599.98px) {
     html body #home-section .home-rank-tabs { display:flex !important; flex-wrap:nowrap !important; gap:2px !important; box-sizing:border-box; margin:0 !important; padding:6px 6px 0 !important; overflow-x:auto !important; overflow-y:hidden !important; -webkit-overflow-scrolling:touch; scrollbar-width:none; background:#efefef !important; box-shadow:inset 0 -1px 0 #ddd; }
     html body #home-section .home-rank-tabs::-webkit-scrollbar { display:none; }
     html body #home-section .home-rank-tab { flex:0 0 auto !important; padding:11px 14px !important; font-size:15px; line-height:20px; white-space:nowrap; text-align:center; border:1px solid transparent; border-radius:4px 4px 0 0; box-sizing:border-box; }
@@ -2784,7 +2825,7 @@ html body #related-videos-box { display:none !important; }
 <style id="menu-landscape-pc-fix">
 /* [수정] 가로모드 / PC 삼선(≡) 메뉴: 글자가 너무 작고(10~11px 굵게) 세로모드와 달랐던 것을 세로모드와 똑같은 14px 보통 굵기로 맞추고,
    화면이 낮은 가로모드에서 광장 목록(신고 게시판 등)이 화면 밖으로 잘려 못 누르던 것을 화면 안에서 스크롤되게 함 */
-@media (orientation: landscape), (min-width: 769px) {
+@media (orientation: landscape), (min-width: 600px) {
     html body .sliding-menu { width:200px; left:auto; }
     html body .sliding-menu.open { max-height:calc(100vh - 80px); max-height:calc(100dvh - 80px); }
     html body .sliding-menu .nav-icon-btn[data-sm-sec], html body .sliding-menu .sm-plaza-btn { font-size:14px; font-weight:normal; }
@@ -2794,7 +2835,7 @@ html body #related-videos-box { display:none !important; }
 </style>
 <style id="hide-side-related-landscape-pc">
 /* [수정] 가로모드/PC 영상 오른쪽의 "관련 동영상" + "이슈 동영상" 목록을 확실히 숨김 (칸 자체와 안의 목록 모두) */
-@media (orientation: landscape), (min-width: 769px) {
+@media (orientation: landscape), (min-width: 600px) {
     html body #side-related-slot,
     html body #side-related-slot #related-videos-box,
     html body #player-side-panel #related-videos-box,
@@ -2802,6 +2843,58 @@ html body #related-videos-box { display:none !important; }
     html body #related-videos-list,
     html body #issue-videos-list,
     html body #issue-videos-title { display:none !important; }
+}
+</style>
+<style id="landscape-notice-btn-photo">
+/* ===== [신규] PC/가로모드 "공지사항 확인하기" 버튼 - 참고 사진(174x30)과 똑같이. 원래 그림은 화면 밖으로 밀고 CSS + 벡터(SVG)로 그림 ===== */
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-lg-notice-btn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { top:7px !important; width:174px !important; height:30px !important; box-sizing:border-box; padding:0; object-fit:none; object-position:-9999px 0;
+        border:1px solid; border-color:#429eb9 #3d99b4 #37849a; border-radius:4px;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48.9 19.4 670.8 109.2' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.25' transform='translate(0 -3.9)' d='M195.3 82.5C184 82.5 176.8 85.9 176.8 91.8C176.8 97.5 184 100.9 195.3 100.9C206.7 100.9 213.9 97.5 213.9 91.8C213.9 85.9 206.7 82.5 195.3 82.5ZM195.3 86C203.7 86 209.1 88.2 209.1 91.8C209.1 95.2 203.7 97.3 195.3 97.3C187 97.3 181.6 95.2 181.6 91.8C181.6 88.2 187 86 195.3 86ZM177.2 53.4V57.1H208.7V57.6C208.7 61.6 208.7 65.3 207.2 70.4L212 70.9C213.5 65.8 213.5 61.7 213.5 57.6V53.4ZM191.3 64.6V74.2H171.5V78H219.6V74.2H196.1V64.6ZM264.5 50.9V101H269.4V50.9ZM227.4 56V59.9H239.8V66.2C239.8 74.8 233.4 84.3 225.7 87.7L228.5 91.4C234.6 88.5 239.9 82.2 242.3 74.9C244.8 81.7 250.1 87.4 256.3 90.1L259 86.5C251.1 83.3 244.8 74.6 244.8 66.2V59.9H257.2V56ZM293 55.2V64.2C293 73.4 287 82.9 279.2 86.6L282.2 90.3C288.2 87.3 293.1 81.1 295.5 73.7C297.9 80.6 302.6 86.5 308.4 89.3L311.4 85.7C303.9 82.1 297.9 73 297.9 64.2V55.2ZM316.1 50.9V101H321V75.1H329.7V71.2H321V50.9ZM358.9 83.6C348.1 83.6 341.5 86.8 341.5 92.3C341.5 97.7 348.1 100.9 358.9 100.9C369.6 100.9 376.2 97.7 376.2 92.3C376.2 86.8 369.6 83.6 358.9 83.6ZM358.9 87.2C366.7 87.2 371.4 89 371.4 92.3C371.4 95.5 366.7 97.3 358.9 97.3C351.1 97.3 346.3 95.5 346.3 92.3C346.3 89 351.1 87.2 358.9 87.2ZM350.1 62.7C342.4 62.7 337.3 66.2 337.3 71.6C337.3 77 342.4 80.4 350.1 80.4C357.7 80.4 362.9 77 362.9 71.6C362.9 66.2 357.7 62.7 350.1 62.7ZM350.1 66.2C355 66.2 358.2 68.3 358.2 71.6C358.2 74.9 355 76.9 350.1 76.9C345.3 76.9 342 74.9 342 71.6C342 68.3 345.3 66.2 350.1 66.2ZM370.8 50.9V83.2H375.7V68.7H383.5V64.8H375.7V50.9ZM347.7 50.5V56.5H334.4V60.2H365.9V56.5H352.6V50.5ZM414.5 87V90.7H444.6V101H449.5V87ZM424.6 64C429.3 64 432.3 65.6 432.3 68.2C432.3 70.8 429.3 72.5 424.6 72.5C419.8 72.5 416.8 70.8 416.8 68.2C416.8 65.6 419.8 64 424.6 64ZM424.6 60.8C417.1 60.8 412.2 63.6 412.2 68.2C412.2 72.3 416.1 75 422.2 75.5V79.2C417.1 79.3 412.2 79.3 408 79.3L408.6 83.1C417.9 83.1 430.4 83 441.8 81.1L441.4 77.8C436.8 78.4 431.9 78.8 427 79V75.5C433.1 75 437 72.3 437 68.2C437 63.6 432 60.8 424.6 60.8ZM444.6 50.9V84.5H449.5V69.9H457.2V66.1H449.5V50.9ZM422.2 50.5V55.4H409.4V58.9H439.8V55.4H427V50.5ZM501 50.9V87.5H505.9V50.9ZM477.4 54.4C469.5 54.4 463.5 59.5 463.5 66.7C463.5 74 469.5 79.1 477.4 79.1C485.3 79.1 491.2 74 491.2 66.7C491.2 59.5 485.3 54.4 477.4 54.4ZM477.4 58.4C482.5 58.4 486.5 61.9 486.5 66.7C486.5 71.7 482.5 75 477.4 75C472.2 75 468.3 71.7 468.3 66.7C468.3 61.9 472.2 58.4 477.4 58.4ZM471.7 83.8V99.9H507.5V96.1H476.6V83.8ZM532 66.8C524.5 66.8 519 71.5 519 78.3C519 85.1 524.5 89.8 532 89.8C539.5 89.8 544.9 85.1 544.9 78.3C544.9 71.5 539.5 66.8 532 66.8ZM532 70.6C536.8 70.6 540.3 73.8 540.3 78.3C540.3 82.8 536.8 86 532 86C527.2 86 523.7 82.8 523.7 78.3C523.7 73.8 527.2 70.6 532 70.6ZM552.4 50.9V101H557.2V75.3H565.9V71.5H557.2V50.9ZM529.5 51.5V58.9H516.1V62.7H547.4V58.9H534.3V51.5ZM609.1 50.9V101H614V50.9ZM573.5 56.3V60H593.4C592.4 72 585.3 81.5 571.1 87.9L573.6 91.6C591.4 83.5 598.4 70.8 598.4 56.3ZM648.4 90.5 657.7 82.6V79.4L648.4 71.5L646 73.1L654 81L646 89.1ZM659.2 90.5 668.5 82.6V79.4L659.2 71.5L656.8 73.1L664.8 81L656.8 89.1Z'/%3E%3Cpath fill='%23fff' d='M195.3 82.5C184 82.5 176.8 85.9 176.8 91.8C176.8 97.5 184 100.9 195.3 100.9C206.7 100.9 213.9 97.5 213.9 91.8C213.9 85.9 206.7 82.5 195.3 82.5ZM195.3 86C203.7 86 209.1 88.2 209.1 91.8C209.1 95.2 203.7 97.3 195.3 97.3C187 97.3 181.6 95.2 181.6 91.8C181.6 88.2 187 86 195.3 86ZM177.2 53.4V57.1H208.7V57.6C208.7 61.6 208.7 65.3 207.2 70.4L212 70.9C213.5 65.8 213.5 61.7 213.5 57.6V53.4ZM191.3 64.6V74.2H171.5V78H219.6V74.2H196.1V64.6ZM264.5 50.9V101H269.4V50.9ZM227.4 56V59.9H239.8V66.2C239.8 74.8 233.4 84.3 225.7 87.7L228.5 91.4C234.6 88.5 239.9 82.2 242.3 74.9C244.8 81.7 250.1 87.4 256.3 90.1L259 86.5C251.1 83.3 244.8 74.6 244.8 66.2V59.9H257.2V56ZM293 55.2V64.2C293 73.4 287 82.9 279.2 86.6L282.2 90.3C288.2 87.3 293.1 81.1 295.5 73.7C297.9 80.6 302.6 86.5 308.4 89.3L311.4 85.7C303.9 82.1 297.9 73 297.9 64.2V55.2ZM316.1 50.9V101H321V75.1H329.7V71.2H321V50.9ZM358.9 83.6C348.1 83.6 341.5 86.8 341.5 92.3C341.5 97.7 348.1 100.9 358.9 100.9C369.6 100.9 376.2 97.7 376.2 92.3C376.2 86.8 369.6 83.6 358.9 83.6ZM358.9 87.2C366.7 87.2 371.4 89 371.4 92.3C371.4 95.5 366.7 97.3 358.9 97.3C351.1 97.3 346.3 95.5 346.3 92.3C346.3 89 351.1 87.2 358.9 87.2ZM350.1 62.7C342.4 62.7 337.3 66.2 337.3 71.6C337.3 77 342.4 80.4 350.1 80.4C357.7 80.4 362.9 77 362.9 71.6C362.9 66.2 357.7 62.7 350.1 62.7ZM350.1 66.2C355 66.2 358.2 68.3 358.2 71.6C358.2 74.9 355 76.9 350.1 76.9C345.3 76.9 342 74.9 342 71.6C342 68.3 345.3 66.2 350.1 66.2ZM370.8 50.9V83.2H375.7V68.7H383.5V64.8H375.7V50.9ZM347.7 50.5V56.5H334.4V60.2H365.9V56.5H352.6V50.5ZM414.5 87V90.7H444.6V101H449.5V87ZM424.6 64C429.3 64 432.3 65.6 432.3 68.2C432.3 70.8 429.3 72.5 424.6 72.5C419.8 72.5 416.8 70.8 416.8 68.2C416.8 65.6 419.8 64 424.6 64ZM424.6 60.8C417.1 60.8 412.2 63.6 412.2 68.2C412.2 72.3 416.1 75 422.2 75.5V79.2C417.1 79.3 412.2 79.3 408 79.3L408.6 83.1C417.9 83.1 430.4 83 441.8 81.1L441.4 77.8C436.8 78.4 431.9 78.8 427 79V75.5C433.1 75 437 72.3 437 68.2C437 63.6 432 60.8 424.6 60.8ZM444.6 50.9V84.5H449.5V69.9H457.2V66.1H449.5V50.9ZM422.2 50.5V55.4H409.4V58.9H439.8V55.4H427V50.5ZM501 50.9V87.5H505.9V50.9ZM477.4 54.4C469.5 54.4 463.5 59.5 463.5 66.7C463.5 74 469.5 79.1 477.4 79.1C485.3 79.1 491.2 74 491.2 66.7C491.2 59.5 485.3 54.4 477.4 54.4ZM477.4 58.4C482.5 58.4 486.5 61.9 486.5 66.7C486.5 71.7 482.5 75 477.4 75C472.2 75 468.3 71.7 468.3 66.7C468.3 61.9 472.2 58.4 477.4 58.4ZM471.7 83.8V99.9H507.5V96.1H476.6V83.8ZM532 66.8C524.5 66.8 519 71.5 519 78.3C519 85.1 524.5 89.8 532 89.8C539.5 89.8 544.9 85.1 544.9 78.3C544.9 71.5 539.5 66.8 532 66.8ZM532 70.6C536.8 70.6 540.3 73.8 540.3 78.3C540.3 82.8 536.8 86 532 86C527.2 86 523.7 82.8 523.7 78.3C523.7 73.8 527.2 70.6 532 70.6ZM552.4 50.9V101H557.2V75.3H565.9V71.5H557.2V50.9ZM529.5 51.5V58.9H516.1V62.7H547.4V58.9H534.3V51.5ZM609.1 50.9V101H614V50.9ZM573.5 56.3V60H593.4C592.4 72 585.3 81.5 571.1 87.9L573.6 91.6C591.4 83.5 598.4 70.8 598.4 56.3ZM648.4 90.5 657.7 82.6V79.4L648.4 71.5L646 73.1L654 81L646 89.1ZM659.2 90.5 668.5 82.6V79.4L659.2 71.5L656.8 73.1L664.8 81L656.8 89.1Z'/%3E%3Cpath fill='%23fff' d='M96 62h4v12h-4z M103.5 62.5L112 62L139 51.5V86L112.5 79.5V89.5H105Z M142 50h5v39h-5z'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(#5cbfdd, #2f96b4) padding-box, #3d99b4;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.05); }
+}
+</style>
+<style id="portrait-notice-btn-photo">
+/* ===== [신규] 모바일 세로 "공지사항 확인하기" 버튼도 PC/가로모드와 똑같은 모양(174x30)으로. 위치/정렬은 기존 그대로 ===== */
+@media (orientation: portrait) and (max-width: 599.98px) {
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) #home-section .home-lg-notice-btn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width:174px !important; height:30px !important; box-sizing:border-box; padding:0; object-fit:none; object-position:-9999px 0;
+        border:1px solid; border-color:#429eb9 #3d99b4 #37849a; border-radius:4px;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48.9 19.4 670.8 109.2' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.25' transform='translate(0 -3.9)' d='M195.3 82.5C184 82.5 176.8 85.9 176.8 91.8C176.8 97.5 184 100.9 195.3 100.9C206.7 100.9 213.9 97.5 213.9 91.8C213.9 85.9 206.7 82.5 195.3 82.5ZM195.3 86C203.7 86 209.1 88.2 209.1 91.8C209.1 95.2 203.7 97.3 195.3 97.3C187 97.3 181.6 95.2 181.6 91.8C181.6 88.2 187 86 195.3 86ZM177.2 53.4V57.1H208.7V57.6C208.7 61.6 208.7 65.3 207.2 70.4L212 70.9C213.5 65.8 213.5 61.7 213.5 57.6V53.4ZM191.3 64.6V74.2H171.5V78H219.6V74.2H196.1V64.6ZM264.5 50.9V101H269.4V50.9ZM227.4 56V59.9H239.8V66.2C239.8 74.8 233.4 84.3 225.7 87.7L228.5 91.4C234.6 88.5 239.9 82.2 242.3 74.9C244.8 81.7 250.1 87.4 256.3 90.1L259 86.5C251.1 83.3 244.8 74.6 244.8 66.2V59.9H257.2V56ZM293 55.2V64.2C293 73.4 287 82.9 279.2 86.6L282.2 90.3C288.2 87.3 293.1 81.1 295.5 73.7C297.9 80.6 302.6 86.5 308.4 89.3L311.4 85.7C303.9 82.1 297.9 73 297.9 64.2V55.2ZM316.1 50.9V101H321V75.1H329.7V71.2H321V50.9ZM358.9 83.6C348.1 83.6 341.5 86.8 341.5 92.3C341.5 97.7 348.1 100.9 358.9 100.9C369.6 100.9 376.2 97.7 376.2 92.3C376.2 86.8 369.6 83.6 358.9 83.6ZM358.9 87.2C366.7 87.2 371.4 89 371.4 92.3C371.4 95.5 366.7 97.3 358.9 97.3C351.1 97.3 346.3 95.5 346.3 92.3C346.3 89 351.1 87.2 358.9 87.2ZM350.1 62.7C342.4 62.7 337.3 66.2 337.3 71.6C337.3 77 342.4 80.4 350.1 80.4C357.7 80.4 362.9 77 362.9 71.6C362.9 66.2 357.7 62.7 350.1 62.7ZM350.1 66.2C355 66.2 358.2 68.3 358.2 71.6C358.2 74.9 355 76.9 350.1 76.9C345.3 76.9 342 74.9 342 71.6C342 68.3 345.3 66.2 350.1 66.2ZM370.8 50.9V83.2H375.7V68.7H383.5V64.8H375.7V50.9ZM347.7 50.5V56.5H334.4V60.2H365.9V56.5H352.6V50.5ZM414.5 87V90.7H444.6V101H449.5V87ZM424.6 64C429.3 64 432.3 65.6 432.3 68.2C432.3 70.8 429.3 72.5 424.6 72.5C419.8 72.5 416.8 70.8 416.8 68.2C416.8 65.6 419.8 64 424.6 64ZM424.6 60.8C417.1 60.8 412.2 63.6 412.2 68.2C412.2 72.3 416.1 75 422.2 75.5V79.2C417.1 79.3 412.2 79.3 408 79.3L408.6 83.1C417.9 83.1 430.4 83 441.8 81.1L441.4 77.8C436.8 78.4 431.9 78.8 427 79V75.5C433.1 75 437 72.3 437 68.2C437 63.6 432 60.8 424.6 60.8ZM444.6 50.9V84.5H449.5V69.9H457.2V66.1H449.5V50.9ZM422.2 50.5V55.4H409.4V58.9H439.8V55.4H427V50.5ZM501 50.9V87.5H505.9V50.9ZM477.4 54.4C469.5 54.4 463.5 59.5 463.5 66.7C463.5 74 469.5 79.1 477.4 79.1C485.3 79.1 491.2 74 491.2 66.7C491.2 59.5 485.3 54.4 477.4 54.4ZM477.4 58.4C482.5 58.4 486.5 61.9 486.5 66.7C486.5 71.7 482.5 75 477.4 75C472.2 75 468.3 71.7 468.3 66.7C468.3 61.9 472.2 58.4 477.4 58.4ZM471.7 83.8V99.9H507.5V96.1H476.6V83.8ZM532 66.8C524.5 66.8 519 71.5 519 78.3C519 85.1 524.5 89.8 532 89.8C539.5 89.8 544.9 85.1 544.9 78.3C544.9 71.5 539.5 66.8 532 66.8ZM532 70.6C536.8 70.6 540.3 73.8 540.3 78.3C540.3 82.8 536.8 86 532 86C527.2 86 523.7 82.8 523.7 78.3C523.7 73.8 527.2 70.6 532 70.6ZM552.4 50.9V101H557.2V75.3H565.9V71.5H557.2V50.9ZM529.5 51.5V58.9H516.1V62.7H547.4V58.9H534.3V51.5ZM609.1 50.9V101H614V50.9ZM573.5 56.3V60H593.4C592.4 72 585.3 81.5 571.1 87.9L573.6 91.6C591.4 83.5 598.4 70.8 598.4 56.3ZM648.4 90.5 657.7 82.6V79.4L648.4 71.5L646 73.1L654 81L646 89.1ZM659.2 90.5 668.5 82.6V79.4L659.2 71.5L656.8 73.1L664.8 81L656.8 89.1Z'/%3E%3Cpath fill='%23fff' d='M195.3 82.5C184 82.5 176.8 85.9 176.8 91.8C176.8 97.5 184 100.9 195.3 100.9C206.7 100.9 213.9 97.5 213.9 91.8C213.9 85.9 206.7 82.5 195.3 82.5ZM195.3 86C203.7 86 209.1 88.2 209.1 91.8C209.1 95.2 203.7 97.3 195.3 97.3C187 97.3 181.6 95.2 181.6 91.8C181.6 88.2 187 86 195.3 86ZM177.2 53.4V57.1H208.7V57.6C208.7 61.6 208.7 65.3 207.2 70.4L212 70.9C213.5 65.8 213.5 61.7 213.5 57.6V53.4ZM191.3 64.6V74.2H171.5V78H219.6V74.2H196.1V64.6ZM264.5 50.9V101H269.4V50.9ZM227.4 56V59.9H239.8V66.2C239.8 74.8 233.4 84.3 225.7 87.7L228.5 91.4C234.6 88.5 239.9 82.2 242.3 74.9C244.8 81.7 250.1 87.4 256.3 90.1L259 86.5C251.1 83.3 244.8 74.6 244.8 66.2V59.9H257.2V56ZM293 55.2V64.2C293 73.4 287 82.9 279.2 86.6L282.2 90.3C288.2 87.3 293.1 81.1 295.5 73.7C297.9 80.6 302.6 86.5 308.4 89.3L311.4 85.7C303.9 82.1 297.9 73 297.9 64.2V55.2ZM316.1 50.9V101H321V75.1H329.7V71.2H321V50.9ZM358.9 83.6C348.1 83.6 341.5 86.8 341.5 92.3C341.5 97.7 348.1 100.9 358.9 100.9C369.6 100.9 376.2 97.7 376.2 92.3C376.2 86.8 369.6 83.6 358.9 83.6ZM358.9 87.2C366.7 87.2 371.4 89 371.4 92.3C371.4 95.5 366.7 97.3 358.9 97.3C351.1 97.3 346.3 95.5 346.3 92.3C346.3 89 351.1 87.2 358.9 87.2ZM350.1 62.7C342.4 62.7 337.3 66.2 337.3 71.6C337.3 77 342.4 80.4 350.1 80.4C357.7 80.4 362.9 77 362.9 71.6C362.9 66.2 357.7 62.7 350.1 62.7ZM350.1 66.2C355 66.2 358.2 68.3 358.2 71.6C358.2 74.9 355 76.9 350.1 76.9C345.3 76.9 342 74.9 342 71.6C342 68.3 345.3 66.2 350.1 66.2ZM370.8 50.9V83.2H375.7V68.7H383.5V64.8H375.7V50.9ZM347.7 50.5V56.5H334.4V60.2H365.9V56.5H352.6V50.5ZM414.5 87V90.7H444.6V101H449.5V87ZM424.6 64C429.3 64 432.3 65.6 432.3 68.2C432.3 70.8 429.3 72.5 424.6 72.5C419.8 72.5 416.8 70.8 416.8 68.2C416.8 65.6 419.8 64 424.6 64ZM424.6 60.8C417.1 60.8 412.2 63.6 412.2 68.2C412.2 72.3 416.1 75 422.2 75.5V79.2C417.1 79.3 412.2 79.3 408 79.3L408.6 83.1C417.9 83.1 430.4 83 441.8 81.1L441.4 77.8C436.8 78.4 431.9 78.8 427 79V75.5C433.1 75 437 72.3 437 68.2C437 63.6 432 60.8 424.6 60.8ZM444.6 50.9V84.5H449.5V69.9H457.2V66.1H449.5V50.9ZM422.2 50.5V55.4H409.4V58.9H439.8V55.4H427V50.5ZM501 50.9V87.5H505.9V50.9ZM477.4 54.4C469.5 54.4 463.5 59.5 463.5 66.7C463.5 74 469.5 79.1 477.4 79.1C485.3 79.1 491.2 74 491.2 66.7C491.2 59.5 485.3 54.4 477.4 54.4ZM477.4 58.4C482.5 58.4 486.5 61.9 486.5 66.7C486.5 71.7 482.5 75 477.4 75C472.2 75 468.3 71.7 468.3 66.7C468.3 61.9 472.2 58.4 477.4 58.4ZM471.7 83.8V99.9H507.5V96.1H476.6V83.8ZM532 66.8C524.5 66.8 519 71.5 519 78.3C519 85.1 524.5 89.8 532 89.8C539.5 89.8 544.9 85.1 544.9 78.3C544.9 71.5 539.5 66.8 532 66.8ZM532 70.6C536.8 70.6 540.3 73.8 540.3 78.3C540.3 82.8 536.8 86 532 86C527.2 86 523.7 82.8 523.7 78.3C523.7 73.8 527.2 70.6 532 70.6ZM552.4 50.9V101H557.2V75.3H565.9V71.5H557.2V50.9ZM529.5 51.5V58.9H516.1V62.7H547.4V58.9H534.3V51.5ZM609.1 50.9V101H614V50.9ZM573.5 56.3V60H593.4C592.4 72 585.3 81.5 571.1 87.9L573.6 91.6C591.4 83.5 598.4 70.8 598.4 56.3ZM648.4 90.5 657.7 82.6V79.4L648.4 71.5L646 73.1L654 81L646 89.1ZM659.2 90.5 668.5 82.6V79.4L659.2 71.5L656.8 73.1L664.8 81L656.8 89.1Z'/%3E%3Cpath fill='%23fff' d='M96 62h4v12h-4z M103.5 62.5L112 62L139 51.5V86L112.5 79.5V89.5H105Z M142 50h5v39h-5z'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(#5cbfdd, #2f96b4) padding-box, #3d99b4;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.05); }
+}
+</style>
+<style id="landscape-player-right-fill">
+/* ===== [신규] PC/가로모드/태블릿 - 영상 오른쪽 빈 공간에 제목 + 찜 버튼 + 영상 정보(공유/신고/채널/태그 등)를, 영상 밑 왼쪽 빈 공간에 댓글을 채움.
+   왼쪽(영상 → 댓글)과 오른쪽(제목 → 찜 → 영상 정보)이 서로 높이에 상관없이 따로 쌓이도록 float 로 배치. 세로모드는 그대로 ===== */
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html body #player-container[style*="display: block"] { display: flow-root !important; }
+    html body #player-container[style*="display: block"] #fullscreen-player-target:not(:fullscreen) { float: left; clear: left; width: 60%; }
+    html body #player-container[style*="display: block"] #video-comments-section { float: left; clear: left; width: 60%; box-sizing: border-box; min-width: 0; }
+    html body #player-container[style*="display: block"] #player-top-bar, html body #player-container[style*="display: block"] #player-side-panel, html body #player-container[style*="display: block"] #v-detail-info { float: right; clear: right; width: calc(40% - 15px); box-sizing: border-box; min-width: 0; }
+    html body #player-container[style*="display: block"] #player-top-bar { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+    html body #player-container[style*="display: block"] #player-top-bar #top-jjim-slot { flex: 0 0 auto; width: min(200px, 100%); }
+    html body #player-container[style*="display: block"] #v-detail-info { margin-top: 0; }
+    html body #player-container[style*="display: block"] #top-clouds-box, html body #player-container[style*="display: block"] #cloud-live-feed-box, html body #player-container[style*="display: block"] #related-videos-box, html body #player-container[style*="display: block"] #popular-videos-box { clear: both; }
+}
+</style>
+<style id="search-google-photo">
+/* ===== [신규] 모든 화면 검색창 - 참고 사진 모양 (입력칸 251x27 + 간격 14 + 파란 버튼 69x27, 회색 냥이플 로고 + 맞춤검색) ===== */
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { max-width:334px !important; min-height:var(--sw-h, 32px); align-items:center !important; }
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) { html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { --sw-h:40px; } }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) :is(.search-bg-img, .search-btn-img) { display:none !important; }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .search-input-overlay { position:static !important; transform:none !important; flex:1 1 0 !important; width:auto !important; min-width:0 !important; max-width:251px !important; height:27px !important; box-sizing:border-box !important; margin:0 !important; padding:0 9px !important; font-size:16px !important; color:#333 !important; background-color:#fff !important; border:1px solid #d9d9d9 !important; border-radius:0 !important; box-shadow:inset 0 1px 1px rgba(0,0,0,.09) !important; outline:none; }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .search-input-overlay::placeholder { color:transparent !important; }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .search-input-overlay:placeholder-shown:not(:focus) { background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAABoCAYAAAC5Ws83AAAcoklEQVR42u2debweVXnHv7PcJEASCJtRSQigCAEMKqhBE8OmgqBIcKEqWmyxrVC3al0o1GrV0ipFbSGu1VYFWcUVlbIJISaBREAgFBoECbJkI+vNnRn/OM/xPhzOzDvvvPPe9703cz6f+dzk3neZOef8nvX3PCdYsGABzWhGn4wAyIDPAy8DUiAEIuBbwEXy/7TXNxo3a9WMPhmRAOIw4IOev08AFgiwej7CZr2a0UcjA86Sfw8KkBL5OQN4lrwmaIDTjGaYfZgAzwbeKL8bUGZaAOwC7N0v+7YBTjP6yfI5GZgkINJaJZGfhyhfqAFOM7b7YYHy9have2kPgxZBA5xm9FtQIANeLMDI5He+ffoi2cDJCCuXzL2vBjjN6Jfx58rX8Ul8gAPED8pGaO/a0PdEpRlDIGiA0wx6nLdJxPE/pUCYB2oDzxwhPyeW7zwN+C3wKwlcpEDWAKcZvTbTAE7AhJqtRN+KCUfrYZOeLxkB4MTAEHAiJvE6DXgFcIX8f88mAdqMXg4LhneJ+WWBcwmwB3Cc/E77PIcxnPPpFpiH5Hu+I9+jmQqnAc9uNE4z6GFENwVeCMxTmzYAvgksdABi9+rBohGSLmidSD53P+AHmNC4DQpEygeb3gCnGb1OhbxTSfkIeBK4GbjbMcnsz30xLIK6zTULil0FNM9RGhAF4gjY2gCnGb0KCgwBO6qggA35/hjYBvyfaKRI0WxSYBwmulYncALFVvg+cJACsu91YQOcZvRS27wGmC6SPZaNean87QHgEcdcs77GoTUCJ1AE068ARwtoYkfTNMyBZtAPZE6Av1SACAUo18tmXg/c47w+UInQugIE1kz8lAQpfKBxAdrkcZrRs6DAASLdM1WH81Ngg5hjAL/OAc5BYlZ1GiCwYeczgbM95pm9t61iPjbAaUbPzbQ/E4D8KRuPyZPo8WvnPRYk04GpHZprFjRvAL6owt6BA5ongNOBLepvSQOcZvSCKTAeONUB0yPATfL/Ifl5t0j60AkQ7ADs3wFwdK7mf9Q9aNCk8vMUDHNgkqIDbQv7dHJ91/a82Xp1dUvbHA08z0ks/hTYKKCyz/0g8FBOgODFFYFjczX7AFdhaDyZp4whAt4P3AAc6ZQ3rI/72HFsxtibDxtyfrcTFAC4WP6/Vb1+q2idfT3zMKvC/ISKG3cl8FwPM8EGBz4jJlyoQGrHQ3FOrDrtYUOEWBw/HAkwuJ0CZ5yyvYMCYAWO5MwrMQ48my3z/HubMpnqDArMwFBpMsen+BywFLgDWIbJ4zwK3Aa8zsMgmKW0R1ACQDpXc6m8342g2f9/E/iE+i43/H1nPMK1DWVU6AXA8bJwgTzoUmB+yQkaS5GnPcWEmeIxS7IcEOUBxwcscorKYmAJ8KYa59w+0zvER3E37UsYJnCCYRDcC+zuEEI1g+A5KteTlMjVDAHfAI4pAM3Pgfeo4MF0DAVH38NvYkH/zurBIrnhJSO8Ue33PF9RKuxYt52acTuKtOuFL7q5xjm3VsxOwBk5OURr5QTyt92AIzwaw37WjuInPeSAQzv2bjDgHzEUHxc0VljcKUGLbcrqOViAbk269cBvY+AyuQk9rsLUHoQ90EhbVXcTO4mD27F/s1kWbqS6u1i/Y3MXeGBnAHt5/Ar7GpcXpoHkm5vzxMRbBDzsmJahugYxydZzPbkaqyweAU4CVqsonjbT7D2vBH4fA5skkpEp5G3ssZmiw4/hdh5Vy9PMUc7f0hZzG7R4T1bic6qYaPuJxE9LatAg5xm1tjpMBP86YDnwC+A68ZE2qmc4DrjQk6uxf9+IaRRyv+M3wXCfAzvv9wJJrFrw6AUJ+zAkG3ps+WyUmG9BxYiZzVmEbfKuqnC13OKy8TU+ewqcA0z2mEm+Z/atq0+I2o2/MzBXLkQr3CYg2gx8QfHRtI8XqhqbRcqv0fmmFzpreHtRJ8+gz8KviUcCjiZ/J6tY4PWoSMsd1MYJJdL2BYYb9NlNcB3wdVnXbU4kKsbwsaY57/kVw61ltynTfFWNJto0TCIxKwB2UmCWua/LFIgCx6+JxEeeIVoED1Ds/7cA78UwFiaoULj9zH3EtNQCZYkFTtYnuYOiaM94mXzXiXxKrn4fuyhz2G6ojSXufZtEeXzjHAUca/4sw1Qt5o33KuDY99zR4j11mGlvFD/a59u4HWTul815v2zsCZgGHftj+qpN9gDJNUPd4IBPU4XACgypFPkuVNHaICZ/M6C05FYx1ej3BKiu+rtbTciQPNCVqhAqoT8biEfAT4AD5b4z0Rg/Bt5Wool45PnMgZy1myC/j11SIsM5DF/kLs4JBCU1lUafmCMQU7Wpf4pJON4ofrdv7AW8EjgKmAO8wOPopyV8Y50LWoGpNr1ENM8qBfCXOs/xoNXE8SjJVocSynTHbqPEv5kqWkePPSjfrM+Xi8lbo6E2N32mIk1Jzc+dilZ8qccMs6BZj2En/7cjLAJPAONhDMPgYhECBwmAjsGErnd3vsNn1uFJuM+R61xMcvRLmJKGw5zX3ikCKYopzkb3I11Dhwa3jRL/ZqvHDh/sgt8U9GE/6NliXulomv33agwr4FalOdICAGstsk1M02Wy0fcQ02oe8CrRJjt6hEpe2NsKs7/BdBT9Ks+sNL3N/j8uoGX0K9kxL+5fdXEDj3TLaozYZR7iZKckyjqjiVmXfda5DlgypeXeLKAZKCkEU89+sKbu48A1coFhFhwhZt1sAUHsCF43qmhBNBn4kMdc/lN9UD9G1YIWi2wl0jjl0FXJEyUlchVRTbZ+1udh8W6suY2SzXE+3yYc/wm4tg3Q5AmP1BOuHsKUXj+AKRsYJxpoPqYOaJqnOM7HPoiUqbdF/KG+BY7PebwPeIva7NbcecIjiVrlgjRgZojTvjeGXj4ozt99MkmbHGcyHaFNXPX9aZ+AWhM6D3Z+F8mG/pyiwuQJrcBx+ls9R5Jj1g0Ci+U6D/go8OGi0mhHCwUYas8jrYDTb2M9kniquPih0lTPlWjWG0QK7ZTzngeAXwLfxrQrok+jd52CoJvAeYVE+hI1dyEmb7S5IB3ia6ze7hGGeWbdauAjmITnt2T9sxJJal1Ul8ajJJEYV6SY6M2+g0iZv3WicW6m2kqbfTHcqjMwfbbOlqhKX5xBOUoCCnOd77WZ+R+qqFteGP8NmNDzExju5L0dkI4zh/sWA5dj+hv8QIXpiwJlt2sAh31ok+eZIInnKguaWZiy3E8KaIacUGXkXHaSh9QiLgT+ysk99GrDVqXwBG0mnjvpmRYr/0YLm3vFFPYJPRs8+LKA5e/EpFsMvLqmUwoyxX6+BnhfC2Fov2+pnqewz30cFwRRG5vWguZITHb4JQoIsWO+6ciXZmbHymyYiCEKntcGUbFoQ45V4qruRLO/2ux2Y96syMS+w3OPxDAcElmvQUy9/+cLTLu8DV/Eu7TgXiBC1WeGZ4pdfZdez3401XzMgZnAb5RZtU3u/RqxVyOPY5gIWK6S8KJeLH0MOCov4E524mihRMy9dcA/d+jzZF3QzGEfRPcsSI5Wzr9Oe1zb4nnmKWtiQJlZ+2AK+x4pYS4HHh/HV+lq/3+eaMcgJ5Ww0u19EBc4VrEng1t1gyQdbqjx6lwUPVYVbJ4pmHamk524vf73tWLjLgHWyO/3wxArT8FkojNPFeGnMZ1PriwJnqzbR+uV1GIjkbOzG/YoD/VoI4ZUWhQB/L2a01QJuTXA2pLzaU94ex6G87a04F4D2Qe/w1R7+hK1yyxjwK51noTaJBtkq/zs5EpqXBB7bZOfmwqkzWfEwR/ygGaJSLZjMFnnhRiKxV3A1cBfY+jkX/KUIls7/CsYOkkrs61bpQ91haPpAs1mEk8/x8be1zLRGL7AgDWPLxPpPk6xukPgfFnvqMBntOb112SNL5Gfl0n0zJfstkV7NxfM4UJ3zuMcaX0EJkGVZ/f56t/dzLh93ePAf7QhlcMS0bM0Z/KtiXYI8Bc5muaHmPLYjU7RnPtcqyQCd5ssRKC+Y0i00YfEVAy74Mj71ihQ1kArSyHzrEWexok9vmNWQeiFKhgzVW1Mm6u5ySll9vkTlobzKUwOaA2Gx/bFFud/2s88A9NFR79uvgjFc1Vkz12fZU6vN50Av9VdszzgzMwxjaqMdZgakY1tdiPxLa573zvnvPdMpyjJJt4WYWgeW9Tf0xbO5X9hchEXKsDajXm62MdPtHi2TkykoZx+AL7fb1Ca3jd8/Lgt1NfNxqXZJAqU2r/JWphOd2DKmCc47JCshIn4ehXwiVUE9kQBTh7w1uT4N6tUYCDNA04n0iYv67+mAxNEZ20vdFpXRZi8in5dIj7N653wZiAL8G75GZXYLKlyUC+SiT/eSebtBrwWQ+so+sx2ibQWhJNEo012/KzxmBoVN8t9orxWS1VrXk5Q3Vr0e44Si8ACywZelmLqdNrJW6Wq4aB+jhB4jGGuV9rC8gg9NTJJyX0z6FgjWckeChM9zxLJPT/lzkOsJFS3mkF0Ur9ub/5B4LMlXpcAh4uZkCozIcbQxe/yqOoy9xBIQOC1js+TAccKcLIu1PLsiUm8lhU0BzNMcSn7nufL5Y4b2yxwC1UZwWEems2tGAZIGSCmzjy0I8QvFgESKq2DWD0UCLgDcgTb9T7mQizmTjepN5Nq2FTjVUgzy9GMgdMaNXUY1N+vmHm2TuuvMcm7A50k6KwS3YCyDgTHRlU9GhTUrJThdEU5IdfE0/51fUVLwS0jsM9+XQXqTFZhnb6LKXA7UyKrq8Vi+IZKzvrqndymg9Ycv8GnJWPgAyLZiqJBWc4k+X4GzoM8rGzrrORmcb87Vf5Kq8/Yz6P2t4jdXDXCZYGxXAHHmjpTZaOs7UIfuqxF40AqCIFu5ZnyygjsBrxpBCJ/9p7PFdPeNix8tGAfZ2L2HugAOwT+n+EjFTMXOBdBX9bdxDnlw60mbVePObKW8jmAok3xMP5y5QldnI+JjDwvEAy3r50ghgXlHCcCGGJyJL/1zH/k6Q9ATUnYRxVg8nykUJn3k9T9WjLqrconTnzkyaCL/dFSVW8RONQWX3Z3nUSHBlV9/ZN9QGQMCgBS98LrUP7fY3IQSYse0EGLNrlFPmzgsJJjCc+WfTa7zvvy9DKCRHXS2ezZgElBP+tOA1NBCR/JPveRnibwKDMt8EmXpAv9z5KSG0y/PlGh5I8oSRQwnOjMSmiFxzyv3VWc1nUVF8ney36eidxI/Q0cM/XZ59H7mqiywJntlBHYefqZZ95CTHnH91RJczpCZq4GbogptdbpGKsJb8mbg7gLTdOtxJqNqcc4GFMDM0HCer/D8M6ul5+Jo4VWy1V13OOp6xiQ+1lRYYEs0CYyfPZk4ET8NrQAZFaD6UQPOIPtCtV5npZPWyRCpyV6Kg78tzEh/nd0qWFIWS15kMe8vM9zBmnti2IfeCdMj97TMdn7Vmi/CUNruUJNdFriKIoiybgwp/HdGZjCpazi6V0nSyAgUb/LVG4iqvlYDAoSoP149HrEcJN0nT+7U4Rl4JhCQ6JR3ypC6VQRQPEIPbPWkuM8xXY3u/y0uk+dth98rGyi8wU0meKq6WtITfQ8TEHRTzC5hEQ9ULtNM/RC3efkd1JZ1LcrDdTOs+2M6XucOdSbAPhRG2Zku35XpPqk9eIK2wicvICnHy9oBdktjiCza3KfmOQAJ2CY7nurvRGOEAv/mBwq2S+L1imsCTQfxnScnKloLG7dduYUjmUKTMeJpjg+p9tj2YmwbZe+5eGypRi+00GqkKmoHilW1I2vY2jt2tQIJFJ0YwsOFR02vBjq4ZW2cTzhXDVnerPdnfNcEfCfGB4gIthuwfDKEsW7C7t4FmkMvNzRkpEEMgpZ3HENoPkoJqufqkxt5tSyUDB5Vm3vhqH4n4whYlaxd+2iLcDkp3Z1NvsUTMfIN2F4a3nHS9gNO1E+a75zv3ZR/1WAGreg21TpXRdhqhP3cCR2UOFEtiAn2hZ4HGl9/swVmMRlkV+YOWUE7mc/mfO8VvO8R9ZlPiafchmGsXAOpu8DzrxnFc5NHcrxW2diSg8yx2+93TEvawOO3dTzBTRavWZK22yRDXobJhM9XRzsQ5UJFSpJFWMyvy/H0GPadeTtBntSTKsvqwI1+1nTZDP8O6Y0YKXnO3bAlEufLRrKZVnHoiG/47B/66TbjAf+gWd2AB3Jsa4FcALl287OsWKiElSsUzGZfWtKv02sj4tE299fggHhnhadlfBv5jjFdlkJFndl4NgvnYrJzuoWozqB9CV58Hs97z8C+JhMTuaAcaKo7zkVw5OpMgOOwbBstWlmj874mIS+r8ewCh6X9+0vcf3nezSj/fda4F0KlN2ywVfLfKQjfPSK3UhrS4L8YExfZ03QzBSzoojoGsg8vgOTqT9bFSJ+DDhLLJBLRQg/UsIS2VEE5EwB9NckouoeDTM3x+y8rpVVEHd43skeDlpDDMX+rQxTyF1fJxH78XXABzG15KmD8JdjKjAvrmCyaUn2TnHyDnfAk6mCqxPlyovSuaAZkudb0WH152joLpSUFKKHO9pYj0NKzEOgTmC4DpO7OkwxJ06Va61onxWSBlinSkR2EVNvhlg2ezGcsP6mA95E/na449+E8h1LW+Ww4opO1VRRq5ly9DNMovIEkQwDyskbylHfX5C/n+/J9n4AQ8ys2mTPNvQ+Xmz1OU4zw7zzIl2/J1U+zVqRjNfUkHMoU/67S4/yOHHJ/WGf4UUFQYMj1dkzQYtjZSIBzhGi0c9y0hq78MxDdovGA+KjrnAsIqslZ6i9YgXjchH+YZ3AsRL3eJHWOvYdYch1iyQuPljCiR8QX+NYJ6KWicSZJY5alU2aKg34auBfMBWdWvPpDvqBQyxNnBPqFmGqSu+sKdfQqjJ0UATKXs53tcpvZW0C1nc6dSpr+KuS7IHdc5gBqUQj52HYA63WUTfT/6pER4+TYM5cdUZS0ZqvxFBlrhar56kcLTnPaWWVOTSbWoFjP/zVTpO3CNNkQZ/sVdakCjAdY45zVGksD3d7B1yzVLGj34fJuXxcPjduwdlCHYt3oQB8sGKiM6t475+mf1oRVzHp7HN/XIATlKA8uYcm/0CuSRKomSWaYoq8ZhOmWHKlCLV7eDoFygWrr9hOW0H/W2bN4go2bygPEDgU7GvkhqM2zCs7SYskiHCA897Da/AH9EFDv5BrtgQNXilBgClqLjaKEFgsUutnqjalzlO4yyZAgwrJVWpukNLqu3+fE8mym3YOppnjRSWbrPssgqcwbOVbS86b78gQq013BV7mYTk8qo7ySOsCjl3AnXMiJcsrHl9hN+MdCjj2M55bUw2HziulEkpeqA6n2lOc0CGJZK1yTM2oZOPvdsiGQc31M70ct0iEMihY3wskIna141+W5cu5p6z5GpCkLTh2FsivFGHpVgnfKgBt6RpUAc5OqlYDpzF61oH0XZ9T+dmNKFGkAh1P4i9bKHPQUVnzbLT2mi47n78Qc2kXT+g8UGyRy4H3M9zjIGqjvD6r6biVTKKtPkvm52WFWlhhI2xWp/O6DmLQwcP4HMwtXVzwIadXWqSiaYGiA2U1mTx1HlgV9YCTVpRwfgKTbG7VSD2W112O6Vvn9gDvZn1YpFqHneCwMWyw5/qygq4KcNboc0LU319cYVPoLPmhnujW72oko5Y5rCrtUkVi4By33umJbEkPOGmtAjDnYbh7cY4Po49VP1l8yCuB0zDUfnhmM/y6gKTn+3yJGKYOSO5m+OCotO5aD4vaZRIgSJ02QzuLjVi2WMxGqI7FMGPdBg8Lx0iD8i1qY1jJu7EiFWdHCWwMFPDSfNWfvnlMRGgtw3S8rFJMZr97A6Zn3S/FBx7y+CWB0ubj5DlOksjYckz4+zqJpD7q3EukNFrWZvN168d8QqJpLu8wxNBskrKphrhiJOhHmASonohnYcp8P14ij4PTvueTjtlmQ9rXjhEf4S0iVIbUgq9uM2JogbMX7bVtKjMu7AA4evPdhUl4fkNx17QvFHqOC0SEwWy5PixWzRIB0fUSONqQ44Pm+UcaMCmGpfJpFRl2ra6ft7MecUVn8GciEZ7l8NM+olRwnJOZD5ym2l8UM89Npt5YsWKzH8fKmrvJDKrNF9TASdtU47GT92DCz2/DZP9nO70a3FBz4OyTUCJex8plTfZFopFuEIAOFZBJtdk9FZP8Ps2xkDTD5CnFlk9po5aiXWdwnerlmzr2+/dkwnyHN4WqwM2yBs7KqcH57Bg6Ryb0XFWfK8j5vLJX5LnCms9sTTBl0UdJEOB0DO9wlap1ijznEek9kihwTMewBy4QM245Jif0ZobZBLpYEgxZ9xxMXua0HKKsBetyUQRBtzSOnpwL5IYOcKgy4zGkutfKaxY70mGySJKPYmg1qVOXE2NqMq6tOeFInze86OT4914f5JuXcE4xlZ73yZ6YItbFkXIdgmEEhDmdb3x1OBHDvc3fI9pihWj1TZh0yT7y9/EehrtvLq9qt/w97oBAuQnD3brBQ6DLxK5/C4YGcb84w1Mw5LppOZT9WCbgzBGm0Y+mYY9fmZBjqhU1jwx60OhDnwixRgSi9V2nYZjwx8rPmR5TymfWabrWpALiZ+I5QMxHBP5uuwnnuINwaIRpaPBuTEd/nNO37Gt8/Yxdyr6l/D+OKSD7wxjxbbqhtR4UqT1Q8gxPLf33xjDFB3Kibt2m7QROnuwhuS6V3x+IyeofjaHETHf2aOp0CA08+TGtjaMWAsi6C6vaJRLHHeYSIgyD1R7lsasjaXwJv8CxYyN5gAcwFaW/GQXHovda49xb8b2PqQ1DH7ScCh1i711yLcBQoA7FsKJfheEtTilh1pUZVlAvEV+6bSEd1pCBj8RGfAUmhh85jp+bNU+dZh6JCl8ua0BTOdhQdFl2wOSKjVC6qY0SxxyzgYMNEkX7DPAaTN7wJPGbl4q56gY3hgrYHro5zIAIn/kM59iykW52Z8Fzj9iqJ2F6mM0VRy1vrAJ+LNGRpV1gH28PZlsV2k+/jszJyQROSf4qhksMwLDaZ8ueOwLDPogLjpfRjWOulj1a2SWIa+R+2Ru4Sq4Zol5nYljOA+KIPSTm2GJ16FTY4Tk6zehNBG0kzbrAOQ3cRuu+jSEdz1L+0eEY1nvksDcWYwiml1Q4cqRr7VVT51yRlRQn/miDXt6M7Qs0ZUoMtK+8meFanX/DlInY6G0kAlo3qgw6TRPEXaSah56Kv8BDrGwGlZi+QYXORNEobhzSjln3GMOVnO0cCtAXDb0bLULPus/kjT/0OKo20mZd4AFaUmc3k2aMDjPLFhKezDD/K8hJhAZOrVGG4W3FY4jK1M2itwY4Yww4zxaHuBk9HA1wGJU5nK2KfR60yXGLxoCP0wCnGZXWbMDpztIOALICJ7sZDXDGtMZpdZYnXYrONaMBzpgemadzv+YMZoqiMo76zzBtgNOMvgQFHsrTRZhjS2JMhWjK07mCiafPm+UMPjFKjk1sgNOMjrWJW06wElMd2YwGOM1oY0xQ7OKhLhxt3owGOGPKVMMp8qraqrcZjFw9TjN6Z6o1uZgGOM1oRgOcZtB16k3QaJwGOM3oru/TjAY4zaDJ9NNE1ZpRp6kWqmM7qPnktWY0wBmzXLV1DB/b0YwGOM1oYapZc/sYig/3zXJOihuP6S+2uGkC2QBne/RTXy9XlXF+A5wGOGznzIGgza6gkefsmWY0wBmTwEk9R1IEFbp0hk1NTgMctqMunmFNoekBz6FMzWiAMybHBkwn1B1ySqeznEBCUNCx/+Emidre+CNNnHkb/V2ZGQAAAABJRU5ErkJggg=="), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='87 -832 3485 910' preserveAspectRatio='none'%3E%3Cpath fill='%23808080' d='M87 -765V-378H503V-765ZM422 -698V-445H168V-698ZM669 -827V-311H752V-541H885V-610H752V-827ZM175 -258V-191H427C418 -94 290 -13 140 10L171 74C304 52 420 -12 471 -102C522 -13 640 53 771 75L802 11C654 -13 525 -96 515 -191H767V-258ZM1606 -148V-2H1151V-148ZM1070 -215V66H1687V-215H1419V-313H1787V-380H970V-313H1337V-215ZM1054 -742V-676H1333C1326 -577 1188 -511 1017 -496L1042 -433C1192 -448 1323 -500 1378 -588C1433 -500 1564 -448 1715 -433L1739 -496C1569 -511 1430 -577 1423 -676H1704V-742H1419V-832H1337V-742ZM2051 -272V65H2634V-272ZM2552 -206V-2H2132V-206ZM1946 -768V-701H2264C2248 -548 2113 -430 1900 -369L1934 -304C2193 -378 2353 -541 2353 -768ZM2355 -594V-525H2551V-311H2634V-826H2551V-594ZM2966 -230V-162H3490V78H3572V-230ZM2999 -772V-652C2999 -549 2929 -430 2810 -377L2855 -312C2943 -352 3007 -428 3040 -515C3072 -436 3133 -370 3217 -335L3261 -399C3146 -445 3079 -549 3079 -652V-772ZM3299 -810V-285H3377V-522H3493V-280H3572V-826H3493V-591H3377V-810Z'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-size:40px 20px, 43px 11px !important; background-position:9px 50%, 54px 50% !important; }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .search-btn-css { display:flex !important; align-items:center; justify-content:center; flex:0 0 69px !important; width:69px !important; height:27px !important; box-sizing:border-box; margin:0 0 0 14px !important; padding:0 !important; border:1px solid #3079ed !important; border-radius:2px !important; background:linear-gradient(#4d8efb,#4b8df8) !important; box-shadow:none !important; cursor:pointer; }
+html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .search-btn-css svg { width:15px; height:15px; }
+</style>
+<style id="search-tablet-portrait">
+/* ===== [신규] 폭 769px 이상 세로 화면(큰 태블릿 등)에도 맨 위 검색창 표시 - 로고 오른쪽, 삼선 버튼은 그대로 오른쪽 끝 ===== */
+@media not all {
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-left:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { flex:0 0 auto !important; width:auto !important; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-right:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { flex:1 1 auto !important; min-width:0; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { display:flex !important; flex:0 1 334px !important; width:334px !important; margin:0 0 0 20px !important; }
+    html body:not(#p1):not(#p2):not(#p3):not(#p4) header .menu-container:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { margin-left:auto !important; }
 }
 </style>
 <body>
@@ -2886,6 +2979,7 @@ html body #related-videos-box { display:none !important; }
                 <div class="sm-plaza-sub" id="sm-plaza-sub">
                 <div class="nav-icon-btn" data-sm-sec="subscribe" onclick="showSection('subscribe')"><span>구독</span></div>
                 <div class="nav-icon-btn" data-sm-sec="notice" onclick="showSection('notice')"><span>공지</span></div>
+                <div class="nav-icon-btn" data-sm-sec="policy" onclick="showSection('policy')"><span>운영정책</span></div>
                 <div class="nav-icon-btn" data-sm-sec="board" onclick="showSection('board')"><span>화목한 게시판</span></div>
                 <div class="nav-icon-btn" data-sm-sec="report" onclick="showSection('report')"><span>신고 게시판</span></div>
                 <div class="nc-row"><span class="nc-btn" role="button" onclick="openNaverCafe()"><img class="nc-logo" src="data:image/png;base64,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" alt="네이버 카페" draggable="false"><span class="nc-btn-text">방문하기</span></span><span class="nc-count">0</span></div>
@@ -2940,6 +3034,7 @@ html body #related-videos-box { display:none !important; }
         <div class="nln-title nln-small">광장</div>
         <div class="nln-item" data-sec="subscribe" onclick="showSection('subscribe')">구독</div>
         <div class="nln-item" data-sec="notice" onclick="showSection('notice')">공지</div>
+        <div class="nln-item" data-sec="policy" onclick="showSection('policy')">운영정책</div>
         <div class="nln-item" data-sec="board" onclick="showSection('board')">화목한 게시판</div>
         <div class="nln-item" data-sec="report" onclick="showSection('report')">신고 게시판</div>
         <div class="nln-item" data-sec="mypage" onclick="openMyPage()">마이페이지</div>
@@ -2948,6 +3043,8 @@ html body #related-videos-box { display:none !important; }
         <div class="nln-divider"></div>
         <div class="upload-css-btn green-upload-btn nln-upload-css" onclick="openModal('upload-modal')"><svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="9.9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 6.4L16.2 11.6H13.6V17.6H10.4V11.6H7.8Z" fill="#fff"/></svg><span>동영상 업로드</span></div>
         <div class="nln-kakao kakao-link-btn" title="카카오로 연동" onclick="openLoginScreen()"><span class="login-css-btn" style="font-size:14.4px;"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 4.6h6V1.2L11.6 7 6 12.8V9.4H0z" fill="#fff"/><path d="M12.6 1.4h5.4v11.2h-5.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>로그인</span></span></div>
+        <!-- [신규] PC/가로모드 - 왼쪽 메뉴 상자 밖, 동영상 업로드 버튼 아래 -->
+        <div class="nln-since footer-text"><span style="color:#000;">©SINCE 2026</span> <span class="blue-text">Nyangiple.</span></div>
     </aside>
     <aside class="sidebar" id="genre-sidebar"></aside>
 
@@ -3510,6 +3607,33 @@ html body #related-videos-box { display:none !important; }
                 </div>
             </div>
         </section>
+        <!-- [신규] 운영정책 -->
+        <section id="policy-section" class="page-section">
+            <div style="padding:15px;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:12px; border-bottom:2px solid #53add2; padding-bottom:8px;">
+                    <h2 style="font-size:16px; font-weight:bold; margin:0; color:#000;">운영정책</h2>
+                </div>
+                <div id="policy-body" style="font-size:13px; line-height:1.8; color:#333; text-align:left; word-break:keep-all;">
+                    <div style="text-align:right; font-weight:bold; color:#000;">2026년 12월 10일 개정판</div>
+                    <div style="text-align:center; margin:16px 0 8px 0;">본 정책은 냥이플을 일관성 있게 운영하기 위해 작성되었습니다. 회원 여러분이 지켜주셔야 할 사항이 포함되어 있으므로 반드시 읽어주시기 바랍니다.</div>
+                    <div style="margin:18px 0 8px 0; font-size:14px; font-weight:bold; color:#000;">가. 용어 설명</div>
+                    <div style="margin:0 0 4px 12px;">1. 유저: 냥이플이 제공하는 서비스를 이용하는 사람을 의미합니다.</div>
+                    <div style="margin:0 0 4px 12px;">2. 컨텐츠: 동영상, 구름, 글, 댓글, 닉네임, 퍼스나콘, 서명 등 이용자가 게시, 편집 가능한 내용을 의미합니다.</div>
+                    <div style="margin:0 0 4px 12px;">3. 신고: 냥이플의 신고 기능이 투표를 통해 컨텐츠를 삭제하는 것을 의미합니다.</div>
+                    <div style="margin:18px 0 8px 0; font-size:14px; font-weight:bold; color:#000;">나. 제한 사항</div>
+                    <div style="margin:0 0 4px 12px;">a. 신체적·언어적 폭력 행위와 잔인성을 가졌다고 판단되는 경우</div>
+                    <div style="margin:0 0 4px 12px;">b. 혐오감을 주거나 스트레스를 유발하는 경우</div>
+                    <div style="margin:0 0 4px 12px;">c. 이외에 다른 이용자에게 불쾌감을 주는 경우</div>
+                    <div style="margin:18px 0 8px 0; font-size:14px; font-weight:bold; color:#000;">다. 권리 침해</div>
+                    <div style="margin:0 0 4px 12px;">a. 타인의 개인정보나 저작물을 무단전재하는 경우</div>
+                    <div style="margin:0 0 4px 12px;">b. 특정 개인, 단체 등을 사칭하는 경우</div>
+                    <div style="margin:0 0 4px 12px;">c. 서비스 운영 방해</div>
+                    <div style="margin:0 0 4px 12px;">d. 운영진을 직간접적으로 도발하는 내용을 포함한 컨텐츠를 게시하는 경우</div>
+                    <div style="margin:0 0 4px 12px;">e. 스팸이나 홍보, 무의미한 내용 등을 반복적으로 게시하는 경우</div>
+                    <div style="margin:0 0 4px 12px;">f. 고의적으로 허위 신고하여 서비스 혼란을 조장한 경우</div>
+                </div>
+            </div>
+        </section>
         <div id="rp-overlay" class="rp-overlay" onclick="if(event.target===this) rpCloseModal()">
             <div class="rp-modal">
                 <div class="rp-head"><span>영상 신고</span><span class="rp-x" onclick="rpCloseModal()">&#10005;</span></div>
@@ -3536,9 +3660,6 @@ html body #related-videos-box { display:none !important; }
 
 
         <footer>
-            <p class="footer-text">
-                <span class="blue-text top-btn" onclick="showSection('notice')">공지사항</span>&nbsp;&nbsp;<span class="blue-text top-btn" onclick="showSection('board')">화목한 게시판</span>&nbsp;&nbsp;<span class="blue-text top-btn" onclick="showSection('report')">신고 게시판</span>&nbsp;&nbsp;<span class="blue-text top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP↑</span>
-            </p>
             <p class="footer-text" style="margin-top: 10px;">
                 <span style="color:#000;">©SINCE 2026</span> <span class="blue-text">Nyangiple.</span>
             </p>
@@ -5582,7 +5703,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             if(_nyPc) _nyPc.style.display = 'none';
         }
         if(typeof updateNyangLeftNavActive === 'function') updateNyangLeftNavActive(s);
-        const sectionTitleMap = { home: '재밌는 UCC 세상 냥이플', video: '동영상', channel: '채널 순위', playlist: '찜통', subscribe: '구독', notice: '공지사항', board: '화목한 게시판', report: '신고 게시판' };
+        const sectionTitleMap = { home: '재밌는 UCC 세상 냥이플', video: '동영상', channel: '채널 순위', playlist: '찜통', subscribe: '구독', notice: '공지사항', board: '화목한 게시판', report: '신고 게시판', policy: '운영정책' };
         document.title = `냥이플 >> ${sectionTitleMap[s] || s}`;
         if(s === 'home') showSkeletonBeforeRender(refreshUnluckyList, ['home-hot-32h', 'home-my-uploaded'], true);
         if(s === 'playlist') renderPlaylist();
@@ -6914,7 +7035,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             const authors = Array.from(new Set(db.map(v => v.author).filter(a => a)));
             let hit = authors.find(a => String(a).toLowerCase() === key);
             if(!hit) { const part = authors.filter(a => String(a).toLowerCase().includes(key)); if(part.length === 1) hit = part[0]; }
-            if(hit) { vsOnlyOriginal = false; vsOnlyShort = false; vsOnlyLoop = false; filterByAuthor(hit); return true; }
+            if(hit) { vsOnlyOriginal = false; vsOnlyShort = false; vsOnlyLoop = false; showUserChannel(hit); return true; }
             searchQuery = key;
             return false;
         }
@@ -8673,7 +8794,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
     function placeCloudWriteBox() {
         const box = document.getElementById('cloud-write-box');
         /* [변경] 가로모드면 영상 오른쪽 빈 공간 칸에, 세로모드면 기존처럼 동영상 정보 안 칸에 넣는다 */
-        const isLand = !!(window.matchMedia && window.matchMedia('(orientation: landscape)').matches);
+        const isLand = !!(window.matchMedia && window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)').matches);
         const slot = document.getElementById(isLand ? 'side-cloud-write-slot' : 'cloud-write-slot');
         if(box && slot) slot.appendChild(box);
         /* [신규] 찜 버튼: 가로모드/PC는 구름자막 입력칸 밑, 세로모드는 제목 위 */
@@ -8684,7 +8805,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
 
     /* [신규] 가로모드: 관련 영상 목록을 영상 오른쪽 빈 공간으로 옮기고, 세로모드로 돌아가면 원래 자리(인기동영상 위)로 되돌린다 */
     function layoutPlayerSideRelated() {
-        const isLand = !!(window.matchMedia && window.matchMedia('(orientation: landscape)').matches);
+        const isLand = !!(window.matchMedia && window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)').matches);
         const related = document.getElementById('related-videos-box');
         const popular = document.getElementById('popular-videos-box');
         const rSlot = document.getElementById('side-related-slot');
@@ -8695,7 +8816,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
     function initPlayerSidePanelLayout() {
         layoutPlayerSideRelated();
         if(!window.matchMedia) return;
-        const mq = window.matchMedia('(orientation: landscape)');
+        const mq = window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)');
         const onChange = () => {
             layoutPlayerSideRelated();
             const box = document.getElementById('cloud-write-box');
@@ -8878,7 +8999,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
     /* [신규] 세로모드에서 구름자막 입력칸을 눌러도 화면이 그쪽으로 내려가지 않고 제자리에 고정 */
     document.addEventListener('focusin', function(e) {
         if(!e.target || e.target.id !== 'cloud-write-input') return;
-        if(!(window.matchMedia && window.matchMedia('(orientation: portrait)').matches)) return;
+        if(!(window.matchMedia && window.matchMedia('(orientation: portrait) and (max-width: 599.98px)').matches)) return;
         const keepX = window.scrollX, keepY = window.scrollY, t0 = Date.now();
         const restore = function() { if(window.scrollY !== keepY || window.scrollX !== keepX) window.scrollTo(keepX, keepY); };
         const loop = function() { restore(); if(Date.now() - t0 < 900) requestAnimationFrame(loop); };
@@ -9943,7 +10064,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
         if (left < 4) left = 4;
         var top;
         /* [변경] 모바일 세로·PC/가로모드의 새 영상 카드는 설명창을 카드 아래에 표시 (아래에 자리가 없으면 기존처럼) */
-        var under = item.matches('.vc-card, .vc-li') && window.matchMedia('(orientation: landscape), (orientation: portrait) and (max-width: 768px)').matches && r.bottom + h + 14 <= window.innerHeight;
+        var under = item.matches('.vc-card, .vc-li') && window.matchMedia('(orientation: landscape), (orientation: portrait)').matches && r.bottom + h + 14 <= window.innerHeight;
         if (!under && r.top >= h + 14) {
             top = r.top - h - 10;
         } else {
@@ -10036,7 +10157,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
 (function() {
     var SEL = '#related-videos-box .rv-item';
     var cur = null, lpTimer = null, lpItem = null, lpShown = false, lpX = 0, lpY = 0, lpBlockUntil = 0, lastTouch = 0;
-    function portrait() { return window.matchMedia && window.matchMedia('(orientation: portrait)').matches; }
+    function portrait() { return window.matchMedia && window.matchMedia('(orientation: portrait) and (max-width: 599.98px)').matches; }
     function okItem(item) { return !!item && portrait() && !item.closest('#side-related-slot'); }
     function tipOf(item) {
         for (var i = 0; i < item.children.length; i++) {
@@ -11400,7 +11521,7 @@ function bdcToggleLike(cid, rid) {
             case 'mypage':
                 quiet(function() { showSection('mypage'); });
                 break;
-            case 'channel': case 'playlist': case 'subscribe':
+            case 'channel': case 'playlist': case 'subscribe': case 'policy':
                 quiet(function() { showSection(type); });
                 break;
             case 'notice':
@@ -12078,7 +12199,7 @@ updateShuffleEndBtn();
             var wrap = btn && btn.parentNode;
             var row = document.getElementById('home-rank-tabs');
             if (!btn || !wrap || !row) return;
-            if (!window.matchMedia('(orientation: landscape)').matches) { btn.style.left = ''; btn.style.right = ''; wrap.style.paddingTop = ''; row.style.marginTop = ''; return; }
+            if (!window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)').matches) { btn.style.left = ''; btn.style.right = ''; wrap.style.paddingTop = ''; row.style.marginTop = ''; return; }
             row.style.marginTop = '';
             var tabs = row.querySelectorAll('.home-rank-tab'), maxR = 0, i;
             for (i = 0; i < tabs.length; i++) {
@@ -12104,7 +12225,7 @@ updateShuffleEndBtn();
             btn.style.left = left + 'px';
             btn.style.right = 'auto';
             /* [변경] 같은 줄에 있을 때는 탭 글자를 방문하기/공지사항 버튼과 같은 높이로 올림 */
-            if (!wrap.style.paddingTop && window.innerWidth > 768 && tabs.length) {
+            if (!wrap.style.paddingTop && (window.innerWidth > 768 || window.innerHeight > window.innerWidth) && tabs.length) {
                 var bR = btn.getBoundingClientRect(), tR = tabs[0].getBoundingClientRect();
                 var dy = (bR.top + bR.height / 2) - (tR.top + tR.height / 2);
                 if (dy < 0 && dy > -60) row.style.marginTop = (parseFloat(window.getComputedStyle(row).marginTop) + dy) + 'px';
@@ -12281,7 +12402,7 @@ updateShuffleEndBtn();
             var h = document.querySelector('header');
             if (!h) return;
             h.classList.remove('hdr-wrap');
-            if (!window.matchMedia('(orientation: landscape)').matches) return;
+            if (!window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)').matches) return;
             var hl = h.querySelector('.header-left'), hr = h.querySelector('.header-right');
             if (!hl || !hr) return;
             var L = Array.prototype.slice.call(hl.querySelectorAll('.logo-wrap,.lg-nav-item')).filter(vis);
@@ -12405,7 +12526,7 @@ updateShuffleEndBtn();
 #cloud-text-input-overlay.cti .cti-btns button.cti-sz { padding:7px 8px; }
 #cloud-text-input-overlay.cti .cti-btns .cti-sz-label { align-self:center; min-width:38px; text-align:center; font-size:12px; font-weight:bold; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.8); }
 .cloud.cloud-sized { font-size: calc(14px * var(--cs, 1)); }
-@media (max-width: 768px) { .cloud.cloud-sized { font-size: calc(11px * var(--cs, 1)); } }
+@media (max-width: 599.98px), (orientation: landscape) and (max-width: 768px) { .cloud.cloud-sized { font-size: calc(11px * var(--cs, 1)); } }
 </style>
 <script>
 /* [신규] 구름 자막 입력칸 드래그 이동 - 칸의 글자 시작 위치가 그대로 자막이 달리는 위치가 됩니다 (기존 확인/구름뭉치 함수는 그대로 사용) */
@@ -12422,7 +12543,7 @@ updateShuffleEndBtn();
     }
     function shown() { return !!ov && ov.style.display !== 'none'; }
     function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
-    function cloudFont() { return ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 11 : 14) * (window.cloudSizeScale || 1); }
+    function cloudFont() { return ((window.matchMedia && window.matchMedia('(max-width: 599.98px), (orientation: landscape) and (max-width: 768px)').matches) ? 11 : 14) * (window.cloudSizeScale || 1); }
     function fitField() {
         var cs = getComputedStyle(field);
         cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
@@ -12527,7 +12648,7 @@ updateShuffleEndBtn();
 <script>
 /* [수정] 3자(햄버거) 메뉴 - 광장 펼치기 / 펼쳐지는 모션에 맞춰 아래 화면 밀기 / 지금 있는 구역 어둡게 표시 */
 (function(){
-    var mq = window.matchMedia('(max-width: 768px)');
+    var mq = window.matchMedia('(max-width: 599.98px), (orientation: landscape) and (max-width: 768px)');
     var menu = document.getElementById('sliding-menu');
     if(!menu) return;
     function cap(){ var tp = parseFloat(getComputedStyle(menu).top); if(isNaN(tp)){ var h = document.querySelector('header'); tp = h ? h.getBoundingClientRect().bottom : 60; } return window.innerHeight - tp - 6; } /* [수정] 가로모드/PC에서도 메뉴 실제 위치 기준으로 화면 안에 맞춤 */
