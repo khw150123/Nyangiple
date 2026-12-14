@@ -2730,7 +2730,7 @@ html body #nyang-left-nav .nln-since .blue-text { color:#0088cc !important; }
 /* [신규] 세로모드 영상 화면: 위에서부터 장르 / 제목 / 찜 버튼 / 영상 정보(조회수·재생시간·해상도·찜 수) / 영상 / 제목+신고 / 업로드·수정 / 태그 / N개의 구름 / 공유 버튼. 가로모드/PC는 기존 그대로 */
 #v-head-pt { display:none; }
 .v-cloud-line { display:none; }
-@media (orientation: portrait) and (max-width: 599.98px) {
+@media all {
     #v-head-pt { display:block; text-align:left; padding:8px 2px 6px; }
     #vh-genre { margin-bottom:8px; }
     #vh-title { font-size:18px; font-weight:bold; color:#444; line-height:1.35; word-break:break-all; margin-bottom:10px; }
@@ -2895,6 +2895,115 @@ html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .header-right:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { flex:1 1 auto !important; min-width:0; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { display:flex !important; flex:0 1 334px !important; width:334px !important; margin:0 0 0 20px !important; }
     html body:not(#p1):not(#p2):not(#p3):not(#p4) header .menu-container:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { margin-left:auto !important; }
+}
+</style>
+<style id="portrait-watch-photo">
+/* [변경] 영상 화면(모바일 세로/가로모드/PC/태블릿 공통) - 참고 사진과 같은 배치: 장르·제목 / 영상 정보 / 제목 / 채널+찜 / 영상 / 설명·신고·태그 / 구름 수 / 공유 버튼 */
+.v-card-report { display:none; }
+.v-info-card { display:contents; }
+#jjim-row-slot:empty { display:none; }
+@media all {
+    html:not(.nyang-embed):has(#video-section.active #player-container[style*="display: block"]), html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="display: block"]) { background:#efefef !important; }
+    html:not(.nyang-embed) body #player-container[style*="display: block"] { display:flex !important; flex-direction:column; box-sizing:border-box; padding:0 10px; }
+    html:not(.nyang-embed) body #player-container > * { order:20; min-width:0; }
+    html:not(.nyang-embed) body #player-container #v-detail-info { display:contents !important; }
+
+    html:not(.nyang-embed) body #player-container > #v-head-pt { order:1; padding:8px 0 0; line-height:20px; }
+    html body #v-head-pt #vh-genre { display:inline-block; margin:0 3px 0 0; vertical-align:top; }
+    html body #v-head-pt #vh-genre .tag-image-container { height:18px; }
+    html body #v-head-pt #vh-genre .genre-pill-css { background:#3a87ad; box-shadow:none; border-radius:3px; }
+    html body #v-head-pt #vh-genre .genre-text-css { font-size:13px; font-weight:bold; line-height:18px; padding:0 5px; text-shadow:0 -1px 0 rgba(0,0,0,.25); }
+    html body #v-head-pt #vh-title { display:inline; font-size:14px; font-weight:bold; color:#333; margin:0; }
+    html body #v-head-pt #vh-info { gap:2px 12px; margin:12px 8px 0 0; padding:14px 14px; background:#f5f5f5; border:1px solid #e3e3e3; border-radius:4px; box-shadow:inset 0 1px 1px rgba(0,0,0,.05); }
+    html body #v-head-pt #vh-info .vh-item { gap:4px; height:20px; font-size:14px; color:#333; }
+    html body #v-head-pt #vh-info .vh-br { flex-basis:100%; height:0; }
+    html body #v-head-pt #vh-info .vh-ico { width:20px; height:20px; border-radius:6px; background:#aaa; }
+    html body #v-head-pt #vh-info .vh-ico svg { width:13px; height:13px; fill:#fff; }
+    html body #v-head-pt #vh-info .vh-ico svg path { fill:#fff; }
+
+    html body #player-container #v-detail-info > .v-title-grid { order:2; margin:10px 0 0; padding:0; min-height:20px; }
+    html body #player-container #v-detail-info > .v-title-grid b { font-size:14px !important; line-height:20px; color:#333 !important; }
+
+    html body #player-container #v-detail-info > #v-top-profile-row { order:3; flex-wrap:nowrap !important; gap:5px !important; margin:8px 0 6px !important; min-height:34px; }
+    html body #v-top-profile-row > span:first-child { flex:0 1 auto; min-width:0; gap:8px !important; }
+    html body #v-top-profile-row > span:first-child img { width:25px !important; height:25px !important; flex:none; border-radius:4px !important; }
+    html body #v-top-profile-row > span:first-child > span { min-width:0; white-space:normal; word-break:break-all; line-height:17px; font-size:14px !important; font-weight:normal !important; color:#08c !important; }
+    /* 구독 버튼(모든 화면 공통): 찜 버튼과 같은 크기·초록색·흰 숫자칸. 이미 구독한 상태는 더 진한 초록 */
+    html body .ch-sub-img-btn { flex:none; width:90px !important; max-width:90px !important; }
+    html body .ch-sub-img-btn .ch-sub-img-wrap { filter:none !important; opacity:1 !important; }
+    html body .ch-sub-img-btn .ch-sub-bar { border-color:#4a9d4a #459545 #3d833d; border-width:1px; border-radius:5px; background:linear-gradient(#62c462,#51a351); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.1); }
+    html body .ch-sub-img-btn.on .ch-sub-bar { background:#408140; box-shadow:inset 0 2px 4px rgba(0,0,0,.25); }
+    html body .ch-sub-img-btn .css-btn-star { width:12px; height:12px; margin-right:2px; top:0; }
+    html body .ch-sub-img-btn .ch-sub-label { font-size:12.5px; font-weight:bold; top:0; margin-right:4px; text-shadow:0 -1px 0 rgba(0,0,0,.25); }
+    html body .ch-sub-img-btn .ch-sub-img-pill { height:19px; min-width:21px; padding:0 3px; border-radius:4px; top:0; font-size:13px; color:#3a87ad; text-shadow:0 1px 0 #ddd; }
+    html body #v-top-profile-row .ch-sub-img-btn { margin:0 !important; }
+    /* 찜 버튼은 사진처럼 진한 초록. 이미 찜한 상태는 더 진한(눌린) 초록으로 구분 */
+    html body #jjim-row-slot #jjim-box .jjim-btn-img { opacity:1 !important; filter:none !important; }
+    html body #jjim-row-slot #jjim-box .jjim-btn-img[style*="opacity: 1"] .jjim-bar { background:#408140; box-shadow:inset 0 2px 4px rgba(0,0,0,.25); }
+    html body #v-top-profile-row > #jjim-row-slot { flex:none; margin-left:auto; }
+    html body #jjim-row-slot #jjim-box { width:90px; margin:0; }
+    html body #jjim-row-slot #jjim-box .jjim-bar { border-color:#4a9d4a #459545 #3d833d; border-width:1px; border-radius:5px; background:linear-gradient(#62c462,#51a351); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.1); }
+    html body #jjim-row-slot #jjim-box .jjim-label { font-size:0; margin-right:5px; top:0; text-shadow:0 -1px 0 rgba(0,0,0,.25); }
+    html body #jjim-row-slot #jjim-box .jjim-label::before { content:"찜"; font-size:15px; font-weight:bold; }
+    html body #jjim-row-slot #jjim-box .css-btn-star { width:14px; height:14px; margin-right:4px; top:0; }
+    html body #jjim-row-slot #jjim-box .jjim-count-pill { height:19px; min-width:30px; padding:0 4px; border-radius:4px; top:0; font-size:13px; color:#3a87ad; text-shadow:0 1px 0 #ddd; }
+
+    html:not(.nyang-embed) body #player-container #player-row > #fullscreen-player-target { order:4; width:100%; }
+    html:not(.nyang-embed) body #wait-cloud-info-text { display:none !important; }
+
+    html body #player-container #v-detail-info > .v-info-card { display:block; order:5; position:relative; margin-top:20px; padding:20px 20px 24px; background:#fff; border:1px solid #e3e3e3; border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.05); text-align:left; }
+    html body .v-info-card > .v-card-report { display:block; float:right; margin:-2px -6px 6px 12px; font-size:12px; line-height:20px; color:#08c; cursor:pointer; }
+    html body .v-info-card > .v-desc-block { margin:0 !important; font-size:14px; line-height:20px; }
+    html body .v-info-card #v-desc-short, html body .v-info-card #v-desc-full { color:#333 !important; font-weight:normal !important; }
+    /* 설명은 사진처럼 처음부터 전부 보이게 (더보기 버튼이 필요 없어짐) */
+    html body .v-info-card #v-desc-full { display:block !important; }
+    html body .v-info-card #v-desc-full ~ #v-desc-more-btn, html body .v-info-card #v-desc-full ~ #v-desc-fold-btn { display:none !important; }
+    html body .v-info-card:has(#v-desc-full) #v-desc-short { display:none !important; }
+    html body .v-info-card > .tag-list-wrapper { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:15px 8px; margin:24px 0 0 !important; padding:0 !important; }
+    html body .v-info-card > .tag-list-wrapper .tag-image-container { height:22px; margin:0 !important; }
+    html body .v-info-card > .tag-list-wrapper .tag-text-overlay { font-size:12px; line-height:22px; padding:0 8px 0 19px; }
+    html body .v-info-card > .v-date-line { margin-top:14px !important; }
+    html body .v-info-card > .v-date-line .vdp { display:block; }
+    html body .v-info-card > .v-date-line .vds { display:none; }
+    html body #player-container #v-detail-info > #v-report-row { display:none !important; }
+
+    html body #player-container #v-detail-info > .v-cloud-line { order:6; margin:20px 0 0 !important; padding:10px 9px; background:#f5f5f5; border:1px solid #e3e3e3; border-radius:4px; box-shadow:inset 0 1px 1px rgba(0,0,0,.05); font-size:14px !important; line-height:22px !important; color:#333 !important; }
+    html body .v-cloud-line::before { content:""; display:inline-block; width:21px; height:20px; margin-right:4px; vertical-align:-5px; border-radius:6px; background:#aaa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/%3E%3C/svg%3E") center/14px 14px no-repeat; }
+    html body #player-container #v-detail-info > .v-share-row { order:7; justify-content:center; margin:20px 0 0 !important; padding:10px 2px 5px; background:#f5f5f5; border:1px solid #e3e3e3; border-radius:4px; box-shadow:inset 0 1px 1px rgba(0,0,0,.05); }
+    html body .v-share-row img { width:calc((100vw - 48px) / 6) !important; max-width:53px; height:auto !important; aspect-ratio:53 / 40; }
+    html body #player-container #v-detail-info > .v-count-old { display:none !important; } /* 자막 수 | 화질 등급 줄 숨김 */
+    html:not(.nyang-embed) body #player-container > #video-comments-section { order:9; }
+}
+/* 가로모드/PC/태블릿: 예전의 영상 오른쪽 칸 배치 대신 위와 같은 한 줄 배치 */
+@media (orientation: landscape), (orientation: portrait) and (min-width: 600px) {
+    html:not(.nyang-embed) body #player-container[style*="display: block"] { padding:0; align-items:stretch; }
+    html:not(.nyang-embed) body #player-container #v-detail-info > .v-title-grid > .v-title-cell { display:block !important; }
+    html:not(.nyang-embed) body #player-container > #player-top-bar { display:none !important; }
+    html:not(.nyang-embed) body #player-container #player-row > #fullscreen-player-target:not(:fullscreen) { float:none; width:100%; }
+    html:not(.nyang-embed) body #player-container > #video-comments-section { float:none; width:100%; }
+}
+</style>
+<style id="my-cloud-edit">
+/* [신규] 마이페이지 구름자막 수정/삭제 버튼 */
+.mc-actions { display:flex; flex-shrink:0; gap:4px; }
+.mc-btn { background:#53add2; color:#fff; border:none; padding:4px 8px; font-size:10px; font-weight:bold; cursor:pointer; height:fit-content; align-self:center; flex-shrink:0; white-space:nowrap; }
+.mc-btn:hover { background:#3d8bb0; }
+.mc-btn.mc-btn-edit { margin-right:4px; }
+.mc-btn.mc-btn-del { background:#ff3300; }
+.mc-btn.mc-btn-del:hover { background:#cc0000; }
+.mc-btn.mc-btn-cancel { background:#999; }
+.mc-btn.mc-btn-cancel:hover { background:#777; }
+.mc-btn:disabled { opacity:.5; }
+.mc-input { width:100%; height:26px; box-sizing:border-box; padding:0 6px; border:1px solid #0d4a6b; border-radius:3px; font-size:13px; outline:none; }
+</style>
+<style id="watch-page-hide">
+/* [변경] 영상 정보 상자 밑의 두 번째 제목만 숨김 (댓글 버튼은 그대로) */
+html:not(.nyang-embed) body #player-container #v-detail-info > .v-title-grid > .v-title-cell { visibility:hidden !important; height:0; min-height:0; overflow:hidden; }
+/* [변경] 영상을 보고 있을 때만: 영상 밑 동영상 분류·목록 숨김 (모든 화면) + 모바일 세로는 위쪽 검색창·왼쪽 메뉴도 숨김 */
+html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="display: block"]) #video-section :is(.list-filter-bar, .vs-head, #vs-filter-row, #vs-tag-section, #side-video-list, #vs-pager):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11) { display:none !important; }
+@media (orientation: portrait) and (max-width: 599.98px) {
+    html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="display: block"]) > header,
+    html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="display: block"]) #nyang-left-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) { display:none !important; }
 }
 </style>
 <body>
@@ -3203,11 +3312,6 @@ html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not
                                 <input type="text" id="home-desc-input" placeholder="소개글" maxlength="200">
                                 <button type="button" class="pf-edit-btn" onclick="saveMyDesc('home-desc-input')">저장</button>
                             </div>
-                            <div class="pf-edit-row kakao-link-row">
-                                <label>카카오</label>
-                                <span class="kakao-status" style="flex:1; min-width:0; font-size:12px; color:#666;">연동 안 됨</span>
-                                <button type="button" class="pf-edit-btn kakao-link-btn" title="카카오로 연동" style="background:none; padding:0; height:auto;" onclick="openLoginScreen()"><span class="login-css-btn" style="font-size:12.2px;"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 4.6h6V1.2L11.6 7 6 12.8V9.4H0z" fill="#fff"/><path d="M12.6 1.4h5.4v11.2h-5.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>로그인</span></span></button>
-                            </div>
                         </div>
 
                         <div id="home-mypage-tab-content-channel">
@@ -3447,11 +3551,6 @@ html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not
                         <label>소개글</label>
                         <input type="text" id="mypage-desc-input" placeholder="소개글" maxlength="200">
                         <button type="button" class="pf-edit-btn" onclick="saveMyDesc()">저장</button>
-                    </div>
-                    <div class="pf-edit-row kakao-link-row">
-                        <label>카카오</label>
-                        <span class="kakao-status" style="flex:1; min-width:0; font-size:12px; color:#666;">연동 안 됨</span>
-                        <button type="button" class="pf-edit-btn kakao-link-btn" title="카카오로 연동" style="background:none; padding:0; height:auto;" onclick="openLoginScreen()"><span class="login-css-btn" style="font-size:12.2px;"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 4.6h6V1.2L11.6 7 6 12.8V9.4H0z" fill="#fff"/><path d="M12.6 1.4h5.4v11.2h-5.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>로그인</span></span></button>
                     </div>
                 </div>
 
@@ -5032,6 +5131,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                 <span style="display:inline-flex; align-items:center; gap:4px; vertical-align:middle; cursor:pointer;" title="채널 보기" onclick="showUserChannel('${currentPlayingItem.author.replace(/'/g, "\\'")}')"><img src="${getUserProfileImgByNick(currentPlayingItem.author)}" alt="author" style="width:30px; height:30px; border-radius:0; object-fit:cover; vertical-align:middle;"><span style="color:#578ab6;">${escapeHtml(currentPlayingItem.author)}</span></span>
                 ${topSubHtml}
                 ${myVideoBadgeHtml}
+                <span id="jjim-row-slot"></span>
             </div>
             <div class="v-genre-row" style="margin-top:10px;"><div class="tag-image-container" style="margin-left: 0;">
                             <span class="genre-pill-css"></span>
@@ -5051,6 +5151,8 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                             <div class="v-capsule-text">${widthText}x${heightText}</div>
                         </div>
             </div>
+            <div class="v-info-card">
+            <span class="v-card-report" role="button" onclick="openVideoReport()">신고</span>
             <div class="v-desc-block" style="margin-top:14px;">
                 <div style="text-align:left; margin-bottom:5px;">
                             <span id="v-desc-short" style="color:#777; font-weight:bold; word-break:break-all; display:block; white-space:pre-wrap;">${currentPlayingItem.desc && currentPlayingItem.desc.length > 60 ? linkifyText(currentPlayingItem.desc.slice(0, 60)) + '...' : (currentPlayingItem.desc ? linkifyText(currentPlayingItem.desc) : '설명이 없습니다.')}</span>
@@ -5063,6 +5165,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             </div>
             ${tagsHtml}
             ${(typeof getUploadDateLineHtml === 'function') ? getUploadDateLineHtml(currentPlayingItem) : ''}
+            </div>
             <div class="v-cloud-line" style="margin-top:10px; color:#555; font-size:14px; line-height:1.5;"><span id="cloud-count-live-2">${totalClouds}</span>개의 구름이 있습니다.</div>
             <div class="v-count-old" style="margin-top:8px; color:#555; line-height:1.5;">자막 수: <span id="cloud-count-live">${totalClouds}</span> | 화질 등급: ${currentPlayingItem.quality || '감지 중...'}</div>
             `;
@@ -5075,10 +5178,12 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             if(tt) tt.textContent = currentPlayingItem.title || '';
             const inf = document.getElementById('vh-info');
             if(inf) inf.innerHTML = `
+                <span class="vh-item" title="인기도"><span class="vh-ico"><svg viewBox="0 0 24 24"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 14h4v6h-4z"/></svg></span><span>${popScore.toLocaleString()}p</span></span>
                 <span class="vh-item" title="조회수"><span class="vh-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>${(currentPlayingItem.views || 0).toLocaleString()}</span></span>
                 <span class="vh-item" title="영상 길이"><span class="vh-ico"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span><span>${currentPlayLength}</span></span>
+                <span class="vh-br"></span>
                 <span class="vh-item" title="영상 크기"><span class="vh-ico"><svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg></span><span>${widthText}x${heightText}</span></span>
-                <span class="vh-item" title="찜 수"><span class="vh-ico"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.1l-5.8 3.3 1.3-6.5L2.7 9.4l6.5-.8z"/></svg></span><span id="vh-jjim-val">${currentPlayingItem.jjim || 0}</span></span>`;
+                ${currentPlayingItem.loop === true ? `<span class="vh-item" title="계속 반복 재생"><span class="vh-ico">${vcLoopIco()}</span></span>` : ''}`;
         })();
 
         placeCloudWriteBox();
@@ -8097,7 +8202,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
         const seen = new Set();
         myCloudLog.filter(c => c.author === authorName).forEach(c => {
             seen.add(c.videoId + '|' + c.text + '|' + c.time);
-            out.push({ text: c.text, videoId: c.videoId, label: pfAgo(c.date) });
+            out.push({ text: c.text, videoId: c.videoId, time: c.time, label: pfAgo(c.date) });
         });
         db.forEach(v => {
             (v.savedClouds || []).forEach(c => {
@@ -8105,7 +8210,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                 const key = v.id + '|' + c.text + '|' + c.time;
                 if(seen.has(key)) return;
                 seen.add(key);
-                out.push({ text: c.text, videoId: v.id, label: formatVideoDuration(c.time) });
+                out.push({ text: c.text, videoId: v.id, time: c.time, label: formatVideoDuration(c.time) });
             });
         });
         return out;
@@ -8122,6 +8227,109 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             const v = db.find(video => video.id === c.videoId);
             return pfRowHtml(v ? v.thumb : '', escapeHtml(c.text), c.label, v ? `goBackFromChannel(); preparePlay(${v.id})` : '');
         }).join('');
+        if(user && authorName === user.nick) addMyCloudActions(listEl, clouds, authorName);
+    }
+
+    /* [신규] 마이페이지 구름자막 - 내가 적은 자막 수정/삭제 (한 번에 여러 개로 뿌려진 같은 자막은 함께 바뀜) */
+    function addMyCloudActions(listEl, clouds, authorName) {
+        listEl.querySelectorAll('.pf-row').forEach((row, i) => {
+            const c = clouds[i];
+            if(!c) return;
+            const video = db.find(v => v.id === c.videoId);
+            /* 구름 아트(그림)는 글자 하나로 모양을 만든 것이라 삭제만 가능 */
+            const isArt = !!(video && (video.savedClouds || []).some(x => x.author === authorName && x.text === c.text && x.time === c.time && x.art));
+            const box = document.createElement('div');
+            box.className = 'mc-actions';
+            box.onclick = e => e.stopPropagation();
+            const btn = (label, fn) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'mc-btn ' + (label === '삭제' ? 'mc-btn-del' : 'mc-btn-edit');
+                b.textContent = label;
+                b.onclick = fn;
+                box.appendChild(b);
+                return b;
+            };
+            if(!isArt) btn('수정', () => startMyCloudEdit(listEl, row, box, c, authorName));
+            btn('삭제', async () => {
+                if(!confirm('이 구름자막을 삭제할까요?')) return;
+                box.querySelectorAll('button').forEach(b => b.disabled = true);
+                await changeMyCloud(c, authorName, null);
+                renderCloudRowsInto(listEl, authorName);
+            });
+            row.appendChild(box);
+        });
+    }
+
+    function startMyCloudEdit(listEl, row, box, c, authorName) {
+        const title = row.querySelector('.pf-row-title');
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'mc-input';
+        input.maxLength = 60;
+        input.value = c.text;
+        title.textContent = '';
+        title.appendChild(input);
+        const time = row.querySelector('.pf-row-time');
+        if(time) time.style.display = 'none'; /* 입력칸을 넓게 */
+        row.onclick = null; /* 수정 중에는 눌러도 영상으로 넘어가지 않음 */
+        box.textContent = '';
+        const save = async () => {
+            const txt = input.value.trim();
+            if(!txt) { alert('구름자막 내용을 입력해 주세요.'); input.focus(); return; }
+            if(txt !== c.text) {
+                box.querySelectorAll('button').forEach(b => b.disabled = true);
+                await changeMyCloud(c, authorName, txt);
+            }
+            renderCloudRowsInto(listEl, authorName);
+        };
+        [['저장', save], ['취소', () => renderCloudRowsInto(listEl, authorName)]].forEach(([label, fn]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'mc-btn ' + (label === '취소' ? 'mc-btn-cancel' : 'mc-btn-edit');
+            b.textContent = label;
+            b.onclick = fn;
+            box.appendChild(b);
+        });
+        input.onkeydown = e => {
+            if(e.key === 'Enter' && !e.isComposing) { e.preventDefault(); save(); }
+            else if(e.key === 'Escape') renderCloudRowsInto(listEl, authorName);
+        };
+        input.focus();
+    }
+
+    /* newText가 null이면 삭제. 서버에 먼저 반영하고, 성공했을 때만 이 기기에도 반영 */
+    async function changeMyCloud(c, authorName, newText) {
+        const same = x => x && x.text === c.text && x.time === c.time && x.author === authorName;
+        const apply = list => newText === null
+            ? list.filter(x => !same(x))
+            : list.map(x => same(x) ? Object.assign({}, x, { text: newText }) : x);
+        try {
+            /* 다른 사람의 자막이 지워지지 않도록, 서버의 최신 정보에서 내 자막만 바꿔서 저장 */
+            const found = await blFindByKey('Videos', 'videoId', c.videoId);
+            if(found) {
+                const obj = JSON.parse(found.data);
+                if((obj.savedClouds || []).some(same)) {
+                    obj.savedClouds = apply(obj.savedClouds);
+                    await blUpsert('Videos', 'videoId', c.videoId, obj);
+                }
+            }
+        } catch(e) {
+            console.error('구름자막 ' + (newText === null ? '삭제' : '수정') + ' 실패:', e);
+            alert('서버에 반영하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+            return false;
+        }
+        const target = db.find(v => v.id === c.videoId);
+        if(target && target.savedClouds) target.savedClouds = apply(target.savedClouds);
+        if(currentPlayingItem && currentPlayingItem.id === c.videoId && currentPlayingItem.savedClouds) {
+            currentPlayingItem.savedClouds = apply(currentPlayingItem.savedClouds);
+        }
+        localStorage.setItem('tvple_vfinal_db_2', JSON.stringify(db));
+        myCloudLog = newText === null
+            ? myCloudLog.filter(x => !(x.videoId === c.videoId && same(x)))
+            : myCloudLog.map(x => (x.videoId === c.videoId && same(x)) ? Object.assign({}, x, { text: newText }) : x);
+        localStorage.setItem('tvple_my_cloud_log', JSON.stringify(myCloudLog));
+        return true;
     }
 
     /* [신규] 마이페이지 - 온라인 업로드 미완료 영상 상태 표시 + 재시도 (기존 함수는 변경 없음, 추가만) */
@@ -8797,9 +9005,9 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
         const isLand = !!(window.matchMedia && window.matchMedia('(orientation: landscape), (orientation: portrait) and (min-width: 600px)').matches);
         const slot = document.getElementById(isLand ? 'side-cloud-write-slot' : 'cloud-write-slot');
         if(box && slot) slot.appendChild(box);
-        /* [신규] 찜 버튼: 가로모드/PC는 구름자막 입력칸 밑, 세로모드는 제목 위 */
+        /* [변경] 찜 버튼: 모든 화면에서 채널 줄 오른쪽 */
         const jbox = document.getElementById('jjim-box');
-        const jslot = document.getElementById(isLand ? 'top-jjim-slot' : 'jjim-head-slot');
+        const jslot = document.getElementById('jjim-row-slot') || document.getElementById('jjim-head-slot');
         if(jbox && jslot) { jslot.appendChild(jbox); if(typeof updateJjimBoxContent === 'function') updateJjimBoxContent(); }
     }
 
