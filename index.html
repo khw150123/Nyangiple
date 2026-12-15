@@ -1777,7 +1777,7 @@
         /* [신규] 화목한 게시판 글 공유 버튼들(페북/X/디코/카톡/일반 공유) */
         .nb-d-sns { display:inline-flex; line-height:0; cursor:pointer; }
         .nb-d-sns:hover img { opacity:.7; }
-        .nb-d-sns img { width:32px; height:24px; display:block; }
+        .nb-d-sns img { width:40px; height:30px; display:block; }
         /* [신규] 영상 화면 공유 버튼(구름x시청/카톡): 누르면 줄어드는 모션 없앰 */
         #v-detail-info .share-btn-img, #v-detail-info .extra-btn-img { transition:none; }
         #v-detail-info .share-btn-img:active, #v-detail-info .extra-btn-img:active { transform:none; }
@@ -11044,12 +11044,11 @@ const NB_SNS_IMG = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABgCAYAA
 function nbShareButtonsHtml(kind, n) {
     const q = '\'' + kind + '\', \'' + escapeHtml(n.id) + '\'';
     const kakao = '<span class="nb-d-kakao" title="카카오톡으로 공유하기" onclick="shareNbPost(' + q + ')">' + NB_ICON_KAKAO + '</span>';
-    const btn = function(i, title, call) { return '<span class="nb-d-sns" data-tip="' + title + '" onclick="' + call + '"><img alt="' + title + '" draggable="false" src="' + NB_SNS_IMG[i] + '"></span>'; };
+    const btn = function(i, title, call) { return '<span class="nb-d-sns" data-tip="' + title + '" onclick="' + call + '"><img alt="' + title + '" draggable="false" src="' + VSHARE_IMG[i] + '"></span>'; };
     return btn(0, '페이스북으로 공유', 'shareNbSns(' + q + ', \'fb\')') +
         btn(1, '트위터로 공유', 'shareNbSns(' + q + ', \'x\')') +
         btn(2, '디스코드로 공유', 'shareNbSns(' + q + ', \'dc\')') +
-        btn(3, '카카오톡으로 공유', 'shareNbPost(' + q + ')') +
-        btn(4, '공유하기', 'shareNbSns(' + q + ', \'share\')');
+        btn(3, '카카오톡으로 공유', 'shareNbPost(' + q + ')');
 }
 
 /* ===== [신규] 글 편집 기능 (굵게/기울임/밑줄/취소선/크기/색/가운데/줄바꿈/구분선/링크) - 글 내용에 [b]..[/b] 같은 표시를 넣어 저장하고, 글을 볼 때 꾸며서 보여줌 (기존 글은 그대로) ===== */
