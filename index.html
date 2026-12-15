@@ -2983,6 +2983,32 @@ html body:not(#p1):not(#p2):not(#p3):not(#p4) header .search-wrapper:not(#a):not
     html:not(.nyang-embed) body #player-container > #video-comments-section { float:none; width:100%; }
 }
 </style>
+<style id="player-back-btn-style">
+/* [신규] 동영상 화면 맨 위 [ ◀ 뒤로가기 ] 버튼 (영상 화면에서만 보임, 다른 화면/위치는 그대로) */
+#player-back-btn { margin:10px 10px 4px; padding:4px 0; align-self:flex-start; }
+html:not(.nyang-embed) body #player-container > #player-back-btn { order:0 !important; }
+</style>
+<style id="thumb-hover-preview-style">
+/* [신규] 썸네일에 마우스를 올리면 영상 미리보기 재생 + 오른쪽에 소리 / 점 3개(신고·공유) */
+.ny-hp { position:absolute; left:0; top:0; right:0; bottom:0; pointer-events:none; }
+.ny-hp-video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; background:#000; opacity:0; transition:opacity .2s ease; pointer-events:none; }
+.ny-hp-ctl { position:absolute; right:4px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:4px; z-index:21; pointer-events:auto; }
+.ny-hp-btn { width:22px; height:22px; box-sizing:border-box; border-radius:50%; background:rgba(0,0,0,0.65); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none; -webkit-user-select:none; line-height:0; }
+.ny-hp-btn:hover { background:rgba(0,0,0,0.85); }
+.ny-hp-btn svg { width:14px; height:14px; display:block; fill:currentColor; }
+.ny-hp-menu { position:absolute; right:30px; top:50%; transform:translateY(-50%); z-index:22; display:none; flex-direction:column; background:rgba(0,0,0,0.85); border-radius:4px; overflow:hidden; pointer-events:auto; }
+.ny-hp-menu.open { display:flex; }
+.ny-hp-menu div { padding:5px 10px; font-size:11px; font-weight:bold; color:#fff; white-space:nowrap; cursor:pointer; text-align:center; font-family:'Malgun Gothic', sans-serif; }
+.ny-hp-menu div:hover { background:rgba(255,255,255,0.22); }
+.vc-thumbwrap, .rv-thumb { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+@media (pointer:coarse) {
+    .ny-hp-btn { width:28px; height:28px; }
+    .ny-hp-btn svg { width:17px; height:17px; }
+    .ny-hp-ctl { gap:6px; }
+    .ny-hp-menu { right:38px; }
+    .ny-hp-menu div { padding:9px 14px; font-size:12px; }
+}
+</style>
 <style id="my-cloud-edit">
 /* [신규] 마이페이지 구름자막 수정/삭제 버튼 */
 .mc-actions { display:flex; flex-shrink:0; gap:4px; }
@@ -3332,6 +3358,7 @@ html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="
 
         <section id="video-section" class="page-section">
             <main id="player-container" style="width:100%; display:none; margin-bottom: 20px;">
+                <div id="player-back-btn" class="channel-back-text-btn" role="button" tabindex="0" onclick="nyPlayerGoBack()">[ ◀ 뒤로가기 ]</div>
                 <div id="player-top-bar"><div id="player-top-title" class="vgray"></div><div id="top-jjim-slot"></div></div>
                 <div id="v-head-pt"><div id="vh-genre"></div><div id="vh-title"></div><div id="jjim-head-slot"></div><div id="vh-info"></div></div>
                 <div id="player-row">
@@ -13378,6 +13405,202 @@ updateShuffleEndBtn();
         if (!tb || !window.MutationObserver) return;
         new MutationObserver(function() { place(kind); }).observe(tb, { childList: true });
     });
+})();
+</script>
+<script>
+/* [신규] 동영상 화면 뒤로가기: 앱 안에서 이동해 온 기록이 있으면 브라우저 뒤로가기와 똑같이 이전 화면으로, 없으면(주소로 바로 들어온 경우) 동영상 목록으로 */
+function nyPlayerGoBack() {
+    try {
+        if (history.state && history.state.nyang) { history.back(); return; }
+    } catch (e) {}
+    showSection('video');
+}
+document.addEventListener('keydown', function(e) {
+    var t = e.target;
+    if (t && t.id === 'player-back-btn' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nyPlayerGoBack(); }
+});
+</script>
+<script>
+/* [신규] 썸네일 호버 미리보기: 마우스를 올리면 썸네일 안에서 영상이 (소리 없이) 재생되고, 오른쪽에 소리 켜기/끄기 + 점 3개(신고·공유)가 나옴 */
+(function() {
+    var cur = null;      /* {wrap, thumb, root, video, item} */
+    var timer = null;
+    var lastTouch = 0, lpTouching = false, lpTimer = null, lpX = 0, lpY = 0, suppressClick = false, suppressTimer = null;
+    var HOST = 'https://khw150123.github.io/Nyangiple/';
+
+    function canHover() { return !lpTouching && (Date.now() - lastTouch > 800); } /* 터치로 생긴 가짜 마우스 이벤트는 무시 */
+    function isEmbed() { return document.documentElement.classList.contains('nyang-embed'); }
+
+    function findItem(wrap) {
+        var host = wrap.closest('[onclick*="preparePlay("]');
+        if (!host) return null;
+        var m = /preparePlay\(\s*['"]?([^'")\s]+)['"]?\s*\)/.exec(host.getAttribute('onclick') || '');
+        if (!m) return null;
+        try { return (db || []).find(function(v) { return String(v.id) === m[1]; }) || null; } catch (e) { return null; }
+    }
+
+    var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3l2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>';
+    var ICON_ON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+    var ICON_DOTS = '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+
+    function toast(msg, type) { try { if (typeof showToast === 'function') { showToast(msg, type); return; } } catch (e) {} try { alert(msg); } catch (e2) {} }
+
+    function shareItem(item) {
+        var url = HOST + '#/watch/' + encodeURIComponent(item.id);
+        var title = item.title || '재밌는 UCC 세상 냥이플';
+        if (navigator.share) { navigator.share({ title: title, text: '냥이플에서 재밌는 영상을 확인해보세요!', url: url }).catch(function() {}); return; }
+        var done = function(ok) { toast(ok ? '영상 링크가 복사되었습니다.' : '링크 복사에 실패했습니다. 직접 복사해 주세요: ' + url, ok ? 'success' : 'error'); };
+        var fallback = function() {
+            try { var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch (e) { done(false); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function() { done(true); }, fallback); else fallback();
+    }
+
+    /* 신고: 기존 신고 창을 그대로 사용 (신고 창이 닫힐 때 원래 재생 정보로 되돌림) */
+    function reportItem(item) {
+        if (!user) { toast('로그인 후 신고할 수 있습니다.', 'error'); return; }
+        window.__nyHpPrev = { v: currentPlayingItem };
+        currentPlayingItem = item;
+        try { openVideoReport(); } catch (e) { currentPlayingItem = window.__nyHpPrev.v; window.__nyHpPrev = null; }
+    }
+    if (typeof window.rpCloseModal === 'function') {
+        var origClose = window.rpCloseModal;
+        window.rpCloseModal = function() {
+            var r = origClose.apply(this, arguments);
+            if (window.__nyHpPrev) { currentPlayingItem = window.__nyHpPrev.v; window.__nyHpPrev = null; }
+            return r;
+        };
+    }
+
+    function stop() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (!cur) return;
+        try { if (cur.video) { cur.video.pause(); cur.video.removeAttribute('src'); cur.video.load(); } } catch (e) {}
+        if (cur.root && cur.root.parentNode) cur.root.parentNode.removeChild(cur.root);
+        cur = null;
+    }
+
+    function start(wrap) {
+        if (isEmbed()) return;
+        var thumb = wrap.querySelector('.ch-card-thumb');
+        var item = findItem(wrap);
+        if (!thumb || !item) return;
+        stop();
+        var root = document.createElement('div');
+        root.className = 'ny-hp';
+        var playable = !!(item.url && /^https?:/i.test(item.url));
+        var vid = null;
+        if (playable) {
+            vid = document.createElement('video');
+            vid.className = 'ny-hp-video';
+            vid.muted = true; vid.loop = true; vid.autoplay = true;
+            vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
+            vid.preload = 'auto';
+            vid.addEventListener('playing', function() { vid.style.opacity = '1'; });
+            vid.addEventListener('error', function() { vid.style.opacity = '0'; });
+            vid.src = item.url;
+            root.appendChild(vid);
+            var pp = vid.play(); if (pp && pp.catch) pp.catch(function() {});
+        }
+        var ctl = document.createElement('div');
+        ctl.className = 'ny-hp-ctl';
+        var snd = null;
+        if (vid) {
+            snd = document.createElement('div');
+            snd.className = 'ny-hp-btn'; snd.title = '소리'; snd.setAttribute('role', 'button');
+            snd.innerHTML = ICON_OFF;
+            snd.addEventListener('click', function(e) {
+                e.stopPropagation(); e.preventDefault();
+                vid.muted = !vid.muted;
+                snd.innerHTML = vid.muted ? ICON_OFF : ICON_ON;
+                if (vid.paused) { var q = vid.play(); if (q && q.catch) q.catch(function() {}); }
+            });
+            ctl.appendChild(snd);
+        }
+        var dots = document.createElement('div');
+        dots.className = 'ny-hp-btn'; dots.title = '더보기'; dots.setAttribute('role', 'button');
+        dots.innerHTML = ICON_DOTS;
+        var menu = document.createElement('div');
+        menu.className = 'ny-hp-menu';
+        var mRep = document.createElement('div'); mRep.textContent = '신고';
+        var mShr = document.createElement('div'); mShr.textContent = '공유';
+        menu.appendChild(mRep); menu.appendChild(mShr);
+        dots.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); menu.classList.toggle('open'); });
+        mRep.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); menu.classList.remove('open'); reportItem(item); });
+        mShr.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); menu.classList.remove('open'); shareItem(item); });
+        ctl.appendChild(dots);
+        [ctl, menu].forEach(function(el) {
+            el.addEventListener('click', function(e) { e.stopPropagation(); });
+            el.addEventListener('dblclick', function(e) { e.stopPropagation(); });
+        });
+        root.appendChild(ctl);
+        root.appendChild(menu);
+        thumb.appendChild(root);
+        cur = { wrap: wrap, thumb: thumb, root: root, video: vid, item: item };
+    }
+
+    var SEL = '.vc-thumbwrap, .rv-thumb';
+    document.addEventListener('mouseover', function(e) {
+        var w = e.target && e.target.closest ? e.target.closest(SEL) : null;
+        if (!w) return;
+        if (cur && cur.wrap === w) return;
+        if (e.relatedTarget && w.contains(e.relatedTarget)) return;
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (!canHover()) return;
+        timer = setTimeout(function() { timer = null; start(w); }, 250);
+    });
+    document.addEventListener('mouseout', function(e) {
+        var w = e.target && e.target.closest ? e.target.closest(SEL) : null;
+        if (!w) return;
+        if (e.relatedTarget && w.contains(e.relatedTarget)) return;
+        if (cur && cur.wrap === w) stop();
+        else if (timer) { clearTimeout(timer); timer = null; }
+    });
+    /* 카드를 눌러 영상이 열리거나, 스크롤/탭 전환이 되면 미리보기는 멈춤 */
+    document.addEventListener('click', function(e) {
+        var inHp = e.target.closest && e.target.closest('.ny-hp');
+        /* 길게 눌러 미리보기를 연 손가락을 뗄 때 생기는 클릭은 영상이 열리지 않게 막음 */
+        if (suppressClick && !inHp) { suppressClick = false; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); return; }
+        if (cur && !inHp) stop();
+    }, true);
+
+    /* [신규] 모바일/태블릿(터치): 썸네일을 길게 누르면 같은 미리보기 + 소리/점 3개 버튼이 나옴 (짧게 탭하면 기존처럼 영상이 열림) */
+    function cancelLp() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
+    document.addEventListener('touchstart', function(e) {
+        lastTouch = Date.now(); lpTouching = true;
+        cancelLp();
+        if (!e.touches || e.touches.length !== 1) return;
+        var t = e.target;
+        if (!t || !t.closest || t.closest('.ny-hp')) return;
+        var w = t.closest(SEL);
+        if (!w) return;
+        lpX = e.touches[0].clientX; lpY = e.touches[0].clientY;
+        lpTimer = setTimeout(function() {
+            lpTimer = null;
+            start(w);
+            if (cur && cur.wrap === w) {
+                suppressClick = true;
+                if (suppressTimer) { clearTimeout(suppressTimer); suppressTimer = null; }
+            }
+        }, 450);
+    }, { passive: true });
+    document.addEventListener('touchmove', function(e) {
+        if (!lpTimer || !e.touches || !e.touches[0]) return;
+        if (Math.abs(e.touches[0].clientX - lpX) > 10 || Math.abs(e.touches[0].clientY - lpY) > 10) cancelLp();
+    }, { passive: true });
+    function lpEnd() {
+        lastTouch = Date.now(); lpTouching = false; cancelLp();
+        if (suppressClick) { suppressTimer = setTimeout(function() { suppressClick = false; suppressTimer = null; }, 700); }
+    }
+    document.addEventListener('touchend', lpEnd, { passive: true });
+    document.addEventListener('touchcancel', lpEnd, { passive: true });
+    document.addEventListener('contextmenu', function(e) {
+        if ((lpTouching || Date.now() - lastTouch < 1500) && e.target && e.target.closest && e.target.closest(SEL + ', .ny-hp')) e.preventDefault();
+    });
+    window.addEventListener('orientationchange', function() { stop(); });
+    window.addEventListener('resize', function() { if (cur) stop(); });
+    window.addEventListener('scroll', function() { if (cur || timer) stop(); }, { passive: true });
+    document.addEventListener('visibilitychange', function() { if (document.hidden) stop(); });
 })();
 </script>
 </body>
