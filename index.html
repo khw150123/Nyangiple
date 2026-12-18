@@ -355,6 +355,8 @@
         #v-play-btn::before, #v-pause-btn::before { content: ''; position: absolute; left: 30%; top: 27.5%; width: 39%; height: 44%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 39 44'%3E%3Cpolygon points='0,0 39,22 0,44' fill='%23fff' opacity='.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
         /* [신규] 재생 전 버튼(#v-play-btn)만 하늘색 둥근 사각형 + 흰색 재생 삼각형 모양으로 변경 */
         #v-play-btn { width: 100px; height: 75px; border-radius: 9px; background: rgba(38,38,38,0.88); }
+        /* [신규] 재생 버튼 위에 세모 귀 2개(고양이 귀) 추가 */
+        #v-play-btn::after { content: ''; position: absolute; left: 0; top: -22px; width: 100%; height: 22px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cg fill='%23262626' fill-opacity='.88'%3E%3Cpolygon points='12,22 15,0 44,22'/%3E%3Cpolygon points='56,22 85,0 88,22'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
         #v-play-btn::before { left: 37.7%; top: 31%; width: 25%; height: 37.5%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 39 44'%3E%3Cpolygon points='0,0 39,22 0,44' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
         /* [변경] 재생 버튼을 누르면(사라지는 순간) 버튼 모양이 ⏸ 모양으로 바뀜 - 꼭짓점은 각지게 */
         .v-play-ghost::before { content: ''; position: absolute; left: 30%; top: 27.5%; width: 39%; height: 44%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 39 44'%3E%3Cg fill='%23fff' opacity='.6'%3E%3Crect x='0' y='0' width='13' height='44'/%3E%3Crect x='26' y='0' width='13' height='44'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
@@ -2237,6 +2239,24 @@ html.nyang-embed #fullscreen-player-target .player-wrapper { flex: 1 1 auto !imp
 .cb2-bar { transition: opacity 0.3s ease; }
 .cb2-bar.cb2-autohide { opacity: 0; }
 .cb2-bar.cb2-autohide, .cb2-bar.cb2-autohide * { pointer-events: none !important; }
+/* [신규] 영상 화면 오른쪽 위 공유 버튼 + 공유 창 (컨트롤바와 함께 나타나고 숨겨짐) */
+#v-share-top-btn { position:absolute; top:8px; right:8px; width:36px; height:36px; padding:0; border:none; border-radius:50% !important; background:rgba(200,200,200,.85); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1006; -webkit-tap-highlight-color:transparent; transition:opacity .2s; }
+#v-share-top-btn svg { width:20px; height:20px; fill:#000; }
+#v-share-top-btn:hover { background:rgba(225,225,225,.95); }
+.cb2-bar.cb2-autohide ~ #v-share-top-btn { opacity:0; pointer-events:none; }
+#v-share-panel { position:absolute; left:0; top:0; right:0; bottom:0; z-index:1100; background:#333; color:#fff; box-sizing:border-box; padding:4px 12px 6px; overflow-y:auto; flex-direction:column; align-items:center; gap:5px; font-family:sans-serif; }
+#v-share-panel .vsp-head { position:relative; width:100%; text-align:center; font-size:15px; line-height:26px; flex:0 0 auto; }
+#v-share-panel .vsp-close { position:absolute; right:-4px; top:0; width:30px; height:26px; border:none; background:transparent; color:#fff; font-size:22px; line-height:26px; cursor:pointer; padding:0; }
+#v-share-panel .vsp-info { display:flex; align-items:center; gap:10px; width:100%; max-width:560px; flex:0 0 auto; }
+#v-share-panel #vsp-thumb { width:64px; height:36px; object-fit:cover; background:#fff; flex:0 0 auto; }
+#v-share-panel #vsp-title { flex:1 1 auto; min-width:0; font-size:14px; line-height:1.3; text-align:left; word-break:break-all; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+#v-share-panel .vsp-sns { display:flex; justify-content:center; gap:6px; flex:0 0 auto; }
+#v-share-panel .vsp-sns .share-hover-wrap { display:inline-flex; line-height:0; }
+#v-share-panel .vsp-sns img { width:44px; height:33px; display:block; cursor:pointer; }
+#v-share-panel .vsp-sns img:hover { opacity:.7; }
+#v-share-panel #vsp-link { width:100%; max-width:560px; box-sizing:border-box; flex:0 0 auto; background:#000; color:#fff; border:none; border-radius:0; padding:6px 10px; font-size:13px; text-align:center; outline:none; }
+#v-share-panel #vsp-copy { width:100%; max-width:560px; flex:0 0 auto; box-sizing:border-box; border:none; border-radius:4px; background:#0a84ff; color:#fff; font-size:14px; padding:6px 0; cursor:pointer; }
+#v-share-panel #vsp-copy:hover { background:#2b94ff; }
 /* 컨트롤바가 영상 위에 겹치므로 아래쪽에 있던 워터마크 / 구름 아트 버튼줄은 컨트롤바 바로 위로 올림 */
 .player-wrapper .video-watermark { bottom: 66px; }
 #cloud-art-bar, #cloud-art-editbar { bottom: 68px; }
@@ -3451,6 +3471,17 @@ html:not(.nyang-embed) body:has(#video-section.active #player-container[style*="
                             <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M3 3.5L4.4 2.1 21.9 19.6 20.5 21z" fill="#4a4a4a" stroke="#fff" stroke-width="1"/></svg>
                         </button>
                         </div>
+                    </div>
+                    <!-- [신규] 영상 화면 오른쪽 위 공유 버튼 + 공유 창 (페이스북/트위터/디스코드/카카오톡 + 링크 복사) -->
+                    <button type="button" id="v-share-top-btn" title="공유" onclick="openVideoSharePanel()"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+                    <div id="v-share-panel" style="display:none;" onclick="if(event.target===this) closeVideoSharePanel()">
+                        <div class="vsp-head"><span>공유</span><button type="button" class="vsp-close" onclick="closeVideoSharePanel()" title="닫기">&times;</button></div>
+                        <div class="vsp-info"><img id="vsp-thumb" alt=""><div id="vsp-title"></div></div>
+                        <div class="vsp-sns">
+                            <span class="share-hover-wrap" data-tip="페이스북으로 공유"><img data-i="0" alt="페이스북으로 공유" onclick="shareVideoSns('fb')"></span><span class="share-hover-wrap" data-tip="트위터로 공유"><img data-i="1" alt="트위터로 공유" onclick="shareVideoSns('x')"></span><span class="share-hover-wrap" data-tip="디스코드로 공유"><img data-i="2" alt="디스코드로 공유" onclick="shareVideoSns('dc')"></span><span class="share-hover-wrap" data-tip="카카오톡으로 공유"><img data-i="3" alt="카카오톡으로 공유" onclick="shareNyangiple()"></span>
+                        </div>
+                        <input type="text" id="vsp-link" readonly onclick="this.select()">
+                        <button type="button" id="vsp-copy" onclick="copyVideoShareLink()">복사하기</button>
                     </div>
                 </div>
                 <div id="player-side-panel"><div id="player-side-inner">
@@ -5143,11 +5174,6 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
 <svg viewBox="0 0 28 22" width="26" height="20" style="display:block;"><ellipse cx="17" cy="12.5" rx="9" ry="6.8" fill="#6f6bd0"/><path d="M21 17.5l5 3.5-1.2-5z" fill="#6f6bd0"/><ellipse cx="10" cy="9" rx="9" ry="7" fill="#3f3ba8"/><path d="M5 14.5L1.5 19l6-2.6z" fill="#3f3ba8"/></svg><span id="comment-toggle-count">${(currentPlayingItem.comments || []).length}</span>
 </span></div>
             </div>
-            <div class="v-share-row" style="margin-top:10px; display:flex; align-items:center;">
-                <div style="margin-bottom: 5px; position:relative; display:inline-flex; align-items:flex-start; flex-wrap:wrap; max-width:100%;">
-                            <span class="share-hover-wrap" data-tip="페이스북으로 공유"><img src="${VSHARE_IMG[0]}" alt="페이스북으로 공유" class="vshare-sns-img" style="margin:0; padding:0; display:block; flex-shrink:0; height:40px; width:53px;" onclick="shareVideoSns('fb')"></span><span class="share-hover-wrap" data-tip="트위터로 공유"><img src="${VSHARE_IMG[1]}" alt="트위터로 공유" class="vshare-sns-img" style="margin:0; padding:0; display:block; flex-shrink:0; height:40px; width:53px;" onclick="shareVideoSns('x')"></span><span class="share-hover-wrap" data-tip="디스코드로 공유"><img src="${VSHARE_IMG[2]}" alt="디스코드로 공유" class="vshare-sns-img" style="margin:0; padding:0; display:block; flex-shrink:0; height:40px; width:53px;" onclick="shareVideoSns('dc')"></span><span class="share-hover-wrap"  data-tip="카카오톡으로 공유"><img src="${VSHARE_IMG[3]}" alt="20260617-134817" class="extra-btn-img" style="margin:0; padding:0; display:block; flex-shrink:0; height:40px; width:53px;" onclick="shareNyangiple()"/></span>
-                        </div>
-            </div>
             <div id="v-report-row" style="margin-top:4px; margin-bottom:6px;"><span class="v-report-btn" role="button" onclick="openVideoReport()"><svg viewBox="515 94 145 212" aria-hidden="true" shape-rendering="geometricPrecision" style="display:block; overflow:visible;"><rect x="573" y="287" width="28" height="19" rx="9.5" fill="#98302c" fill-opacity=".5"/><path fill="#fff" d="M581 127Q587 122 593 127C599 129 604 134 606 141C612 146 621 152 624 160C627 172 628 192 630 204C637 215 649 230 654 242Q657 247 656 251Q655 258 648 258L526 258Q519 258 518 251Q517 247 520 243C525 230 537 215 544 204C546 192 547 172 550 160C553 152 562 146 568 141C570 134 575 129 581 127Z"/><rect x="573" y="273" width="28" height="19" rx="9.5" fill="#fff"/></svg><span class="v-report-txt">신고</span></span></div>
             <div id="v-top-profile-row" style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="display:inline-flex; align-items:center; gap:4px; vertical-align:middle; cursor:pointer;" title="채널 보기" onclick="showUserChannel('${currentPlayingItem.author.replace(/'/g, "\\'")}')"><img src="${getUserProfileImgByNick(currentPlayingItem.author)}" alt="author" style="width:30px; height:30px; border-radius:0; object-fit:cover; vertical-align:middle;"><span style="color:#578ab6;">${escapeHtml(currentPlayingItem.author)}</span></span>
@@ -5673,6 +5699,32 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
         const done = function(ok) { const m = ok ? msg : '링크 복사에 실패했습니다. 직접 복사해 주세요: ' + videoUrl; if (typeof showToast === 'function') { showToast(m, ok ? 'success' : 'error'); } else { alert(m); } };
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(videoUrl).then(function() { done(true); }, function() { done(false); }); }
         else { try { const ta = document.createElement('textarea'); ta.value = videoUrl; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch (e) { done(false); } }
+    }
+
+    /* [신규] 영상 화면 오른쪽 위 공유 버튼 -> 공유 창 (공유 글자 / 영상 썸네일·제목 / 공유 버튼 / 영상 링크 / 복사하기) */
+    function getVideoShareLink() {
+        return (currentPlayingItem && currentPlayingItem.id !== undefined && currentPlayingItem.id !== null) ? 'https://khw150123.github.io/Nyangiple/#/watch/' + encodeURIComponent(currentPlayingItem.id) : 'https://khw150123.github.io/Nyangiple/';
+    }
+    function openVideoSharePanel() {
+        const panel = document.getElementById('v-share-panel');
+        if(!panel) return;
+        panel.querySelectorAll('.vsp-sns img[data-i]').forEach(function(im) { im.src = VSHARE_IMG[Number(im.getAttribute('data-i'))]; });
+        const th = document.getElementById('vsp-thumb');
+        const thumb = (currentPlayingItem && currentPlayingItem.thumb) ? currentPlayingItem.thumb : '';
+        if(thumb) { th.src = thumb; th.style.visibility = 'visible'; } else { th.removeAttribute('src'); th.style.visibility = 'hidden'; }
+        document.getElementById('vsp-title').textContent = (currentPlayingItem && currentPlayingItem.title) ? currentPlayingItem.title : '';
+        document.getElementById('vsp-link').value = getVideoShareLink();
+        panel.style.display = 'flex';
+    }
+    function closeVideoSharePanel() {
+        const panel = document.getElementById('v-share-panel');
+        if(panel) panel.style.display = 'none';
+    }
+    function copyVideoShareLink() {
+        const url = getVideoShareLink();
+        const done = function(ok) { const m = ok ? '영상 링크가 복사되었습니다.' : '링크 복사에 실패했습니다. 직접 복사해 주세요: ' + url; if (typeof showToast === 'function') { showToast(m, ok ? 'success' : 'error'); } else { alert(m); } };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function() { done(true); }, function() { done(false); }); }
+        else { try { const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch (e) { done(false); } }
     }
 
     function shareNyangiple() {
@@ -6781,6 +6833,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             });
         }
 
+        try { closeVideoSharePanel(); } catch(e) {} /* [신규] 다른 영상으로 넘어가면 열려 있던 공유 창 닫기 */
         currentPlayingItem = item; 
         video.loop = (item && item.loop === true) || loopPlayEnabled; /* [신규] 업로드 때 반복을 선택한 영상은 끝나도 멈춤 없이 계속 반복 */
         showSection('video'); 
@@ -6940,6 +6993,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
             return;
         }
 
+        try { closeVideoSharePanel(); } catch(e) {} /* [신규] 다른 영상으로 넘어가면 열려 있던 공유 창 닫기 */
         currentPlayingItem = item; 
         video.loop = (item && item.loop === true) || loopPlayEnabled; /* [신규] 반복 영상 */
         currentVideoCloudCount = 0; 
