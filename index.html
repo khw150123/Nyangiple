@@ -5867,6 +5867,13 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
     })();
 
     function showSection(s) {
+        /* [신규] NP-B8 화목한 게시판에서 글을 쓰는 중에 메뉴/탭을 누르면 '작성 중인 내용이 사라질 수 있습니다.' 확인창 - 취소하면 이동하지 않고 그대로 유지 */
+        try {
+            const _bdSec = document.getElementById('board-section');
+            if(_bdSec && _bdSec.classList.contains('active') && typeof isBoardWriting === 'function' && isBoardWriting()) {
+                if(!confirm('작성 중인 내용이 사라질 수 있습니다.')) return;
+            }
+        } catch(e) {}
         /* [변경] 다른 곳으로 이동할 때 지연/로딩 버튼 없이 바로 표시 */
         _showSectionImpl(s);
     }
@@ -11386,6 +11393,14 @@ function bdShowPinOption(checked) {
     document.getElementById('bd-write-pin').checked = !!checked;
 }
 
+/* [신규] NP-B8 화목한 게시판 글쓰기 창이 열려 있고 제목이나 내용이 적혀 있으면 '작성 중' */
+function isBoardWriting() {
+    const f = document.getElementById('bd-write-form');
+    if(!f || f.style.display === 'none') return false;
+    const t = document.getElementById('bd-write-title'), c = document.getElementById('bd-write-content');
+    return !!((t && t.value.trim()) || (c && c.value.trim()));
+}
+
 function openBoardWrite() {
     if(!user) return;
     closeBoardDetail();
@@ -11449,6 +11464,7 @@ async function submitBoardWrite() {
 function openBoardDetail(id) {
     const n = boardList.find(x => x.id === id);
     if(!n) return;
+    if(isBoardWriting()) return; /* [신규] NP-B8 글을 쓰는 중에는 다른 게시물을 열 수 없음 (작성 중이던 글이 사라지는 것 방지) */
     closeBoardWrite();
     const box = document.getElementById('bd-detail');
     const canEdit = isBoardMine(n);
@@ -13327,6 +13343,8 @@ window.cloudColorPick = function (c) {
         const r = reportList.find(function(x) { return x.id === id; });
         const box = document.getElementById('rp-detail');
         if(!r || !box) return;
+        const _rpcPrevEl = document.getElementById('rpc-comment-input'); /* [신규] 댓글 입력 중이던 내용 보존 (같은 신고 글일 때만) */
+        const _rpcPrevVal = (_rpcPrevEl && rpcLastId === id) ? _rpcPrevEl.value : '';
         const c = rpCounts(r);
         const mine = (user && r.votes) ? r.votes[user.id] : null;
         const pending = r.status === 'pending';
@@ -13361,6 +13379,14 @@ window.cloudColorPick = function (c) {
             '<div class="nb-btn-row" style="margin-top:12px;"><button type="button" class="nb-btn" onclick="closeReportDetail()">목록</button></div>';
         box.style.display = 'block';
         document.getElementById('rp-list-wrap').style.display = 'none';
+        /* [신규] 신고 게시판 댓글 (화목한 게시판 댓글과 같은 형식) */
+        const _rpcSec = document.createElement('div');
+        _rpcSec.id = 'rp-comments-section';
+        _rpcSec.style.cssText = 'padding:15px; font-size:12px; border:1px solid #eee; margin-top:12px; text-align:left; background:#fff;';
+        box.appendChild(_rpcSec);
+        rpcLastId = id;
+        rpcRender();
+        if(_rpcPrevVal) { const _ni = document.getElementById('rpc-comment-input'); if(_ni) _ni.value = _rpcPrevVal; }
         if(!keepScroll) window.scrollTo({ top: 0 });
     }
     window.rpOpenDetail = function(id) {
@@ -13400,6 +13426,158 @@ window.cloudColorPick = function (c) {
             console.error('투표 실패:', e);
             alert('투표에 실패했습니다. 잠시 후 다시 시도해주세요.');
         }
+    };
+
+    /* ===== [신규] 신고 게시판 댓글 - 신고 글에 댓글/답글/공감/수정/삭제 (화목한 게시판 댓글과 같은 방식) ===== */
+    let rpcSortMode = 'latest';
+    let rpcLastId = null;
+    function rpcNewId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function rpcPost() { return reportList.find(function(x) { return x.id === rpDetailId; }) || null; }
+    function rpcLikes(x) { return (x && x.likedBy) ? x.likedBy.length : 0; }
+    /* 서버의 최신 신고 글(투표 포함)을 먼저 받아 그 위에 댓글 변경만 적용해서 저장 - 투표/다른 사람의 댓글을 덮어쓰지 않도록 */
+    async function rpcMutate(fn) {
+        const cur = rpcPost();
+        if(!cur) return;
+        const id = cur.id;
+        let latest = null;
+        try {
+            const row = await blFindByKey(REPORT_TABLE, 'id', id);
+            if(row && row.data) latest = JSON.parse(row.data);
+        } catch(e) { console.error('신고 댓글 최신본 불러오기 실패:', e); }
+        if(!latest) { alert('댓글 저장에 실패했습니다. 잠시 후 다시 시도해주세요.'); return; }
+        const comments = Array.isArray(latest.comments) ? latest.comments : [];
+        fn(comments);
+        latest.comments = comments;
+        rpPut(latest);
+        if(rpDetailId === id) rpcRender();
+        try {
+            await blUpsert(REPORT_TABLE, 'id', id, latest);
+        } catch(e) {
+            console.error('신고 댓글 저장 실패:', e);
+            alert('댓글 저장에 실패했습니다. 잠시 후 다시 시도해주세요.');
+        }
+    }
+    function rpcRender() {
+        const area = document.getElementById('rp-comments-section');
+        const n = rpcPost();
+        if(!area || !n) return;
+        const comments = n.comments || [];
+        const me = user ? user.nick : '';
+        let order = comments.map(function(c, i) { return i; });
+        if(rpcSortMode === 'liked') order.sort(function(a, b) { return (rpcLikes(comments[b]) - rpcLikes(comments[a])) || (b - a); });
+        else order.reverse();
+        const listHtml = comments.length === 0
+            ? '<div style="color:#999; padding:10px 0;">등록된 댓글이 없습니다.</div>'
+            : order.map(function(i) {
+                const c = comments[i];
+                const replies = c.replies || [];
+                const canDelC = !!(user && me === c.author);
+                const repliesHtml = replies.length > 0 ? '<div class="reply-list">' + replies.map(function(r) {
+                    const canDelR = !!(user && me === r.author);
+                    return cmtCardHtml({
+                        small: true, author: r.author, date: r.date, text: r.text, edited: r.edited,
+                        canEdit: !!(user && me === r.author), canDel: canDelR,
+                        editCall: "rpcEdit('" + c.id + "', '" + r.id + "')", delCall: "rpcDeleteReply('" + c.id + "', '" + r.id + "')",
+                        likeHtml: '<span class="comment-like-btn ' + ((r.likedBy || []).includes(me) ? 'liked' : '') + '" onclick="rpcToggleLike(\'' + c.id + '\', \'' + r.id + '\')">❤ ' + (r.likedBy || []).length + '</span>'
+                    });
+                }).join('') + '</div>' : '';
+                const replyRowHtml = '<div class="reply-input-row" id="rpc-reply-row-' + c.id + '" style="display:none;">' +
+                        '<input type="text" id="rpc-reply-input-' + c.id + '" placeholder="답글을 달아보세요" onkeypress="if(event.keyCode==13) rpcAddReply(\'' + c.id + '\')">' +
+                        '<button onclick="rpcAddReply(\'' + c.id + '\')">전송</button>' +
+                    '</div>';
+                return cmtCardHtml({
+                    author: c.author, date: c.date, text: c.text, edited: c.edited,
+                    replyCall: "rpcToggleReplyInput('" + c.id + "')", replyCount: replies.length,
+                    canEdit: !!(user && me === c.author), canDel: canDelC,
+                    editCall: "rpcEdit('" + c.id + "')", delCall: "rpcDeleteComment('" + c.id + "')",
+                    likeHtml: '<span class="comment-like-btn ' + ((c.likedBy || []).includes(me) ? 'liked' : '') + '" onclick="rpcToggleLike(\'' + c.id + '\')">❤ ' + (c.likedBy || []).length + '</span>',
+                    extraHtml: repliesHtml + replyRowHtml
+                });
+            }).join('');
+        const prevInput = document.getElementById('rpc-comment-input');
+        const prevVal = prevInput ? prevInput.value : '';
+        area.innerHTML =
+            '<h4 style="margin:0 0 8px 0; font-size:12px; color:#000; font-weight:bold;">댓글 (' + comments.length + ')</h4>' +
+            '<div class="comment-sort-tabs">' +
+                '<span class="comment-sort-tab ' + (rpcSortMode === 'latest' ? 'active' : '') + '" onclick="rpcSetSort(\'latest\')">최신순</span>' +
+                '<span class="comment-sort-tab ' + (rpcSortMode === 'liked' ? 'active' : '') + '" onclick="rpcSetSort(\'liked\')">공감 많은순</span>' +
+            '</div>' +
+            cmtWriteHtml('rpc-comment-input', 'rpcAddComment()') + listHtml;
+        cmtFillAvatars(area);
+        const ni = document.getElementById('rpc-comment-input');
+        if(ni && prevVal) ni.value = prevVal;
+    }
+    window.rpcSetSort = function(m) { rpcSortMode = m; rpcRender(); };
+    window.rpcToggleReplyInput = function(cid) {
+        const row = document.getElementById('rpc-reply-row-' + cid);
+        if(!row) return;
+        row.style.display = (row.style.display === 'none') ? 'flex' : 'none';
+        if(row.style.display === 'flex') { const inp = document.getElementById('rpc-reply-input-' + cid); if(inp) inp.focus(); }
+    };
+    window.rpcAddComment = function() {
+        if(!user) return;
+        const input = document.getElementById('rpc-comment-input');
+        const text = input ? input.value.trim() : '';
+        if(!text) return;
+        input.value = '';
+        rpcMutate(function(list) { list.push({ id: rpcNewId(), author: user.nick, text: text, date: new Date().toISOString() }); });
+    };
+    window.rpcAddReply = function(cid) {
+        if(!user) return;
+        const input = document.getElementById('rpc-reply-input-' + cid);
+        const text = input ? input.value.trim() : '';
+        if(!text) return;
+        rpcMutate(function(list) {
+            const c = list.find(function(x) { return x.id === cid; });
+            if(!c) return;
+            if(!c.replies) c.replies = [];
+            c.replies.push({ id: rpcNewId(), author: user.nick, text: text, date: new Date().toISOString() });
+        });
+    };
+    window.rpcEdit = function(cid, rid) {
+        const n = rpcPost();
+        const c = n && (n.comments || []).find(function(x) { return x.id === cid; });
+        const t = c && (rid ? (c.replies || []).find(function(x) { return x.id === rid; }) : c);
+        if(!user || !t || user.nick !== t.author) { alert('본인이 쓴 댓글만 수정할 수 있습니다.'); return; }
+        const nt = prompt('수정할 내용을 입력하세요.', t.text);
+        if(nt === null) return;
+        const text = nt.trim();
+        if(!text) { alert('내용을 입력해주세요.'); return; }
+        if(text === t.text) return;
+        rpcMutate(function(list) {
+            const cc = list.find(function(x) { return x.id === cid; });
+            const tt = cc && (rid ? (cc.replies || []).find(function(x) { return x.id === rid; }) : cc);
+            if(tt && tt.author === user.nick) { tt.text = text; tt.edited = new Date().toISOString(); }
+        });
+    };
+    window.rpcDeleteComment = function(cid) {
+        const n = rpcPost();
+        const c = n && (n.comments || []).find(function(x) { return x.id === cid; });
+        if(!user || !c || user.nick !== c.author) return; /* 본인이 쓴 댓글만 삭제 가능 */
+        if(!confirm('댓글을 삭제하시겠습니까?')) return;
+        rpcMutate(function(list) { const i = list.findIndex(function(x) { return x.id === cid; }); if(i >= 0) list.splice(i, 1); });
+    };
+    window.rpcDeleteReply = function(cid, rid) {
+        if(!user) return;
+        if(!confirm('답글을 삭제하시겠습니까?')) return;
+        rpcMutate(function(list) {
+            const c = list.find(function(x) { return x.id === cid; });
+            if(!c || !c.replies) return;
+            const i = c.replies.findIndex(function(x) { return x.id === rid; });
+            if(i >= 0 && user.nick === c.replies[i].author) c.replies.splice(i, 1); /* 본인이 쓴 답글만 삭제 가능 */
+        });
+    };
+    window.rpcToggleLike = function(cid, rid) {
+        if(!user) return;
+        rpcMutate(function(list) {
+            const c = list.find(function(x) { return x.id === cid; });
+            if(!c) return;
+            const t = rid ? (c.replies || []).find(function(x) { return x.id === rid; }) : c;
+            if(!t) return;
+            if(!t.likedBy) t.likedBy = [];
+            const pos = t.likedBy.indexOf(user.nick);
+            if(pos === -1) t.likedBy.push(user.nick); else t.likedBy.splice(pos, 1);
+        });
     };
 })();
 </script>
