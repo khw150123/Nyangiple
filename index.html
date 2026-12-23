@@ -9251,6 +9251,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                 x: bx,
                 y: by,
                 fired: true,
+                date: new Date().toISOString(),
                 author: user ? user.nick : '익명'
             });
         }
@@ -9372,6 +9373,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                 x: bx,
                 y: by,
                 fired: true,
+                date: new Date().toISOString(),
                 author: user ? user.nick : '익명',
                 ...(strong ? { strong: true } : {}),
                 ...(csize !== 1 ? { size: csize } : {}),
@@ -9423,6 +9425,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
                 x: pos ? pos.x : clickX,
                 y: pos ? pos.y : clickY,
                 fired: true,
+                date: new Date().toISOString(),
                 author: user ? user.nick : '익명',
                 ...(strong ? { strong: true } : {}),
                 ...(size && size !== 1 ? { size: size } : {}),
@@ -12122,6 +12125,7 @@ function bdcToggleLike(cid, rid) {
                 x: x,
                 y: y,
                 fired: true,
+                date: new Date().toISOString(),
                 author: user ? user.nick : '익명',
                 art: artId
             };
@@ -13850,6 +13854,101 @@ document.addEventListener('keydown', function(e) {
     window.addEventListener('resize', function() { if (cur) stop(); });
     window.addEventListener('scroll', function() { if (cur || timer) stop(); }, { passive: true });
     document.addEventListener('visibilitychange', function() { if (document.hidden) stop(); });
+})();
+</script>
+<style id="ny-thumb-ticker-style">
+/* [신규] 썸네일 위로 구름뭉치/댓글이 왼쪽으로 지나감 (최대 5개) */
+.ny-tk { position:absolute; left:0; top:0; right:0; bottom:0; overflow:hidden; pointer-events:none; z-index:2; container-type:inline-size; text-align:left; }
+.ny-tk-track { position:absolute; left:0; top:3cqw; width:max-content; display:flex; flex-direction:column; align-items:flex-start; gap:1.6cqw; animation:ny-tk-move 4.8s linear infinite; will-change:transform; }
+.ny-tk-row { display:block; white-space:nowrap; background:rgba(0,0,0,0.32); color:#fff; border-radius:1.8cqw; padding:0 2.4cqw; font-size:clamp(8px,5cqw,18px); line-height:1.45; font-weight:normal; font-family:'Malgun Gothic', sans-serif; text-shadow:none; }
+.ny-tk-row i { font-style:normal; margin-left:0.45em; opacity:0.65; }
+.ny-tk-row.ny-tk-new { color:#f4f48a; }
+@keyframes ny-tk-move { from { transform:translateX(100cqw); } to { transform:translateX(-100%); } }
+.ch-card-thumb:has(.ny-hp) > .ny-tk, .unlucky-thumb:has(.ny-hp) > .ny-tk { display:none; }
+</style>
+<script id="ny-thumb-ticker-script">
+/* [신규] 썸네일 흐르는 글자: 실제로 남겨진 구름뭉치(같은 사람·같은 날 묶음)와 댓글 중 최신 5개 */
+(function() {
+    var MAX = 5;
+    var SHIFT = [29, 9, 29, 0, 14]; /* 줄마다 시작 위치를 어긋나게 (영상과 같은 모양) */
+    var SEL = '.vc-thumbwrap .ch-card-thumb, .rv-thumb .ch-card-thumb, .unlucky-thumb';
+
+    function ago(t) {
+        if (!t) return '';
+        var m = Math.max(0, Math.floor((Date.now() - t) / 60000));
+        if (m < 1) return '방금전';
+        if (m < 60) return m + '분전';
+        if (m < 1440) return Math.floor(m / 60) + '시간전';
+        var d = Math.floor(m / 1440);
+        if (d < 30) return d + '일전';
+        if (d < 365) return Math.floor(d / 30) + '개월전';
+        return Math.floor(d / 365) + '년전';
+    }
+    function time(s) { var t = new Date(s || 0).getTime(); return isNaN(t) ? 0 : t; }
+
+    function collect(v) {
+        var list = [], groups = {};
+        (v.savedClouds || []).forEach(function(c) {
+            if (!c) return;
+            var t = time(c.date);
+            var key = (c.author || '') + '|' + (t ? new Date(t).toDateString() : '');
+            var g = groups[key] || (groups[key] = { n: 0, t: 0 });
+            g.n++;
+            if (t > g.t) g.t = t;
+        });
+        Object.keys(groups).forEach(function(k) { list.push({ text: groups[k].n + '개의 구름뭉치', t: groups[k].t }); });
+        (v.comments || []).forEach(function(c) {
+            if (!c || !c.text) return;
+            var text = String(c.text).replace(/\s+/g, ' ').trim();
+            if (!text) return;
+            var ch = Array.from(text);
+            if (ch.length > 20) text = ch.slice(0, 20).join('') + '…';
+            list.push({ text: text, t: time(c.date) });
+        });
+        list.sort(function(a, b) { return b.t - a.t; });
+        return list.slice(0, MAX).reverse(); /* 아래로 갈수록 최신 */
+    }
+
+    function findVideo(el) {
+        var host = el.closest('[onclick*="preparePlay("]');
+        if (!host) return null;
+        var m = /preparePlay\(\s*['"]?([^'")\s]+)['"]?\s*\)/.exec(host.getAttribute('onclick') || '');
+        if (!m) return null;
+        try { return (db || []).find(function(v) { return String(v.id) === m[1]; }) || null; } catch (e) { return null; }
+    }
+
+    function decorate(thumb) {
+        var v = findVideo(thumb);
+        var items = v ? collect(v) : [];
+        var old = thumb.querySelector(':scope > .ny-tk');
+        var sig = items.map(function(i) { return i.text + '/' + ago(i.t); }).join('|');
+        if (old && old.getAttribute('data-sig') === sig) return;
+        if (old) old.remove();
+        if (!items.length) return;
+        if (getComputedStyle(thumb).position === 'static') thumb.style.position = 'relative';
+        var root = document.createElement('div');
+        root.className = 'ny-tk';
+        root.setAttribute('data-sig', sig);
+        var track = document.createElement('div');
+        track.className = 'ny-tk-track';
+        items.forEach(function(it, i) {
+            var row = document.createElement('span');
+            row.className = 'ny-tk-row' + (i === items.length - 1 && it.t ? ' ny-tk-new' : '');
+            row.style.marginLeft = SHIFT[i] + 'cqw';
+            row.textContent = it.text;
+            if (it.t) { var when = document.createElement('i'); when.textContent = ago(it.t); row.appendChild(when); }
+            track.appendChild(row);
+        });
+        root.appendChild(track);
+        thumb.appendChild(root);
+    }
+
+    var timer = null;
+    function run() { timer = null; document.querySelectorAll(SEL).forEach(decorate); }
+    function schedule() { if (!timer) timer = setTimeout(run, 200); }
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    setInterval(schedule, 5000);
+    schedule();
 })();
 </script>
 </body>
